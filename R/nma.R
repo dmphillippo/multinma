@@ -1146,6 +1146,7 @@ nma <- function(network,
 
     # Unlist dat_agd_regression
     dat_agd_regression <- dplyr::bind_rows(dat_agd_regression_split)
+    attr(dat_agd_regression, "likelihood") <- likelihood
 
     # Split into baseline and non-baseline rows
     dat_agd_regression_bl <- dplyr::filter(dat_agd_regression, is.na(.data$.estimate))
@@ -1311,6 +1312,7 @@ nma <- function(network,
         dplyr::summarise(nx = sum(!is.na(.data$.estimate))) %>%
         dplyr::pull(.data$nx)
     }
+    attr(idat_agd_regression, "likelihood") <- attr(dat_agd_regression, "likelihood")
 
     # --- Included and omitted design matrix ---
     tmp_X_agd_regression <-
@@ -1320,29 +1322,14 @@ nma <- function(network,
                                           dat_agd_arm = idat_agd_arm,
                                           dat_agd_contrast = idat_agd_contrast,
                                           agd_contrast_bl = if (has_agd_contrast(network)) is.na(idat_agd_contrast$.y) else logical(),
-
-                                          agd_regression_design_matrix_format = TRUE,
                                           dat_agd_regression = idat_agd_regression,
                                           agd_regression_bl = if (has_agd_regression(network)) is.na(idat_agd_regression$.estimate) else logical(),
-
-                                          xbar = NULL,#xbar,
+                                          # Currently, the auxiliary design matrix, X_agd_regression_int, is always uncentered, ignoring xbar.
+                                          xbar = NULL,
+                                          agd_regression_row_type = "points",
                                           consistency = consistency,
                                           nodesplit = nodesplit,
                                           classes = !is.null(network$classes))$X_agd_regression )
-
-    # Remove intercept columns from the network design matrix for COX PH models (AgD regression) whose intercept estimation(s) have not been reported.
-    if( likelihood %in%c('exponential', 'weibull', 'gompertz','mspline', 'pexp') &&
-        length(agd_regression_name_study) ){
-      tmp_X_agd_regression[[1]] <- tmp_X_agd_regression[[1]][ , !colnames(tmp_X_agd_regression[[1]])%in%
-                                                                paste0(".study",agd_regression_name_study) , drop = FALSE]
-      for(i in 2:(length(tmp_X_agd_regression) )){
-        tmp_X_agd_regression[[i]] <-
-          tmp_X_agd_regression[[i]][ , !colnames(tmp_X_agd_regression[[i]])%in%
-                                       paste0(".study",agd_regression_name_study) , drop = FALSE]
-
-      }
-
-    }
 
     # Unnest integration design matrix of full model
     X_agd_regression_int <- tmp_X_agd_regression[[1]]
@@ -1665,16 +1652,6 @@ nma <- function(network,
   X_agd_arm <- X_list$X_agd_arm
   X_agd_contrast <- X_list$X_agd_contrast
   X_agd_regression <- X_list$X_agd_regression
-
-  # Remove intercept columns from network design matrix for COX PH models (AgD regression)
-  # Note: Remove from the Agd regression models that the intercept estimation(s) have not been reported.
-  if( likelihood %in%c('exponential', 'weibull', 'gompertz','mspline', 'pexp') &&
-      length(agd_regression_name_study) ){
-    X_ipd <- X_list$X_ipd[ , !colnames(X_list$X_ipd)%in%paste0(".study",agd_regression_name_study)]
-    X_agd_arm <- X_list$X_agd_arm[ , !colnames(X_list$X_agd_arm)%in%paste0(".study",agd_regression_name_study)]
-    X_agd_contrast <- X_list$X_agd_contrast[ , !colnames(X_list$X_agd_contrast)%in%paste0(".study",agd_regression_name_study)]
-    X_agd_regression <- X_list$X_agd_regression[ , !colnames(X_list$X_agd_regression)%in%paste0(".study",agd_regression_name_study)]
-  }
 
   offset_ipd <- X_list$offset_ipd
   offset_agd_arm <- X_list$offset_agd_arm
@@ -3930,6 +3907,9 @@ make_nma_formula <- function(regression,
 #' @param agd_contrast_bl Logical vector identifying baseline rows for contrast
 #'   data
 #' @param xbar Named numeric vector of centering values, or NULL
+#' @param agd_regression_row_type Controls how the design matrix rows are constructed for aggregate-data regression. There are two options:
+#' `"coef"` (default): Constructs rows representing individual regression coefficients (e.g., treatment effects and interactions), using differences from the corresponding reference rows to isolate each effect.
+#' `"points"`: Constructs ordinary design matrix rows evaluated at the supplied covariate values (e.g., QMC integration points), without subtracting reference rows.
 #' @param consistency Consistency/inconsistency model (character string)
 #' @param nodesplit Length 2 character vector giving comparison to node-split
 #' @param classes Classes present? TRUE / FALSE
@@ -3947,7 +3927,7 @@ make_nma_model_matrix <- function(nma_formula,
                                   dat_agd_regression = tibble::tibble(),
                                   agd_regression_bl = logical(),
                                   xbar = NULL,
-                                  agd_regression_design_matrix_format = FALSE,
+                                  agd_regression_row_type = c("coef", "points"),
                                   consistency = c("consistency", "nodesplit", "ume"),
                                   nodesplit = NULL,
                                   classes = FALSE,
@@ -3975,6 +3955,8 @@ make_nma_model_matrix <- function(nma_formula,
     if (!rlang::is_vector(nodesplit, 2))
       abort("`nodesplit` should be a vector of length 2.")
   }
+
+  agd_regression_row_type <- rlang::arg_match(agd_regression_row_type)
 
   .has_ipd <- if (nrow(dat_ipd)) TRUE else FALSE
   .has_agd_arm <- if (nrow(dat_agd_arm)) TRUE else FALSE
@@ -4133,12 +4115,18 @@ make_nma_model_matrix <- function(nma_formula,
 
   # Center
   if (!is.null(xbar)) {
-    # Only center baseline rows of agd_regression data
-    cen_bl <- c(rep(TRUE, nrow(dat_ipd) + nrow(dat_agd_arm) + nrow(dat_agd_contrast)),
-                agd_regression_bl)
 
-    dat_all[cen_bl, names(xbar)] <-
-      purrr::map2(dat_all[cen_bl, names(xbar), drop = FALSE], xbar, ~.x - .y)
+    if (agd_regression_row_type == "coef"){
+      cen_row <-
+        c(rep(TRUE, nrow(dat_ipd) + nrow(dat_agd_arm) + nrow(dat_agd_contrast)),
+          rep(FALSE, nrow(dat_agd_regression))) # Center later
+    } else {
+      cen_row <- rep(TRUE, nrow(dat_all))
+    }
+
+    dat_all[cen_row, names(xbar)] <-
+      purrr::map2(dat_all[cen_row, names(xbar), drop = FALSE], xbar, ~.x - .y)
+
   }
 
   # Explicitly set contrasts attribute for key variables
@@ -4405,7 +4393,7 @@ make_nma_model_matrix <- function(nma_formula,
     fct_cols <- fct_cols[colnames(X_agd_regression)]
     X_order <- X_order[colnames(X_agd_regression)]
 
-    if (!agd_regression_design_matrix_format){
+    if (agd_regression_row_type == "coef"){
       for (i in 1:nrow(X_agd_regression)) {
         # Get corresponding reference row
         bl_id <- match(dat_agd_regression$.study[!agd_regression_bl][i], dat_agd_regression$.study[agd_regression_bl])
@@ -4428,6 +4416,63 @@ make_nma_model_matrix <- function(nma_formula,
         # Only highest order terms in each row have non-zero entries in design matrix
         X_agd_regression[i, X_order < ord_i] <- 0
       }
+
+      # Apply centering corrections only to AgD regression rows
+      if( !is.null(xbar) ){
+
+        # Each row is representative of one parameter or column
+        if (any(apply(X_agd_regression, 1, function(x) sum(x!=0)) !=1 ))
+          abort("Ambiguous coefficient-wise row in AgD regression.")
+
+        dat_agd_regression_nonbl <- dat_agd_regression %>% dplyr::filter(!is.na(.estimate))
+        col_coef <- colnames(X_agd_regression)
+        row_coef <- apply( X_agd_regression, 1, function(x) which(x!=0)) %>% col_coef[.]
+        col_term <- strsplit( col_coef, ":", fixed = TRUE)
+        row_term <- strsplit( row_coef, ":", fixed = TRUE)
+        xbar_name <- names(xbar)
+
+        for (i in 1:nrow(X_agd_regression)) {
+          term <- row_term[[i]]
+
+          # Map treatment class to its treatment
+          if ( any(grepl(".trtclass",col_coef)) ){
+
+            term_trt <-
+              gsub(paste0(".trtclass", as.character(dat_agd_regression_nonbl$.trtclass[i])),
+                   paste0(".trt", as.character(dat_agd_regression_nonbl$.trt[i])), term)
+
+            col_term_trt <-
+              col_term %>% purrr::map(~{
+                gsub(paste0(".trtclass", as.character(dat_agd_regression_nonbl$.trtclass[i])),
+                     paste0(".trt", as.character(dat_agd_regression_nonbl$.trt[i])), .x) })
+
+          } else {
+            term_trt <- term
+            col_term_trt <- col_term
+          }
+
+          # Change the study baseline to be detectable
+          if( length(term) == 1 && term == paste0(".study",dat_agd_regression_nonbl$.study[i]) )
+            term_trt <- character(0)
+
+          xbar_name_extra <- setdiff(xbar_name,intersect(xbar_name,term_trt))
+
+          cen_term <-
+            purrr::map(col_term_trt, ~{
+              term_cen <- character(0)
+              if( setequal(term_trt, setdiff(.x, xbar_name_extra)) )
+                term_cen <- intersect(.x, xbar_name_extra)
+              term_cen
+            })
+
+          seq_len(ncol(X_agd_regression)) %>% purrr::iwalk(~{
+            if(length(cen_term[[.x]]) != 0)
+              X_agd_regression[i,.x] <<- prod(-xbar[cen_term[[.x]]])
+          })
+
+        }
+      }
+
     }
 
     # Remove columns for study baselines corresponding to contrast-based studies - not used
@@ -4440,49 +4485,15 @@ make_nma_model_matrix <- function(nma_formula,
     X_agd_regression <- offset_agd_regression <- NULL
   }
 
-  # Center EM interaction columns of .trt rows in agd_regression data
-  EM_var_cen <- get_EM_vars(nma_formula)
-  if ( !is.null(xbar) &&
-       !is.null(X_agd_regression) &&
-       any(EM_var_cen %in% names(xbar)) ){
+  # Remove intercept columns from network design matrix for COX PH models (AgD regression)
+  if( !is.null(X_agd_regression) &&
+      attr(dat_agd_regression, "likelihood") %in%c('exponential', 'weibull', 'gompertz','mspline', 'pexp')){
+    agd_regression_name_study <- unique(dat_agd_regression$.study)
 
-    dat_agd_regression_nonbl <- dat_agd_regression[!agd_regression_bl,]
-
-    cen_trt <- dat_agd_regression %>%
-      dplyr::filter(!is.na(.estimate)) %>%
-      dplyr::pull(.is_trt) %>% which()
-
-    cen_trt %>%
-      purrr::walk(~{
-
-        cen_trt_term <- c(
-          outer(EM_var_cen, paste0("\\.trt", dat_agd_regression_nonbl$.trt[.x]),paste, sep="\\:"),
-          outer(paste0("\\.trt", dat_agd_regression_nonbl$.trt[.x]), EM_var_cen,paste, sep="\\:"))
-
-        if ('.trtclass' %in% colnames(dat_agd_regression_nonbl) ){
-          cen_trt_term <- c(cen_trt_term,
-                            outer(EM_var_cen, paste0("\\.trtclass", dat_agd_regression_nonbl$.trtclass[.x]),paste, sep="\\:"),
-                            outer(paste0("\\.trtclass", dat_agd_regression_nonbl$.trtclass[.x]), EM_var_cen,paste, sep="\\:"))
-        }
-
-        cen_trt_col <-
-          unique(
-            stringr::str_subset(
-              colnames(X_agd_regression),
-              paste0(cen_trt_term, collapse = "|")
-            ))
-
-        cen_cov_col <-
-          stringr::str_remove(
-            cen_trt_col,
-            "^\\.trt[^:]+:|:\\.trt[^:]+$")
-
-        X_agd_regression[.x, cen_trt_col] <<-
-          X_agd_regression[.x, cen_trt_col, drop = FALSE] - xbar[cen_cov_col]
-
-      })
-
-
+    X_ipd <- X_ipd[ , !colnames(X_ipd)%in%paste0(".study",agd_regression_name_study)]
+    X_agd_arm <- X_agd_arm[ , !colnames(X_agd_arm)%in%paste0(".study",agd_regression_name_study)]
+    X_agd_contrast <- X_agd_contrast[ , !colnames(X_agd_contrast)%in%paste0(".study",agd_regression_name_study)]
+    X_agd_regression <- X_agd_regression[ , !colnames(X_agd_regression)%in%paste0(".study",agd_regression_name_study)]
   }
 
   return(list(X_ipd = X_ipd,
