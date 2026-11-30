@@ -3999,12 +3999,17 @@ aux_needs_integration <- function(aux_regression, aux_by) {
 #' @param type Type of connection, either "fixed" or "random".
 #' @param studies Vector of study names.
 #' @param prior_baseline Prior distribution for the baseline parameters of
-#'   `studies` when `type = "random"`, as a [nma_prior] object (see [priors]).
+#'   `studies` when `type = "random"`. Either a [nma_prior] object (see
+#'   [priors]), or a `stan_baseline` object returned by [baseline_synthesis()].
+#'   If the latter, a Student t distribution will be fit to the posterior
+#'   predictive distribution for a new study baseline and used as a predictive
+#'   prior distribution.
 #' @param baseline_trt Which treatment the baseline prior distribution applies
 #'   to, when `type = "random"`. By default, the random baseline prior will be
 #'   placed on the network reference treatment. This should be changed if, for
 #'   example, the prior was obtained from a baseline synthesis of a different
-#'   treatment.
+#'   treatment. If `prior_baseline` is the result of a call to
+#'   [baseline_synthesis()], `baseline_trt` will be set automatically.
 #'
 #' @return An object of class `nma_connect`.
 #' @export
@@ -4027,12 +4032,25 @@ con <- function(type = c("fixed", "random"),
       abort('`prior_baseline` must be provided when type = "random".')
     }
 
-    check_prior(prior_baseline)
+    if (inherits(prior_baseline, "stan_baseline")) {
 
-    valid <- c("Normal", "Cauchy", "Student t", "flat (implicit)")
-    if (!prior_baseline$dist %in% valid) {
-        abort(glue::glue("Invalid `prior_baseline`. Suitable distributions are: ",
-                         glue::glue_collapse(valid, sep = ", ", last = ", or ")))
+      baseline_trt <- levels(prior_baseline$network$treatments)[1]
+      prior_baseline <- fit_baseline_prior(prior_baseline)
+
+      inform(glue::glue("Posterior predictive distribution `baseline_new` approximated by a {prior_baseline$dist} distribution: {paste(names(prior_baseline), prior_baseline, sep = ' = ', collapse = ', ')}."))
+
+    } else if (inherits(prior_baseline, "nma_prior")) {
+
+      check_prior(prior_baseline)
+
+      valid <- c("Normal", "Cauchy", "Student t", "flat (implicit)")
+      if (!prior_baseline$dist %in% valid) {
+          abort(glue::glue("Invalid `prior_baseline`. Suitable distributions are: ",
+                           glue::glue_collapse(valid, sep = ", ", last = ", or ")))
+      }
+
+    } else {
+      abort("`prior_baseline` must be a fitted baseline_synthesis() object or an nma_prior distribution.")
     }
 
     if (!is.null(baseline_trt)) {
@@ -4112,17 +4130,6 @@ apply_connect_fixed <- function(network, studies) {
 #'   `prior_intercept` argument, and the prior for \eqn{\tau_\mu} by
 #'   `prior_intercept_sd`.
 #'
-#'   The posterior predictive distribution for the baseline in a new study,
-#'   `baseline_new`, integrates over the uncertainty in \eqn{m} and
-#'   \eqn{\tau_\mu}, and so has heavier tails than a normal distribution. To
-#'   use it as an informative prior on disconnected study baselines (via the
-#'   `prior_baseline` argument of [con()]), it is approximated by a Student t
-#'   distribution fitted to the posterior draws of `baseline_new` by maximum
-#'   likelihood (using [MASS::fitdistr()]). This is stored in the returned
-#'   object as `baseline_prior`, and is shown when the object is printed. If
-#'   the Student t fit fails, a normal approximation is used instead, with a
-#'   warning.
-#'
 #' @name baseline_synthesis
 #' @param network A `multinma` network object.
 #' @param baseline_trt Baseline treatment on which to place the random effect
@@ -4133,11 +4140,7 @@ apply_connect_fixed <- function(network, studies) {
 #' @param prior_intercept_sd Prior for standard deviation of the random effects
 #'   distribution on the study-specific intercepts.
 #' @param ... Additional arguments passed directly to [nma()].
-#' @return A `stan_baseline` object, inheriting from [stan_nma]. This has an
-#'   additional component `baseline_prior`: an [nma_prior] object giving the
-#'   Student t (or, if that fit fails, normal) approximation to the predictive
-#'   distribution `baseline_new`, ready to pass to `con(prior_baseline = )`.
-#'   This is `NULL` if the model has no posterior draws.
+#' @return A `stan_baseline` object, inheriting from [stan_nma].
 #' @export
 
 baseline_synthesis <- function(network,
@@ -4166,7 +4169,6 @@ baseline_synthesis <- function(network,
   )
 
   class(fit) <- c("stan_baseline", class(fit))
-  fit$baseline_prior <- fit_baseline_prior(fit)
   fit
 }
 
@@ -4175,20 +4177,19 @@ baseline_synthesis <- function(network,
 #' Fits a Student t distribution by maximum likelihood (using
 #' [MASS::fitdistr()]) to the posterior draws of `baseline_new` from a baseline
 #' synthesis model, and returns it as an [nma_prior] object for use as the
-#' `prior_baseline` in [con()]. Falls back to a normal distribution with the
+#' `prior_baseline` in [con()]. Falls back to a Normal distribution with the
 #' mean and SD of the draws, with a warning, if the Student t fit fails.
 #'
 #' @param fit A `stan_baseline` object
-#' @return An [nma_prior] object, or `NULL` if the model has no posterior draws
-#'   (e.g. when run with `test_grad = TRUE`).
+#' @return An [nma_prior] object
 #' @noRd
 fit_baseline_prior <- function(fit) {
   sf <- as.stanfit(fit)
-  if (!inherits(sf, "stanfit") || sf@mode != 0) return(NULL)
+  if (sf@mode != 0) abort("No samples in provided baseline synthesis object.")
 
   draws <- as.vector(as.array(sf, pars = "baseline_new"))
   draws <- draws[is.finite(draws)]
-  if (length(draws) < 2 || !(stats::sd(draws) > 0)) return(NULL)
+  if (length(draws) < 2 || !(stats::sd(draws) > 0)) abort("`baseline_new` samples are constant or non-finite.")
 
   require_pkg("MASS")
 
@@ -4196,7 +4197,7 @@ fit_baseline_prior <- function(fit) {
                  error = function(e) e)
 
   if (inherits(tf, "error") || !all(is.finite(tf$estimate)) || !all(tf$estimate[c("s", "df")] > 0)) {
-    warn(c("Student t approximation to the baseline predictive distribution failed; using a normal approximation instead.",
+    warn(c("Student t approximation to the baseline predictive distribution failed; using a Normal approximation instead.",
            i = if (inherits(tf, "error")) conditionMessage(tf) else "Non-finite or non-positive parameter estimates."),
          class = "baseline_prior_normal")
     return(normal(location = mean(draws), scale = stats::sd(draws)))
