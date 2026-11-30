@@ -4190,6 +4190,8 @@ fit_baseline_prior <- function(fit) {
   draws <- draws[is.finite(draws)]
   if (length(draws) < 2 || !(stats::sd(draws) > 0)) return(NULL)
 
+  require_pkg("MASS")
+
   tf <- tryCatch(suppressWarnings(MASS::fitdistr(draws, "t")),
                  error = function(e) e)
 

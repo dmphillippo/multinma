@@ -53,7 +53,6 @@ Imports:
     ggplot2 (>= 3.3.0),
     ggdist (>= 2.1.1),
     truncdist,
-    MASS,
     bayesplot
 LinkingTo: 
     BH (>= 1.66.0),
@@ -79,7 +78,8 @@ Suggests:
     pkgdown,
     splines2 (>= 0.5.0),
     flexsurv,
-    rstpm2
+    rstpm2,
+    MASS
 RdMacros: Rdpack
 URL: https://dmphillippo.github.io/multinma/, https://github.com/dmphillippo/multinma
 BugReports: https://github.com/dmphillippo/multinma/issues
