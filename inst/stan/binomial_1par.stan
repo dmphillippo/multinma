@@ -229,6 +229,15 @@ if (nc_agd_regression) {
         eta_ful[(c_x+1):(c_x+agd_regression_nx[i])] =
           X_agd_regression_int[ (c_x+1):(c_x+agd_regression_nx[i]),] * allbeta;
 
+        // Add class effects contribution to the linear predictor
+        if (class_effects) {
+          for (j in (c_x+1):(c_x+agd_regression_nx[i]) ) {
+            if (X_agd_regression_int_trt[j] > 1 && which_CE[X_agd_regression_int_trt[j] - 1]) {
+              eta_ful[j] += f_class[which_fclass[X_agd_regression_int_trt[j] - 1]];
+            }
+          }
+        }
+
         if (link == 1){ // logit link
 
           mu_ful[(c_x+1):(c_x+agd_regression_nx[i])] =
@@ -279,6 +288,16 @@ if (nc_agd_regression) {
 
       }else{
         eta_agd_regression[ (c_c+1):(c_c+agd_regression_ncoef[i]) ] = X_agd_regression_no_QR[ (c_c+1):(c_c+agd_regression_ncoef[i]), ] * allbeta;
+
+        // Add class effects contribution to the linear predictor
+        if (class_effects) {
+          for (j in (c_c+1):(c_c+agd_regression_ncoef[i]) ) {
+            if (agd_regression_trt[j] > 1 && which_CE[agd_regression_trt[j] - 1]) {
+              eta_agd_regression[j] += f_class[which_fclass[agd_regression_trt[j] - 1]];
+            }
+          }
+        }
+
       }
       c_c += agd_regression_ncoef[i];
       c_i += agd_regression_ncoef_inc[i];
@@ -287,6 +306,16 @@ if (nc_agd_regression) {
     }
   }else{
     eta_agd_regression = X_agd_regression * beta_tilde;
+
+    // Add class effects contribution to the linear predictor
+    if (class_effects) {
+      for (j in 1:nc_agd_regression ) {
+        if (agd_regression_trt[j] > 1 && which_CE[agd_regression_trt[j] - 1]) {
+          eta_agd_regression[j] += f_class[which_fclass[agd_regression_trt[j] - 1]];
+        }
+      }
+    }
+
   }
 
   if (RE) {
