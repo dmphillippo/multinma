@@ -3518,6 +3518,15 @@ make_nma_model_matrix <- function(nma_formula,
                                  STATS = dat_all$.contr_sign, FUN = "*")
   }
 
+  # Explicitly cancel BRMR betas in studies with no network reference treatment
+  if (".mu" %in% all.vars(nma_formula)) {
+    col_brmr <- grepl("(^\\.mu\\:)|(\\:\\.mu$)", colnames(X_all))
+    for (s in unique(dat_all$.study)) {
+      srows <- dat_all$.study == s
+      if (nrow(unique(X_all[srows, col_brmr, drop = FALSE])) == 1) X_all[srows, col_brmr] <- 0
+    }
+  }
+
   if (.has_ipd) {
     X_ipd <- X_all[1:nrow(dat_ipd), , drop = FALSE]
     offset_ipd <- if (has_offset) offsets[1:nrow(dat_ipd)] else NULL
