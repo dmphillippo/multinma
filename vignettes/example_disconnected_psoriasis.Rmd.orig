@@ -252,49 +252,49 @@ pso_fit_full <- nma(pso_net,
 # Random baseline bridge
 ## Stage 1: Baseline synthesis
 We fit a baseline synthesis model with `baseline_synthesis()`, placing a random effect on the study baselines (on placebo) in the reference sub-network.
+The `baseline_trt` argument selects the treatment on which to place the random effect for baseline synthesis.
+Note that we do not use the QR decomposition here (`QR = FALSE`), unlike for the fixed and external bridges and the full network ML-NMR.
+The QR decomposition reparameterises the regression which typically makes sampling more efficient, but the introduction of the random baseline effects breaks the nice properties of the reparameterisation and makes sampling very slow.
+We use a weakly-informative $\textrm{half-N}(0, 2^2)$ prior for the baseline random effect sd.
+A small number of divergent transitions are observed in the upper tail of this heterogeneity parameter, due to the small number of studies with which to estimate it.
+These may be removed by increasing `adapt_delta` or by tightening this prior distribution.
 ```{r pso_fit_bs}
 pso_fit_bs <- baseline_synthesis(pso_net_disc,
                                  trt_effects = "fixed",
                                  link = "probit",
+                                 baseline_trt = "PBO",
                                  regression = ~(durnpso + prevsys + bsa + weight + psa)*.trt + pasi_w0 + age + male,
                                  class_interactions = "common",
                                  prior_intercept = normal(scale = 10),
-                                 prior_intercept_sd = half_normal(scale = 5),
+                                 prior_intercept_sd = half_normal(scale = 2),
                                  prior_trt = normal(scale = 10),
                                  prior_reg = normal(scale = 10),
                                  prior_aux = flat(),
                                  QR = FALSE,
-                                 init_r = 0.2,
-                                 adapt_delta = 0.99)
+                                 init_r = 0.2)
 ```
 
-Note that we do not use the QR decomposition (`QR = FALSE`) here, unlike for the fixed and external bridges and the full network.
-The QR decomposition reparameterises the regression to make sampling easier, but it does not work well with a random effect on the study baselines, and sampling can be very slow.
-We therefore turn it off for both stages of the random baseline bridge, including the Stage 2 models with `connect_baseline` below.
-We also set `adapt_delta = 0.99` for this model: with the default of 0.95 there are a small number of divergent transitions, which are removed at 0.99 at the cost of a slightly longer running time.
-
-The posterior summaries give the mean study baseline (`baseline_mean`), the between-study standard deviation (`baseline_sd`), and the predictive distribution for the baseline in a new study (`baseline_new`), all on the probit scale.
+The results of this model include the mean of the baseline random effects distribution (`baseline_mean`), the between-study baseline standard deviation (`baseline_sd`), and the predictive distribution for the baseline in a new study (`baseline_new`), all on the probit scale.
 ```{r}
-summary(pso_fit_bs, pars = c("baseline_new", "baseline_mean", "baseline_sd"))
+pso_fit_bs
 ```
 
-The predictive distribution has heavier tails than a normal distribution, therefore we approximate it by a Student t distribution, stored as `baseline_prior`:
-```{r}
-pso_fit_bs$baseline_prior
-```
+We will take the predictive distribution `baseline_new` forward into stage two as a predictive prior distribution for the baseline parameters in the disconnected studies.
+The predictive distribution has heavier tails than a normal distribution, since both the mean and variance are unknown parameters, and is well-approximated by a Student t distribution:
 
 ```{r pso_bs_t_fit}
-pso_bl_new <- as.data.frame(pso_fit_bs, pars = "baseline_new")
-pso_bl_prior <- pso_fit_bs$baseline_prior
+baseline_new <- as.matrix(pso_fit_bs, pars = "baseline_new")
+t_dist <- MASS::fitdistr(baseline_new, "t", lower = c(-Inf, 0.01, 0.01))
 
-ggplot(pso_bl_new, aes(x = baseline_new)) +
+ggplot(baseline_new, aes(x = baseline_new)) +
   geom_histogram(aes(y = after_stat(density)), bins = 60, fill = "grey80") +
-  geom_function(inherit.aes = FALSE,
-                fun = function(x) dt((x - pso_bl_prior$location) / pso_bl_prior$scale,
-                                     df = pso_bl_prior$df) / pso_bl_prior$scale) +
-  labs(x = "baseline_new", y = "Density") +
+  geom_function(inherit.aes = FALSE, n = 201,
+                fun = ~dgent(., location = t_dist$est["m"], scale = t_dist$est["s"], df = t_dist$est["df"])) +
+  labs(y = "Density") +
   theme_multinma()
 ```
+
+This approximation is performed automatically by the `nma()` function in stage two.
 
 ## Stage 2: ML-NMR with predictive prior distributions
 We fit an ML-NMR model to the disconnected network, using `connect_baseline` and `con(type = "random")` to place the predictive prior on the baselines of the disconnected studies.
