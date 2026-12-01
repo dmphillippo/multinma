@@ -434,4 +434,17 @@ ggplot(pso_pasi75, aes(x = mean, xmin = `2.5%`, xmax = `97.5%`, y = Bridge, colo
 In FIXTURE, which has a placebo arm, the differences between bridges follow the relative effects above: only the secukinumab predictions which must use the bridge differ. 
 In FEATURE the pattern flips: FEATURE only has secukinumab arms, so the bridge is used to make predictions for the treatments from the placebo sub-network.
 
+
+# Assessing assumptions
+Bridging assumes that, after adjusting for the observed covariates, absolute outcomes are exchangeable between the bridged study populations (conditional constancy of absolute effects).
+This is a very strong assumption, and is required by all methods for unanchored indirect comparisons as well as ML-NMR with bridging.
+
+The ML-NMR bridging framework provides several tools to assist in judging the feasibility of this assumption, alongside clinical expertise on observed and unobserved differences between study populations:
+
+1. Comparing population overlap on observed covariates, using `compare_populations()`.
+2. Assessing predictive performance. Several cross-validated predictive performance measures are implemented in `loo_predictive_performance()`, as well as `loo_R2()` and `bayes_R2()`.
+3. In a random baseline bridge model, assessing the residual baseline heterogeneity `baseline_sd` and posterior predictive distribution `baseline_new` for a new study baseline from the first stage baseline synthesis. This captures unexplained variation in absolute outcomes between studies, and therefore can be used to judge the plausibility of the conditional constancy of absolute effects assumption. If there is substantial unexplained variation then this assumption is unlikely to be reasonable.
+
+Further details are given by @Perren_mlnmrb.
+
 # References
