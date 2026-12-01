@@ -344,7 +344,7 @@ pso_fit_random_1 <- nma(pso_net_disc,
 ```
 
 # Fixed baseline bridge
-A fixed baseline bridge assumes that the adjusted baselines of two studies, one from each sub-network, are identical.
+A fixed baseline bridge assumes that the adjusted baselines of two studies, one from each sub-network, are identical, effectively treating these as a single study.
 We bridge UNCOVER-3 and ERASURE, the pair with greatest overlap, using `con(type = "fixed")`.
 ```{r pso_fit_fixed}
 pso_fit_fixed <- nma(pso_net_disc,
@@ -362,9 +362,9 @@ pso_fit_fixed <- nma(pso_net_disc,
                      init_r = 0.2)
 ```
 
-# External bridge
-An external bridge is a fixed baseline bridge with a study from outside the network.
-We bridge PROSPECT to IXORA-S, the study it is most similar to.
+# Fixed external bridge
+We consider forming a fixed baseline bridge using the external single-arm PROSPECT study to form the bridge.
+We bridge PROSPECT to IXORA-S, which has the highest ESS% overlap on observed covariates.
 ```{r pso_fit_ext}
 pso_fit_ext <- nma(pso_net_ext,
                    trt_effects = "fixed",
