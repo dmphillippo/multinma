@@ -301,11 +301,12 @@ ggplot(baseline_new, aes(x = baseline_new)) +
   theme_multinma()
 ```
 
-This approximation is performed automatically by the `nma()` function in stage two.
+This approximation is performed automatically by the `con()` function in stage two.
 
 ## Stage 2: ML-NMR with predictive prior distributions
 We fit an ML-NMR model to the disconnected network, using the `connect_baseline` argument with `con(type = "random")` to set up the random baseline bridge.
 We provide the fitted stage 1 baseline synthesis to `prior_baseline`, which will automatically calculate the Student t approximation for the predictive distribution `baseline_new`, using this as the predictive prior distribution for the baseline parameters of the disconnected studies specified in `studies`.
+`prior_baseline` will also take the usual prior distributions available in the package, if this is to be provided from a different source.
 
 First we apply this predictive prior to form a random baseline bridge with all three disconnected studies:
 ```{r pso_fit_random_3}
