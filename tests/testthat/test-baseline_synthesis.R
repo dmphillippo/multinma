@@ -371,12 +371,15 @@ test_that("TSD5 smoking cessation - separate modelling", {
   expect_equal(s_new$`97.5%`, -1.41, tolerance = tol)
 })
 
-test_that("baseline_prior is a Student t fitted to baseline_new", {
-  fit <- suppressWarnings(baseline_synthesis(disc_net_3, iter = 2000, seed = 2468))
+test_that("con() prior_baseline fits Student t to baseline_new", {
+  fit <- suppressWarnings(baseline_synthesis(disc_net_3))
+  rc <- con("random", c("S2", "S3"), prior_baseline = fit)
 
-  bp <- fit$baseline_prior
+  bp <- rc$prior_baseline
   expect_s3_class(bp, "nma_prior")
   expect_equal(bp$dist, "Student t")
+
+  expect_equal(rc$baseline_trt, levels(disc_net_3$treatments)[1])
 
   draws <- as.vector(as.array(fit, pars = "baseline_new"))
   tf <- suppressWarnings(MASS::fitdistr(draws, "t"))
@@ -384,13 +387,18 @@ test_that("baseline_prior is a Student t fitted to baseline_new", {
   expect_equal(bp$scale, tf$estimate[["s"]])
   expect_equal(bp$df, tf$estimate[["df"]])
 
-  # Shown when printed, ready to use in con()
-  expect_output(print(fit), "approximated by a Student t distribution")
-  expect_output(print(fit), "student_t\\(location = ")
-  expect_no_error(con(type = "random", studies = "S2", prior_baseline = bp))
+
+  fit2 <- suppressWarnings(baseline_synthesis(disc_net_3, baseline_trt = "D"))
+  rc2 <- con("random", c("S1", "S3"), prior_baseline = fit2)
+
+  bp2 <- rc2$prior_baseline
+  expect_s3_class(bp2, "nma_prior")
+  expect_equal(bp2$dist, "Student t")
+
+  expect_equal(rc2$baseline_trt, "D")
 })
 
-test_that("baseline_prior is NULL when there are no posterior draws", {
+test_that("con() prior_baseline error when there are no posterior draws", {
   fit <- suppressWarnings(baseline_synthesis(disc_net, test_grad = TRUE))
-  expect_null(fit$baseline_prior)
+  expect_error(con("random", c("S2", "S3"), prior_baseline = fit), "No samples")
 })
