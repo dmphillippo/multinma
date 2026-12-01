@@ -210,8 +210,13 @@ pso_net_ext <- add_integration(pso_net_ext,
 ```
 
 # Assessing population overlap
-Bridging assumes that, after adjusting for the observed covariates, absolute outcomes are exchangeable between the bridged study populations (conditional constancy of absolute effects).
-We compare the populations of studies in different sub-networks with `compare_populations()`, which reports the overlap effective sample size (ESS%) from a propensity score model; higher values indicate more similar populations.
+
+We compare the covariate distributions of studies in different sub-networks, in order to select studies for bridging which are most similar on observed characteristics.
+This choice should not be made blindly, or on the sole basis of observed similarity; clinical expertise regarding both observed and unobserved population differences is important here too.
+
+The `compare_populations()` function calculates the similarity between the covariate joint distributions for each pair of studies in terms of the overlap effective sample size (overlap ESS).
+This is obtained from a propensity score model with overlap weights.
+Overlap ESS can be interpreted as the effective number of individuals in the overlapping region between the study populations; the overlap ESS% expresses this as a percentage of the original combined sample size, where higher values indicate more similar populations.
 ```{r}
 pso_overlap <- compare_populations(pso_net_ext,
                                    covariates = c("durnpso", "prevsys", "bsa", "weight", "psa",
@@ -220,8 +225,13 @@ pso_overlap <- compare_populations(pso_net_ext,
 pso_overlap
 ```
 
-UNCOVER-3 and ERASURE are the most similar pair (97.42%), and JUNCTURE and IXORA-S the least similar (74.01%).
-PROSPECT is most similar to IXORA-S.
+The result can be plotted as a heatmap:
+```{r pso_overlap_heatmap}
+plot(pso_overlap)
+```
+
+UNCOVER-3 and ERASURE are the most similar pair of studies across the bridge (overlap ESS 97.42%), and JUNCTURE and IXORA-S the least similar (74.01%).
+The external PROSPECT population is most similar to IXORA-S.
 
 # Full network ML-NMR
 For comparison, we first fit the ML-NMR model to the full connected network.
