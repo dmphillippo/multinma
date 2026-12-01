@@ -250,6 +250,13 @@ pso_fit_full <- nma(pso_net,
 ```
 
 # Random baseline bridge
+The random baseline bridge model places a random effect on the (adjusted) study baseline parameters to join the disconnected studies.
+An advantage of this approach is that the amount of residual baseline heterogeneity due to unobserved differences between studies can be quantified.
+This is helpful to assess the plausibility of the conditional constancy of absolute effects assumption, as large amounts of unexplained variation in absolute outcomes between studies indicate that this assumption may be violated.
+Moreover, this additional uncertainty due to unobserved differences is incorporated into the parameter estimates, giving a better quantification of uncertainty.
+We fit the random baseline bridge model in two stages: first, a baseline synthesis model with a random effect on baseline is fitted; second, the random effect on baseline is removed, treating all connected study baselines as independent, and the predictive distribution for a new study baseline from the baseline synthesis is used as a predictive prior distribution for the disconnected study baselines.
+This two-stage approach preserves randomisation and avoids introducing bias within the connected comparisons.
+
 ## Stage 1: Baseline synthesis
 We fit a baseline synthesis model with `baseline_synthesis()`, placing a random effect on the study baselines (on placebo) in the reference sub-network.
 The `baseline_trt` argument selects the treatment on which to place the random effect for baseline synthesis.
@@ -297,8 +304,10 @@ ggplot(baseline_new, aes(x = baseline_new)) +
 This approximation is performed automatically by the `nma()` function in stage two.
 
 ## Stage 2: ML-NMR with predictive prior distributions
-We fit an ML-NMR model to the disconnected network, using `connect_baseline` and `con(type = "random")` to place the predictive prior on the baselines of the disconnected studies.
-First we apply this to all three disconnected studies:
+We fit an ML-NMR model to the disconnected network, using the `connect_baseline` argument with `con(type = "random")` to set up the random baseline bridge.
+We provide the fitted stage 1 baseline synthesis to `prior_baseline`, which will automatically calculate the Student t approximation for the predictive distribution `baseline_new`, using this as the predictive prior distribution for the baseline parameters of the disconnected studies specified in `studies`.
+
+First we apply this predictive prior to form a random baseline bridge with all three disconnected studies:
 ```{r pso_fit_random_3}
 pso_fit_random_3 <- nma(pso_net_disc,
                         trt_effects = "fixed",
@@ -316,7 +325,7 @@ pso_fit_random_3 <- nma(pso_net_disc,
                         init_r = 0.2)
 ```
 
-Then to ERASURE only, the study with greatest overlap with the reference sub-network:
+Then we apply the predictive prior to form a random baseline bridge with ERASURE only, the study with greatest overlap with the reference sub-network:
 ```{r pso_fit_random_1}
 pso_fit_random_1 <- nma(pso_net_disc,
                         trt_effects = "fixed",
