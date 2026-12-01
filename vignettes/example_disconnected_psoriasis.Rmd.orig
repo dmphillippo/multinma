@@ -46,7 +46,7 @@ pso_ipd <- plaque_psoriasis_ipd %>%
     psa = as.numeric(psa),
     male = as.numeric(male),
     age = age / 10,
-    pasi_w0 = pasi_w0 / 10,
+    pasi_w0 = pasi_w0 / 72,
     # Treatment classes
     trtclass = case_when(trtn == 1 ~ "Placebo",
                          trtn %in% c(2, 3, 5, 6) ~ "IL-17 blocker",
@@ -73,8 +73,8 @@ pso_agd <- plaque_psoriasis_agd %>%
     male = male / 100,
     age_mean = age_mean / 10,
     age_sd = age_sd / 10,
-    pasi_w0_mean = pasi_w0_mean / 10,
-    pasi_w0_sd = pasi_w0_sd / 10,
+    pasi_w0_mean = pasi_w0_mean / 72,
+    pasi_w0_sd = pasi_w0_sd / 72,
     # Treatment classes
     trtclass = case_when(trtn == 1 ~ "Placebo",
                          trtn %in% c(2, 3, 5, 6) ~ "IL-17 blocker",
@@ -101,13 +101,13 @@ pso_agd_prospect <- tibble(
   pasi90_r = 801, pasi90_n = 1509,
   pasi100_r = 337, pasi100_n = 1509,
   bsa_mean = 0.187, bsa_sd = 0.184,
-  weight_mean = 8.75, weight_sd = 2.03,
-  durnpso_mean = 1.96, durnpso_sd = 1.35,
+  weight_mean = 87.5 / 10, weight_sd = 20.3 / 10,
+  durnpso_mean = 19.6 / 10, durnpso_sd = 13.5 / 10,
   prevsys = 0.9095,
   psa = 0.202,
-  age_mean = 4.81, age_sd = 1.37,
+  age_mean = 48.1 / 10, age_sd = 13.7 / 10,
   male = 0.624,
-  pasi_w0_mean = 1.77, pasi_w0_sd = 1.25
+  pasi_w0_mean = 17.7 / 72, pasi_w0_sd = 12.5 / 72
 )
 ```
 
@@ -181,7 +181,7 @@ pso_net <- add_integration(pso_net,
   psa = distr(qbern, prob = psa),
   age = distr(qgamma, mean = age_mean, sd = age_sd),
   male = distr(qbern, prob = male),
-  pasi_w0 = distr(qgamma, mean = pasi_w0_mean, sd = pasi_w0_sd),
+  pasi_w0 = distr(qlogitnorm, mean = pasi_w0_mean, sd = pasi_w0_sd),
   n_int = 64)
 
 pso_net_disc <- add_integration(pso_net_disc,
@@ -192,7 +192,7 @@ pso_net_disc <- add_integration(pso_net_disc,
   psa = distr(qbern, prob = psa),
   age = distr(qgamma, mean = age_mean, sd = age_sd),
   male = distr(qbern, prob = male),
-  pasi_w0 = distr(qgamma, mean = pasi_w0_mean, sd = pasi_w0_sd),
+  pasi_w0 = distr(qlogitnorm, mean = pasi_w0_mean, sd = pasi_w0_sd),
   n_int = 64)
 
 pso_net_ext <- add_integration(pso_net_ext,
@@ -203,7 +203,7 @@ pso_net_ext <- add_integration(pso_net_ext,
   psa = distr(qbern, prob = psa),
   age = distr(qgamma, mean = age_mean, sd = age_sd),
   male = distr(qbern, prob = male),
-  pasi_w0 = distr(qgamma, mean = pasi_w0_mean, sd = pasi_w0_sd),
+  pasi_w0 = distr(qlogitnorm, mean = pasi_w0_mean, sd = pasi_w0_sd),
   n_int = 64)
 ```
 
