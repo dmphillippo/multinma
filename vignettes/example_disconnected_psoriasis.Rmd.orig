@@ -113,6 +113,7 @@ pso_agd_prospect <- tibble(
 
 ## Creating the networks
 We create three networks: the full connected network, the disconnected network, and the disconnected network with PROSPECT added.
+The `allow_single_arm = TRUE` option suppresses the warning that is given by default when single-arm studies are included in the network.
 ```{r}
 pso_net <- combine_network(
   set_ipd(pso_ipd,
@@ -159,7 +160,8 @@ pso_net_ext <- combine_network(
               r = multi(r0 = pasi75_n, PASI75 = pasi75_r, PASI90 = pasi90_r, PASI100 = pasi100_r,
                         type = "ordered", inclusive = TRUE),
               trt_class = trtclass),
-  trt_ref = "PBO"
+  trt_ref = "PBO",
+  allow_single_arm = TRUE
 )
 ```
 
