@@ -403,13 +403,14 @@ ggplot(pso_releff, aes(x = mean, xmin = `2.5%`, xmax = `97.5%`, y = Bridge, colo
   theme(legend.position = "none", strip.text.y = element_text(angle = 0))
 ```
 
-The relative effects of etanercept, ixekizumab, and ustekinumab do not depend on the bridge.
-For secukinumab, the random baseline bridge applied to all three disconnected studies is closest to the full network; applying it to a single study gives wider credible intervals.
-The fixed and external bridges give estimates further from the full network, despite high observed overlap, suggesting unobserved differences between the bridged studies.
+The relative effects of etanercept, ixekizumab, and ustekinumab vs placebo do not require the use of the bridge, and are estimated entirely within the connected sub-network under the assumption of conditional constancy of *relative* effects (as in standard connected ML-NMR).
+These estimates are therefore unaffected by the bridging (the small shift from the full network is due to changing amounts of data in the model).
+Relative effects of secukinumab vs placebo must however use the bridge, and make use of the bridging assumption of conditional constancy of *absolute* effects.
+The random baseline bridge applied to all three disconnected studies gives results closest to the full network in this instance; applying the random baseline bridge to a single study results in more uncertainty, as less information is being shared.
+The fixed and external baseline bridges give estimates further from the full network, despite high observed overlap, suggesting unobserved differences between the bridged studies violating the conditional constancy of absolute effects assumption.
 
-The relative effects are on the probit scale, which can be hard to interpret.
 We can also compare the predicted probabilities of achieving PASI 75 on each treatment in the FEATURE and FIXTURE populations, using `predict()` with `type = "response"`.
-See `vignette("example_plaque_psoriasis")` for further prediction options, such as predicting into external target populations.
+See `vignette("example_plaque_psoriasis")` for further details of prediction options, including predicting into external target populations.
 ```{r pso_pasi75_compare, fig.width=8, fig.height=6}
 pso_pasi75 <- bind_rows(
   "Full network" = as_tibble(predict(pso_fit_full, type = "response")),
@@ -430,7 +431,7 @@ ggplot(pso_pasi75, aes(x = mean, xmin = `2.5%`, xmax = `97.5%`, y = Bridge, colo
   theme(legend.position = "none", strip.text.y = element_text(angle = 0))
 ```
 
-In FIXTURE, the differences between bridges follow the relative effects above: only the secukinumab predictions differ.
-In FEATURE the pattern flips: FEATURE only observed secukinumab, so it has to cross the bridge to make predictions for the treatments in the placebo sub-network.
+In FIXTURE, which has a placebo arm, the differences between bridges follow the relative effects above: only the secukinumab predictions which must use the bridge differ. 
+In FEATURE the pattern flips: FEATURE only has secukinumab arms, so the bridge is used to make predictions for the treatments from the placebo sub-network.
 
 # References
