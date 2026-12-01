@@ -159,9 +159,9 @@ pso_net_ext <- combine_network(
               trt = trtc,
               r = multi(r0 = pasi75_n, PASI75 = pasi75_r, PASI90 = pasi90_r, PASI100 = pasi100_r,
                         type = "ordered", inclusive = TRUE),
-              trt_class = trtclass),
-  trt_ref = "PBO",
-  allow_single_arm = TRUE
+              trt_class = trtclass,
+              allow_single_arm = TRUE),
+  trt_ref = "PBO"
 )
 ```
 
