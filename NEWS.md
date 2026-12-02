@@ -74,6 +74,8 @@ models with a  Normal likelihood and IPD are now labelled informatively.
 dplyr deprecation.
 * Fix: Indexing error in class effects models with contrast data and integration
 points, thanks to @dmcalli2.
+* Fix: The `[dpq]gamma()` functions when providing `shape` and `scale` dropped 
+the `scale` argument and incorrectly used `rate = 1` (PR #73).
 
 # multinma 0.9.1
 
