@@ -388,6 +388,10 @@ test_that("con() prior_baseline fits Student t to baseline_new", {
   expect_equal(bp$df, tf$estimate[["df"]])
 
 
+  expect_message(con("random", c("S2", "S3"), prior_baseline = fit),
+                 glue::glue('Posterior predictive distribution `baseline_new` approximated by a Student t distribution: location = {tf$est[["m"]]}, scale = {tf$est[["s"]]}, df = {tf$est[["df"]]}.'))
+
+
   fit2 <- suppressWarnings(baseline_synthesis(disc_net_3, baseline_trt = "D"))
   rc2 <- con("random", c("S1", "S3"), prior_baseline = fit2)
 

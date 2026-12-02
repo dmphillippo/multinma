@@ -4037,7 +4037,8 @@ con <- function(type = c("fixed", "random"),
       baseline_trt <- levels(prior_baseline$network$treatments)[1]
       prior_baseline <- fit_baseline_prior(prior_baseline)
 
-      inform(glue::glue("Posterior predictive distribution `baseline_new` approximated by a {prior_baseline$dist} distribution: {paste(names(prior_baseline), prior_baseline, sep = ' = ', collapse = ', ')}."))
+      p <- purrr::list_modify(prior_baseline, dist = purrr::zap(), fun = purrr::zap())
+      inform(glue::glue("Posterior predictive distribution `baseline_new` approximated by a {prior_baseline$dist} distribution: {paste(names(p), p, sep = ' = ', collapse = ', ')}."))
 
     } else if (inherits(prior_baseline, "nma_prior")) {
 
