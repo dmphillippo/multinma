@@ -384,13 +384,25 @@ disconnected networks</h1>
 <span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="fu">library</span>(ggplot2)    <span class="co"># ggplot2 for plotting</span></span>
 <span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12345</span>)     <span class="co"># for reproducibility</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">options</span>(<span class="at">mc.cores =</span> parallel<span class="sc">::</span><span class="fu">detectCores</span>())</span></code></pre></div>
-<p>This vignette demonstrates how to analyse a network that has
-disconnected or single-arm studies with multilevel network
-meta-regression (ML-NMR), using the baseline bridging framework
-presented by <span class="citation">Perren et al. (<a href="#ref-Perren_mlnmrb">In Preparation</a>)</span>. Fixed or random
-baseline bridges may be used, tools are provided to assess the very
-strong assumptions required to form the bridge (conditional constancy of
-absolute effects).</p>
+<p>This vignette demonstrates the analysis of networks with disconnected
+or single-arm studies using the multilevel network meta-regression with
+bridging (ML-NMR-B) framework presented by <span class="citation">Perren
+et al. (<a href="#ref-Perren_mlnmrb">In Preparation</a>)</span>. This
+framework allows networks of any size to be analysed, from unanchored
+indirect comparisons of two single-arm studies to large networks with
+multiple disconnected components. Fixed or random baseline bridges may
+be used to connect the disconnected/single-arm studies, and multiple
+bridges can be combined in a single analysis where there are multiple
+disconnected components. Bridging requires the strong assumption of
+conditional constancy of absolute effects: that absolute outcomes are
+exchangeable between the bridged studies after adjusting for observed
+prognostic factors and effect modifiers. In other words, we need to be
+able to reliably predict absolute outcomes across the bridge with the
+fitted model. We suggest tools which may be used to assess this strong
+assumption, alongside clinical expertise, including i) population
+overlap on observed covariates; ii) magnitude of residual baseline
+heterogeneity in a random baseline bridge model; and iii) predictive
+performance measures.</p>
 <p>We use the plaque psoriasis network of <span class="citation">Phillippo et al. (<a href="#ref-Phillippo2022">2022</a>)</span> (see
 <code>vignette(&quot;example_plaque_psoriasis&quot;)</code>), and deliberately
 disconnect it by removing arms, so that the results from each bridging
@@ -704,11 +716,11 @@ decomposition reparameterises the regression which typically makes
 sampling more efficient, but the introduction of the random baseline
 effects breaks the nice properties of the reparameterisation and makes
 sampling very slow. We use a weakly-informative <span class="math inline">\(\textrm{half-N}(0, 2^2)\)</span> prior for the
-baseline random effect sd. A small number of divergent transitions are
-observed in the upper tail of this heterogeneity parameter, due to the
-small number of studies with which to estimate it. These may be removed
-by increasing <code>adapt_delta</code> or by tightening this prior
-distribution.</p>
+baseline random effect sd. A small number of divergent transitions may
+be observed in the upper tail of this heterogeneity parameter, due to
+the small number of studies with which to estimate it. These may be
+removed by increasing <code>adapt_delta</code> or by tightening this
+prior distribution.</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>pso_fit_bs <span class="ot">&lt;-</span> <span class="fu">baseline_synthesis</span>(pso_net_disc,</span>
 <span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>                                 <span class="at">trt_effects =</span> <span class="st">&quot;fixed&quot;</span>,</span>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>                                 <span class="at">link =</span> <span class="st">&quot;probit&quot;</span>,</span>
@@ -801,9 +813,8 @@ with all three disconnected studies:</p>
 <span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a>                        <span class="at">prior_aux =</span> <span class="fu">flat</span>(),</span>
 <span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a>                        <span class="at">QR =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a>                        <span class="at">init_r =</span> <span class="fl">0.2</span>)</span>
-<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a><span class="co">#&gt; Posterior predictive distribution `baseline_new` approximated by a Student t distribution: dist =</span></span>
-<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a><span class="co">#&gt; Student t, fun = student_t, location = -1.63006262066901, scale = 0.113389690295396, df =</span></span>
-<span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a><span class="co">#&gt; 3.38487164938086.</span></span></code></pre></div>
+<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a><span class="co">#&gt; Posterior predictive distribution `baseline_new` approximated by a Student t distribution: </span></span>
+<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a><span class="co">#&gt; location = -1.63006262066901, scale = 0.113389690295396, df = 3.38487164938086.</span></span></code></pre></div>
 <p>Then we apply the predictive prior to form a random baseline bridge
 with ERASURE only, the study with greatest overlap with the reference
 sub-network:</p>
@@ -821,9 +832,8 @@ sub-network:</p>
 <span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a>                        <span class="at">prior_aux =</span> <span class="fu">flat</span>(),</span>
 <span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a>                        <span class="at">QR =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a>                        <span class="at">init_r =</span> <span class="fl">0.2</span>)</span>
-<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a><span class="co">#&gt; Posterior predictive distribution `baseline_new` approximated by a Student t distribution: dist =</span></span>
-<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a><span class="co">#&gt; Student t, fun = student_t, location = -1.63006262066901, scale = 0.113389690295396, df =</span></span>
-<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a><span class="co">#&gt; 3.38487164938086.</span></span></code></pre></div>
+<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a><span class="co">#&gt; Posterior predictive distribution `baseline_new` approximated by a Student t distribution: </span></span>
+<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a><span class="co">#&gt; location = -1.63006262066901, scale = 0.113389690295396, df = 3.38487164938086.</span></span></code></pre></div>
 </div>
 </div>
 <div id="fixed-baseline-bridge" class="section level1">

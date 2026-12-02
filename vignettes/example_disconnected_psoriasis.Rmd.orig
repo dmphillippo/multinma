@@ -26,8 +26,12 @@ nc <- switch(tolower(Sys.getenv("_R_CHECK_LIMIT_CORES_")),
 options(mc.cores = nc)
 ```
 
-This vignette demonstrates how to analyse a network that has disconnected or single-arm studies with multilevel network meta-regression (ML-NMR), using the baseline bridging framework presented by @Perren_mlnmrb.
-Fixed or random baseline bridges may be used, tools are provided to assess the very strong assumptions required to form the bridge (conditional constancy of absolute effects).
+This vignette demonstrates the analysis of networks with disconnected or single-arm studies using the multilevel network meta-regression with bridging (ML-NMR-B) framework presented by @Perren_mlnmrb.
+This framework allows networks of any size to be analysed, from unanchored indirect comparisons of two single-arm studies to large networks with multiple disconnected components.
+Fixed or random baseline bridges may be used to connect the disconnected/single-arm studies, and multiple bridges can be combined in a single analysis where there are multiple disconnected components.
+Bridging requires the strong assumption of conditional constancy of absolute effects: that absolute outcomes are exchangeable between the bridged studies after adjusting for observed prognostic factors and effect modifiers. 
+In other words, we need to be able to reliably predict absolute outcomes across the bridge with the fitted model.
+We suggest tools which may be used to assess this strong assumption, alongside clinical expertise, including i) population overlap on observed covariates; ii) magnitude of residual baseline heterogeneity in a random baseline bridge model; and iii) predictive performance measures.
 
 We use the plaque psoriasis network of @Phillippo2022 (see `vignette("example_plaque_psoriasis")`), and deliberately disconnect it by removing arms, so that the results from each bridging method can be compared with those from the full connected network.
 
@@ -263,7 +267,7 @@ The `baseline_trt` argument selects the treatment on which to place the random e
 Note that we do not use the QR decomposition here (`QR = FALSE`), unlike for the fixed and external bridges and the full network ML-NMR.
 The QR decomposition reparameterises the regression which typically makes sampling more efficient, but the introduction of the random baseline effects breaks the nice properties of the reparameterisation and makes sampling very slow.
 We use a weakly-informative $\textrm{half-N}(0, 2^2)$ prior for the baseline random effect sd.
-A small number of divergent transitions are observed in the upper tail of this heterogeneity parameter, due to the small number of studies with which to estimate it.
+A small number of divergent transitions may be observed in the upper tail of this heterogeneity parameter, due to the small number of studies with which to estimate it.
 These may be removed by increasing `adapt_delta` or by tightening this prior distribution.
 ```{r pso_fit_bs}
 pso_fit_bs <- baseline_synthesis(pso_net_disc,
