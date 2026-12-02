@@ -38,6 +38,9 @@ single-arm studies are included in the network at setup stage. By default a
 warning will be given (except for survival data), but this can be changed to an
 error or an information message.
 
+* These features are demonstrated in a new vignette, based on artificially 
+disconnected versions of the plaque psoriasis network.
+
 ## Feature: Baseline synthesis models
 
 * The new `baseline_synthesis()` function fits baseline synthesis models. A 
@@ -74,6 +77,8 @@ models with a  Normal likelihood and IPD are now labelled informatively.
 dplyr deprecation.
 * Fix: Indexing error in class effects models with contrast data and integration
 points, thanks to @dmcalli2.
+* Fix: The `[dpq]gamma()` functions when providing `shape` and `scale` dropped 
+the `scale` argument and incorrectly used `rate = 1` (PR #73).
 * Fix: `predict()` for baseline risk meta-regression models (`regression = ~.mu:.trt`)
 did not include the study baseline $\mu_j$ in the baseline risk interaction
 $\beta_k(\mu_j - \bar{x}_\mu)$, so predictions did not match the fitted model

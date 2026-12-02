@@ -18,13 +18,18 @@ con(
 \item{studies}{Vector of study names.}
 
 \item{prior_baseline}{Prior distribution for the baseline parameters of
-\code{studies} when \code{type = "random"}, as a \link{nma_prior} object (see \link{priors}).}
+\code{studies} when \code{type = "random"}. Either a \link{nma_prior} object (see
+\link{priors}), or a \code{stan_baseline} object returned by \code{\link[=baseline_synthesis]{baseline_synthesis()}}.
+If the latter, a Student t distribution will be fit to the posterior
+predictive distribution for a new study baseline and used as a predictive
+prior distribution.}
 
 \item{baseline_trt}{Which treatment the baseline prior distribution applies
 to, when \code{type = "random"}. By default, the random baseline prior will be
 placed on the network reference treatment. This should be changed if, for
 example, the prior was obtained from a baseline synthesis of a different
-treatment.}
+treatment. If \code{prior_baseline} is the result of a call to
+\code{\link[=baseline_synthesis]{baseline_synthesis()}}, \code{baseline_trt} will be set automatically.}
 }
 \value{
 An object of class \code{nma_connect}.

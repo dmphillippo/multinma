@@ -78,7 +78,8 @@ Suggests:
     pkgdown,
     splines2 (>= 0.5.0),
     flexsurv,
-    rstpm2
+    rstpm2,
+    MASS
 RdMacros: Rdpack
 URL: https://dmphillippo.github.io/multinma/, https://github.com/dmphillippo/multinma
 BugReports: https://github.com/dmphillippo/multinma/issues
