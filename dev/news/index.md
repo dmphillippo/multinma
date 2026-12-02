@@ -107,6 +107,9 @@
 - Fix: Indexing error in class effects models with contrast data and
   integration points, thanks to
   [@dmcalli2](https://github.com/dmcalli2).
+- Fix: The `[dpq]gamma()` functions when providing `shape` and `scale`
+  dropped the `scale` argument and incorrectly used `rate = 1` (PR
+  [\#73](https://github.com/dmphillippo/multinma/issues/73)).
 
 ## multinma 0.9.1
 

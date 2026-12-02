@@ -93,6 +93,7 @@
 <li>Improvement: The arm-level outcome standard deviation parameters <code>sigma</code> in models with a Normal likelihood and IPD are now labelled informatively.</li>
 <li>Fix: Error in <code><a href="../reference/dic.html">dic()</a></code> for models with IPD and a Normal likelihood, caused by dplyr deprecation.</li>
 <li>Fix: Indexing error in class effects models with contrast data and integration points, thanks to <a href="https://github.com/dmcalli2" class="external-link">@dmcalli2</a>.</li>
+<li>Fix: The <code>[dpq]gamma()</code> functions when providing <code>shape</code> and <code>scale</code> dropped the <code>scale</code> argument and incorrectly used <code>rate = 1</code> (PR <a href="https://github.com/dmphillippo/multinma/issues/73" class="external-link">#73</a>).</li>
 </ul></div>
 </div>
     <div class="section level2">
