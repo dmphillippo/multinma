@@ -276,8 +276,6 @@ This two-stage approach preserves randomisation and avoids introducing bias with
 ## Stage 1: Baseline synthesis
 We fit a baseline synthesis model with `baseline_synthesis()`, placing a random effect on the study baselines (on placebo) in the reference sub-network.
 The `baseline_trt` argument selects the treatment on which to place the random effect for baseline synthesis.
-Note that we do not use the QR decomposition here (`QR = FALSE`), unlike for the fixed bridge and the full network ML-NMR.
-The QR decomposition reparameterises the regression which typically makes sampling more efficient, but the introduction of the random baseline effects breaks the nice properties of the reparameterisation and makes sampling very slow.
 We use a weakly-informative $\textrm{half-N}(0, 2^2)$ prior for the baseline random effect sd.
 A small number of divergent transitions may be observed in the upper tail of this heterogeneity parameter, due to the small number of studies with which to estimate it.
 These may be removed by increasing `adapt_delta` or by tightening this prior distribution.
@@ -294,7 +292,7 @@ pso_fit_bs <- baseline_synthesis(pso_net_disc,
                                  prior_trt = normal(scale = 10),
                                  prior_reg = normal(scale = 10),
                                  prior_aux = flat(),
-                                 QR = FALSE,
+                                 QR = TRUE,
                                  init_r = 0.2)
 #> Warning: There were 2 divergent transitions after warmup. See
 #> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
@@ -357,6 +355,8 @@ This approximation is performed automatically by the `con()` function in stage t
 We fit an ML-NMR model to the disconnected network, using the `connect_baseline` argument with `con(type = "random")` to set up the random baseline bridge.
 We provide the fitted stage 1 baseline synthesis to `prior_baseline`, which will automatically calculate the Student t approximation for the predictive distribution `baseline_new`, using this as the predictive prior distribution for the baseline parameters of the disconnected studies specified in `studies`.
 `prior_baseline` will also take the usual prior distributions available in the package, if this is to be provided from a different source.
+Note that we do not use the QR decomposition here (`QR = FALSE`), unlike for the fixed bridge and the full network ML-NMR.
+The QR decomposition reparameterises the regression which typically makes sampling more efficient, but the introduction of the informative predictive prior distributions breaks the nice properties of the reparameterisation and makes sampling very slow.
 
 First we apply this predictive prior to form a random baseline bridge with all three disconnected studies:
 

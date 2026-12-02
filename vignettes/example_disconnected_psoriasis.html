@@ -642,18 +642,13 @@ connected comparisons.</p>
 <code>baseline_synthesis()</code>, placing a random effect on the study
 baselines (on placebo) in the reference sub-network. The
 <code>baseline_trt</code> argument selects the treatment on which to
-place the random effect for baseline synthesis. Note that we do not use
-the QR decomposition here (<code>QR = FALSE</code>), unlike for the
-fixed bridge and the full network ML-NMR. The QR decomposition
-reparameterises the regression which typically makes sampling more
-efficient, but the introduction of the random baseline effects breaks
-the nice properties of the reparameterisation and makes sampling very
-slow. We use a weakly-informative <span class="math inline">\(\textrm{half-N}(0, 2^2)\)</span> prior for the
-baseline random effect sd. A small number of divergent transitions may
-be observed in the upper tail of this heterogeneity parameter, due to
-the small number of studies with which to estimate it. These may be
-removed by increasing <code>adapt_delta</code> or by tightening this
-prior distribution.</p>
+place the random effect for baseline synthesis. We use a
+weakly-informative <span class="math inline">\(\textrm{half-N}(0,
+2^2)\)</span> prior for the baseline random effect sd. A small number of
+divergent transitions may be observed in the upper tail of this
+heterogeneity parameter, due to the small number of studies with which
+to estimate it. These may be removed by increasing
+<code>adapt_delta</code> or by tightening this prior distribution.</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>pso_fit_bs <span class="ot">&lt;-</span> <span class="fu">baseline_synthesis</span>(pso_net_disc,</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>                                 <span class="at">trt_effects =</span> <span class="st">&quot;fixed&quot;</span>,</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>                                 <span class="at">link =</span> <span class="st">&quot;probit&quot;</span>,</span>
@@ -665,7 +660,7 @@ prior distribution.</p>
 <span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>                                 <span class="at">prior_trt =</span> <span class="fu">normal</span>(<span class="at">scale =</span> <span class="dv">10</span>),</span>
 <span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>                                 <span class="at">prior_reg =</span> <span class="fu">normal</span>(<span class="at">scale =</span> <span class="dv">10</span>),</span>
 <span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>                                 <span class="at">prior_aux =</span> <span class="fu">flat</span>(),</span>
-<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>                                 <span class="at">QR =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>                                 <span class="at">QR =</span> <span class="cn">TRUE</span>,</span>
 <span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>                                 <span class="at">init_r =</span> <span class="fl">0.2</span>)</span>
 <span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="co">#&gt; Warning: There were 2 divergent transitions after warmup. See</span></span>
 <span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a><span class="co">#&gt; https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup</span></span>
@@ -733,7 +728,13 @@ Student t approximation for the predictive distribution
 distribution for the baseline parameters of the disconnected studies
 specified in <code>studies</code>. <code>prior_baseline</code> will also
 take the usual prior distributions available in the package, if this is
-to be provided from a different source.</p>
+to be provided from a different source. Note that we do not use the QR
+decomposition here (<code>QR = FALSE</code>), unlike for the fixed
+bridge and the full network ML-NMR. The QR decomposition reparameterises
+the regression which typically makes sampling more efficient, but the
+introduction of the informative predictive prior distributions breaks
+the nice properties of the reparameterisation and makes sampling very
+slow.</p>
 <p>First we apply this predictive prior to form a random baseline bridge
 with all three disconnected studies:</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>pso_fit_random_3 <span class="ot">&lt;-</span> <span class="fu">nma</span>(pso_net_disc,</span>
