@@ -29,10 +29,15 @@ con(
 - prior_baseline:
 
   Prior distribution for the baseline parameters of `studies` when
-  `type = "random"`, as a
+  `type = "random"`. Either a
   [nma_prior](https://dmphillippo.github.io/multinma/dev/reference/nma_prior-class.md)
   object (see
-  [priors](https://dmphillippo.github.io/multinma/dev/reference/priors.md)).
+  [priors](https://dmphillippo.github.io/multinma/dev/reference/priors.md)),
+  or a `stan_baseline` object returned by
+  [`baseline_synthesis()`](https://dmphillippo.github.io/multinma/dev/reference/baseline_synthesis.md).
+  If the latter, a Student t distribution will be fit to the posterior
+  predictive distribution for a new study baseline and used as a
+  predictive prior distribution.
 
 - baseline_trt:
 
@@ -40,7 +45,9 @@ con(
   `type = "random"`. By default, the random baseline prior will be
   placed on the network reference treatment. This should be changed if,
   for example, the prior was obtained from a baseline synthesis of a
-  different treatment.
+  different treatment. If `prior_baseline` is the result of a call to
+  [`baseline_synthesis()`](https://dmphillippo.github.io/multinma/dev/reference/baseline_synthesis.md),
+  `baseline_trt` will be set automatically.
 
 ## Value
 

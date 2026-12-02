@@ -53,6 +53,9 @@
   stage. By default a warning will be given (except for survival data),
   but this can be changed to an error or an information message.
 
+- These features are demonstrated in a new vignette, based on
+  artificially disconnected versions of the plaque psoriasis network.
+
 ### Feature: Baseline synthesis models
 
 - The new

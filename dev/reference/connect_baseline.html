@@ -31,6 +31,7 @@ single-arm studies."><meta property="og:image" content="https://dmphillippo.gith
     <li><a class="dropdown-item" href="../articles/example_certolizumab.html">Example: Certolizumab</a></li>
     <li><a class="dropdown-item" href="../articles/example_diabetes.html">Example: Diabetes</a></li>
     <li><a class="dropdown-item" href="../articles/example_dietary_fat.html">Example: Dietary fat</a></li>
+    <li><a class="dropdown-item" href="../articles/example_disconnected_psoriasis.html">Example: Plaque psoriasis ML-NMR with disconnected networks</a></li>
     <li><a class="dropdown-item" href="../articles/example_hta_psoriasis.html">Example: Plaque psoriasis HTA report</a></li>
     <li><a class="dropdown-item" href="../articles/example_ndmm.html">Example: Newly diagnosed multiple myeloma</a></li>
     <li><a class="dropdown-item" href="../articles/example_parkinsons.html">Example: Parkinson's disease</a></li>
@@ -93,7 +94,11 @@ single-arm studies.</p>
 
 <dt id="arg-prior-baseline">prior_baseline<a class="anchor" aria-label="anchor" href="#arg-prior-baseline"></a></dt>
 <dd><p>Prior distribution for the baseline parameters of
-<code>studies</code> when <code>type = "random"</code>, as a <a href="nma_prior-class.html">nma_prior</a> object (see <a href="priors.html">priors</a>).</p></dd>
+<code>studies</code> when <code>type = "random"</code>. Either a <a href="nma_prior-class.html">nma_prior</a> object (see
+<a href="priors.html">priors</a>), or a <code>stan_baseline</code> object returned by <code><a href="baseline_synthesis.html">baseline_synthesis()</a></code>.
+If the latter, a Student t distribution will be fit to the posterior
+predictive distribution for a new study baseline and used as a predictive
+prior distribution.</p></dd>
 
 
 <dt id="arg-baseline-trt">baseline_trt<a class="anchor" aria-label="anchor" href="#arg-baseline-trt"></a></dt>
@@ -101,7 +106,8 @@ single-arm studies.</p>
 to, when <code>type = "random"</code>. By default, the random baseline prior will be
 placed on the network reference treatment. This should be changed if, for
 example, the prior was obtained from a baseline synthesis of a different
-treatment.</p></dd>
+treatment. If <code>prior_baseline</code> is the result of a call to
+<code><a href="baseline_synthesis.html">baseline_synthesis()</a></code>, <code>baseline_trt</code> will be set automatically.</p></dd>
 
 </dl></div>
     <div class="section level2">
