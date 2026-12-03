@@ -286,6 +286,33 @@ test_that("FE relative effects", {
   expect_equivalent(cert_releff_FE$`97.5%`, tsd_FE$upper, tolerance = tol)
 })
 
+test_that("FE marginal effects equal relative effects", {
+  cert_marg_FE <- as.data.frame(marginal_effects(cert_fit_FE, mtype = "link",
+                                                 baseline = distr(function(p) cert_fit_FE$xbar[[".mu"]]),
+                                                 baseline_type = "link"))
+  
+  expect_equivalent(cert_marg_FE$mean, tsd_FE$mean, tolerance = tol)
+  expect_equivalent(cert_marg_FE$sd, tsd_FE$sd, tolerance = tol)
+  expect_equivalent(cert_marg_FE$`2.5%`, tsd_FE$lower, tolerance = tol)
+  expect_equivalent(cert_marg_FE$`97.5%`, tsd_FE$upper, tolerance = tol)
+  
+  expect_equal(unname(relative_effects(cert_fit_FE, summary = FALSE)$sim), 
+               unname(marginal_effects(cert_fit_FE, mtype = "link", summary = FALSE)$sim),
+               tolerance = sqrt(.Machine$double.eps))
+})
+
+test_that("FE predictions", {
+  p_FE <- predict(cert_fit_FE, baseline = distr(function(p) 0.1), summary = FALSE)$sim
+  expect_true(all(p_FE[, , "pred[New 1: Placebo]"] == 0.1))
+  
+  expect_equal(unname(marginal_effects(cert_fit_FE, mtype = "link", baseline = distr(function(p) 0.1), summary = FALSE)$sim),
+               unname(relative_effects(cert_fit_FE, newdata = data.frame(.mu = 0.1), summary = FALSE)$sim), 
+               tolerance = sqrt(.Machine$double.eps))
+  
+  p_FE <- predict(cert_fit_FE, baseline = distr(function(p) 0.1), baseline_trt = "CZP", summary = FALSE)$sim
+  expect_true(all(p_FE[, , "pred[New 1: CZP]"] - 0.1 < sqrt(.Machine$double.eps)))
+})
+
 # RE Relative effects
 tsd_RE <- tribble(
 ~trt          , ~mean, ~sd , ~lower, ~upper,
@@ -305,6 +332,33 @@ test_that("RE relative effects", {
   expect_equivalent(cert_releff_RE$sd, tsd_RE$sd, tolerance = tol)
   expect_equivalent(cert_releff_RE$`2.5%`, tsd_RE$lower, tolerance = tol)
   expect_equivalent(cert_releff_RE$`97.5%`, tsd_RE$upper, tolerance = tol)
+})
+
+test_that("RE marginal effects equal relative effects", {
+  cert_marg_RE <- as.data.frame(marginal_effects(cert_fit_RE, mtype = "link",
+                                                 baseline = distr(function(p) cert_fit_RE$xbar[[".mu"]]),
+                                                 baseline_type = "link"))
+  
+  expect_equivalent(cert_marg_RE$mean, tsd_RE$mean, tolerance = tol)
+  expect_equivalent(cert_marg_RE$sd, tsd_RE$sd, tolerance = tol)
+  expect_equivalent(cert_marg_RE$`2.5%`, tsd_RE$lower, tolerance = tol)
+  expect_equivalent(cert_marg_RE$`97.5%`, tsd_RE$upper, tolerance = tol)
+  
+  expect_equal(unname(relative_effects(cert_fit_RE, summary = FALSE)$sim), 
+               unname(marginal_effects(cert_fit_RE, mtype = "link", summary = FALSE)$sim),
+               tolerance = sqrt(.Machine$double.eps))
+})
+
+test_that("RE predictions", {
+  p_RE <- predict(cert_fit_RE, baseline = distr(function(p) 0.1), summary = FALSE)$sim
+  expect_true(all(p_RE[, , "pred[New 1: Placebo]"] == 0.1))
+  
+  expect_equal(unname(marginal_effects(cert_fit_RE, mtype = "link", baseline = distr(function(p) 0.1), summary = FALSE)$sim),
+               unname(relative_effects(cert_fit_RE, newdata = data.frame(.mu = 0.1), summary = FALSE)$sim), 
+               tolerance = sqrt(.Machine$double.eps))
+  
+  p_RE <- predict(cert_fit_RE, baseline = distr(function(p) 0.1), baseline_trt = "CZP", summary = FALSE)$sim
+  expect_true(all(p_RE[, , "pred[New 1: CZP]"] - 0.1 < sqrt(.Machine$double.eps)))
 })
 
 cert_fit_RE_mu <- summary(cert_fit_RE, pars = "mu")

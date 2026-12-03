@@ -3764,6 +3764,13 @@ test_that("BRMR relative effects depend on the specified baseline (AgD)", {
     expect_equal(log_or(p0),
                  cert_draws[ , , "d[CZP]"] +
                    cert_draws[ , , "beta[.trtCZP:.mu]"] * (qlogis(p0) - cert_xbar_mu))
+
+    bd <- distr(qunif, min = p0, max = p0)
+    expect_equal(unname(log_or(p0)),
+                 marginal_effects(cert_fit_brmr, summary = FALSE,
+                                  mtype = "link",
+                                  baseline = bd,
+                                  baseline_type = "response")$sims[, , "marg[New 1: CZP]"])
   }
   expect_false(isTRUE(all.equal(log_or(0.1), log_or(0.6))))
 })
@@ -3779,6 +3786,15 @@ test_that("BRMR predictions agree with relative effects at the specified baselin
 
     expect_equal(pred[ , , "pred[New 1: CZP]"] - pred[ , , "pred[New 1: Placebo]"],
                  re[ , , "d[New 1: CZP]"])
+
+    bd <- distr(qunif, min = p0, max = p0)
+    expect_equal(unname(relative_effects(cert_fit_brmr,
+                                         newdata = data.frame(.mu = qlogis(p0)),
+                                         summary = FALSE)$sims),
+                 unname(marginal_effects(cert_fit_brmr, summary = FALSE,
+                                         mtype = "link",
+                                         baseline = bd,
+                                         baseline_type = "response")$sims))
   }
 })
 
