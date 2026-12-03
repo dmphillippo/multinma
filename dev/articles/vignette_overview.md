@@ -63,7 +63,7 @@ of the Royal Statistical Society: Series A (Statistics in Society)* 183
 Phillippo, D. M., S. Dias, A. E. Ades, et al. 2022. “Validating the
 Assumptions of Population Adjustment: Application of Multilevel Network
 Meta-Regression to a Network of Treatments for Plaque Psoriasis.”
-*Medical Decision Making*, ahead of print.
+*Medical Decision Making* 43 (1): 53–67.
 <https://doi.org/10.1177/0272989X221117162>.
 
 Turner, R. M., J. Davey, M. J. Clarke, S. G. Thompson, and J. P. T.

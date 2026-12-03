@@ -458,7 +458,7 @@ print(pso_fit_FE)
 #> d[SEC_300]                              2.68  6502    1
 #> lp__                                -1570.45  1745    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  2 17:39:11 2026.
+#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 17:45:07 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -614,7 +614,7 @@ print(pso_fit_RE)
 #> lp__                                -1572.13   911 1.01
 #> tau                                     0.46   570 1.00
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  2 17:42:17 2026.
+#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 17:48:48 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -2773,7 +2773,7 @@ of the Royal Statistical Society: Series A (Statistics in Society)* 183
 Phillippo, D. M., S. Dias, A. E. Ades, et al. 2022. “Validating the
 Assumptions of Population Adjustment: Application of Multilevel Network
 Meta-Regression to a Network of Treatments for Plaque Psoriasis.”
-*Medical Decision Making*, ahead of print.
+*Medical Decision Making* 43 (1): 53–67.
 <https://doi.org/10.1177/0272989X221117162>.
 
 Reich, K., U. Mrowietz, M. A. Radtke, et al. 2015. “Drug Safety of

@@ -91,9 +91,9 @@ smk_net
 
 # Convert to igraph object
 igraph::as.igraph(smk_net)  # Edges combined by default
-#> IGRAPH d5f0392 UN-- 4 6 -- 
+#> IGRAPH db4b697 UN-- 4 6 -- 
 #> + attr: name (v/c), .sample_size (v/n), .type (e/c), .nstudy (e/n)
-#> + edges from d5f0392 (vertex names):
+#> + edges from db4b697 (vertex names):
 #> [1] No intervention       --Group counselling     
 #> [2] No intervention       --Individual counselling
 #> [3] Group counselling     --Individual counselling
@@ -101,9 +101,9 @@ igraph::as.igraph(smk_net)  # Edges combined by default
 #> [5] Group counselling     --Self-help             
 #> [6] Individual counselling--Self-help             
 igraph::as.igraph(smk_net, collapse = FALSE)  # Without combining edges
-#> IGRAPH 0d80c2f UN-- 4 28 -- 
+#> IGRAPH 67dc103 UN-- 4 28 -- 
 #> + attr: name (v/c), .sample_size (v/n), .study (e/x), .type (e/c)
-#> + edges from 0d80c2f (vertex names):
+#> + edges from 67dc103 (vertex names):
 #>  [1] No intervention       --Group counselling     
 #>  [2] No intervention       --Individual counselling
 #>  [3] Group counselling     --Individual counselling

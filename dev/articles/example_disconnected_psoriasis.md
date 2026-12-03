@@ -30,11 +30,11 @@ options(mc.cores = parallel::detectCores())
 
 This vignette demonstrates the analysis of networks with disconnected or
 single-arm studies using the multilevel network meta-regression with
-bridging (ML-NMR-B) framework presented by Perren et al. ([In
-Preparation](#ref-Perren_mlnmrb)). This framework allows networks of any
-size to be analysed, from unanchored indirect comparisons of two
-single-arm studies to large networks with multiple disconnected
-components. Fixed or random baseline bridges may be used to connect the
+bridging (ML-NMR-B) framework presented by Perren et al.
+([2026](#ref-Perren_mlnmrb)). This framework allows networks of any size
+to be analysed, from unanchored indirect comparisons of two single-arm
+studies to large networks with multiple disconnected components. Fixed
+or random baseline bridges may be used to connect the
 disconnected/single-arm studies, and multiple bridges can be combined in
 a single analysis where there are multiple disconnected components.
 Bridging requires the strong assumption of conditional constancy of
@@ -642,8 +642,7 @@ on observed and unobserved differences between study populations:
     assumption. If there is substantial unexplained variation then this
     assumption is unlikely to be reasonable.
 
-Further details are given by Perren et al. ([In
-Preparation](#ref-Perren_mlnmrb)).
+Further details are given by Perren et al. ([2026](#ref-Perren_mlnmrb)).
 
 ## Single-arm unanchored indirect comparison
 
@@ -718,8 +717,7 @@ We then form an unanchored population-adjusted indirect comparison using
 the fixed baseline bridge ML-NMR model. Note that we cannot estimate any
 effect modifier interactions here: doing so requires comparative
 evidence from one or more IPD studies, or from multiple AgD studies at a
-range of covariate values ([Perren et al. In
-Preparation](#ref-Perren_mlnmrb)).
+range of covariate values ([Perren et al. 2026](#ref-Perren_mlnmrb)).
 
 ``` r
 
@@ -806,12 +804,13 @@ loo_predictive_metric(unanc_fit, metric = "mse")  # Brier score
 
 ## References
 
-Perren, S. J., H. Pedder, N. J. Welton, and D. M. Phillippo. In
-Preparation. *Bridging Disconnected Networks and Single-Arm Studies with
-Multilevel Network Meta-Regression (ML-NMR-B)*. In Preparation.
+Perren, S. J., H. Pedder, N. J. Welton, and D. M. Phillippo. 2026.
+*Bridging Disconnected Networks and Single-Arm Studies with Multilevel
+Network Meta-Regression (ML-NMR-B)*. Preprint; arXiv.
+<https://doi.org/10.48550/arXiv.2612.04089>.
 
 Phillippo, D. M., S. Dias, A. E. Ades, et al. 2022. “Validating the
 Assumptions of Population Adjustment: Application of Multilevel Network
 Meta-Regression to a Network of Treatments for Plaque Psoriasis.”
-*Medical Decision Making*, ahead of print.
+*Medical Decision Making* 43 (1): 53–67.
 <https://doi.org/10.1177/0272989X221117162>.

@@ -46,3 +46,35 @@ Statistical Society: Series A (Statistics in Society)*, **183**(3),
       number = {3},
       pages = {1189-1210},
     }
+
+Phillippo DM, Dias S, Ades AE, Welton NJ (2026). “Multilevel network
+meta-regression for general likelihoods: synthesis of individual and
+aggregate data with applications to survival analysis.” *Journal of the
+Royal Statistical Society: Series A (Statistics in Society)*,
+**189**(3), 1856-1875.
+[doi:10.1093/jrsssa/qnaf169](https://doi.org/10.1093/jrsssa/qnaf169).
+
+    @Article{,
+      title = {Multilevel network meta-regression for general likelihoods: synthesis of individual and aggregate data with applications to survival analysis},
+      author = {David M. Phillippo and Sofia Dias and A. E. Ades and Nicky J. Welton},
+      year = {2026},
+      doi = {10.1093/jrsssa/qnaf169},
+      journal = {Journal of the Royal Statistical Society: Series A (Statistics in Society)},
+      volume = {189},
+      number = {3},
+      pages = {1856-1875},
+    }
+
+Perren SJ, Hugo Pedder, Welton NJ, Phillippo DM (2026). “Bridging
+disconnected networks and single-arm studies with multilevel network
+meta-regression (ML-NMR-B).”
+[doi:10.48550/arXiv.2612.04089](https://doi.org/10.48550/arXiv.2612.04089).
+arXiv:2612.04089 \[stat.ME\].
+
+    @Misc{,
+      title = {Bridging disconnected networks and single-arm studies with multilevel network meta-regression (ML-NMR-B)},
+      author = {Samuel J. Perren and {Hugo Pedder} and Nicky J. Welton and David M. Phillippo},
+      year = {2026},
+      doi = {10.48550/arXiv.2612.04089},
+      eprint = {arXiv:2612.04089 [stat.ME]},
+    }
