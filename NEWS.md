@@ -79,12 +79,14 @@ dplyr deprecation.
 points, thanks to @dmcalli2.
 * Fix: The `[dpq]gamma()` functions when providing `shape` and `scale` dropped 
 the `scale` argument and incorrectly used `rate = 1` (PR #73).
-* Fix: `predict()` for baseline risk meta-regression models (`regression = ~.mu:.trt`)
-did not include the study baseline $\mu_j$ in the baseline risk interaction
-$\beta_k(\mu_j - \bar{x}_\mu)$, so predictions did not match the fitted model
-and predicted relative effects did not depend on `baseline`. Baseline risk
-interactions are now handled correctly for aggregate, individual, and survival
-predictions, including with `baseline_trt` and `baseline_level = "aggregate"`.
+* Fix: `predict()` and `marginal_effects()` for baseline risk meta-regression 
+models (`regression = ~.mu:.trt`) did not include the study baseline $\mu$ in 
+the baseline risk interaction $\beta_k(\mu - \bar{x}_\mu)$, so predictions did
+not match the fitted model and absolute predictions and marginal effects against
+a given baseline risk did not depend on the provided `baseline`. Baseline risk 
+interactions are now handled correctly by `predict()` and `marginal_effects()` 
+for aggregate, individual, and survival predictions, including with 
+`baseline_trt` and `baseline_level = "aggregate"` (#70, PR #71).
 
 # multinma 0.9.1
 
