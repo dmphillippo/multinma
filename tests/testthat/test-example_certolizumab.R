@@ -273,6 +273,10 @@ test_that("FE predictions", {
   
   p_FE <- predict(cert_fit_FE, baseline = distr(function(p) 0.1), baseline_trt = "CZP", summary = FALSE)$sim
   expect_true(all(p_FE[, , "pred[New 1: CZP]"] - 0.1 < sqrt(.Machine$double.eps)))
+  
+  fitted <- unclass(qlogis(sweep(as.array(cert_fit_FE, pars = "fitted_agd_arm"), 3, certolizumab$n, "/")))
+  predicted <- predict(cert_fit_FE, type = "link", expand = FALSE, summary = FALSE)$sim[, , gsub("^fitted_agd_arm\\[", "pred[", dimnames(fitted)[[3]], )]
+  expect_equivalent(predicted, fitted, tolerance = sqrt(.Machine$double.eps))
 })
 
 # RE Relative effects
@@ -322,6 +326,12 @@ test_that("RE predictions", {
   
   p_RE <- predict(cert_fit_RE, baseline = distr(function(p) 0.1), baseline_trt = "CZP", summary = FALSE)$sim
   expect_true(all(p_RE[, , "pred[New 1: CZP]"] - 0.1 < sqrt(.Machine$double.eps)))
+  
+  # Should be close but not exact - fitted uses delta, predicted uses d
+  skip_on_ci()
+  fitted <- unclass(qlogis(sweep(as.array(cert_fit_RE, pars = "fitted_agd_arm"), 3, certolizumab$n, "/")))
+  predicted <- predict(cert_fit_RE, type = "link", expand = FALSE, summary = FALSE)$sim[, , gsub("^fitted_agd_arm\\[", "pred[", dimnames(fitted)[[3]], )]
+  expect_equivalent(predicted, fitted, tolerance = 0.2)
 })
 
 cert_fit_RE_mu <- summary(cert_fit_RE, pars = "mu")
