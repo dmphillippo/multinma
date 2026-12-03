@@ -248,8 +248,9 @@ test_that("FE relative effects", {
 })
 
 test_that("FE marginal effects equal relative effects", {
+  bd <- distr(function(p) cert_fit_FE$xbar[[".mu"]])
   cert_marg_FE <- as.data.frame(marginal_effects(cert_fit_FE, mtype = "link",
-                                                 baseline = distr(function(p) cert_fit_FE$xbar[[".mu"]]),
+                                                 baseline = bd,
                                                  baseline_type = "link"))
   
   expect_equivalent(cert_marg_FE$mean, tsd_FE$mean, tolerance = tol)
@@ -296,8 +297,9 @@ test_that("RE relative effects", {
 })
 
 test_that("RE marginal effects equal relative effects", {
+  bd <- distr(function(p) cert_fit_RE$xbar[[".mu"]])
   cert_marg_RE <- as.data.frame(marginal_effects(cert_fit_RE, mtype = "link",
-                                                 baseline = distr(function(p) cert_fit_RE$xbar[[".mu"]]),
+                                                 baseline = bd,
                                                  baseline_type = "link"))
   
   expect_equivalent(cert_marg_RE$mean, tsd_RE$mean, tolerance = tol)
