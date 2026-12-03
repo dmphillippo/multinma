@@ -1526,7 +1526,7 @@ predict.stan_nma <- function(object, ...,
       # With baseline risk meta-regression, the linear predictor on baseline_trt
       # is mu + d_k + b_k * (mu - xbar_mu), where b_k is the baseline risk
       # interaction coefficient for baseline_trt
-      if (baseline_trt != nrt && any(grepl("(^\\.mu\\:)|(\\:\\.mu$)", colnames(X_all)))) {
+      if (baseline_trt != nrt && any(grepl("(^\\.mu\\:\\.trt)|(^\\.trt.+\\:\\.mu$)", colnames(X_all)))) {
         pd_trt_ref1 <- preddat[1, , drop = FALSE]
         pd_trt_ref1$.trt <- factor(baseline_trt, levels = levels(object$network$treatments))
         if (!is.null(object$network$classes)) {
@@ -1538,7 +1538,7 @@ predict.stan_nma <- function(object, ...,
                                             consistency = object$consistency,
                                             classes = !is.null(object$network$classes),
                                             newdata = TRUE)$X_ipd
-        brmr_trt_ref1 <- grepl("(^\\.mu\\:)|(\\:\\.mu$)", colnames(X_trt_ref1))
+        brmr_trt_ref1 <- grepl("(^\\.mu\\:\\.trt)|(^\\.trt.+\\:\\.mu$)", colnames(X_trt_ref1))
         b_trt_ref <- tcrossprod_mcmc_array(
           post_temp[ , , paste0("beta[", colnames(X_trt_ref1)[brmr_trt_ref1], "]"), drop = FALSE],
           X_trt_ref1[ , brmr_trt_ref1, drop = FALSE])
