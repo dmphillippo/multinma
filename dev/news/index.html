@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multinma</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.9.1.9004</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.9.1.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -96,6 +96,7 @@
 <li>Fix: Error in <code><a href="../reference/dic.html">dic()</a></code> for models with IPD and a Normal likelihood, caused by dplyr deprecation.</li>
 <li>Fix: Indexing error in class effects models with contrast data and integration points, thanks to <a href="https://github.com/dmcalli2" class="external-link">@dmcalli2</a>.</li>
 <li>Fix: The <code>[dpq]gamma()</code> functions when providing <code>shape</code> and <code>scale</code> dropped the <code>scale</code> argument and incorrectly used <code>rate = 1</code> (PR <a href="https://github.com/dmphillippo/multinma/issues/73" class="external-link">#73</a>).</li>
+<li>Fix: <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> and <code><a href="../reference/marginal_effects.html">marginal_effects()</a></code> for baseline risk meta-regression models (<code>regression = ~.mu:.trt</code>) did not include the study baseline <span class="math inline">\mu</span> in the baseline risk interaction <span class="math inline">\beta_k(\mu - \bar{x}_\mu)</span>, so predictions did not match the fitted model and absolute predictions and marginal effects against a given baseline risk did not depend on the provided <code>baseline</code>. Baseline risk interactions are now handled correctly by <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> and <code><a href="../reference/marginal_effects.html">marginal_effects()</a></code> for aggregate, individual, and survival predictions, including with <code>baseline_trt</code> and <code>baseline_level = "aggregate"</code> (<a href="https://github.com/dmphillippo/multinma/issues/70" class="external-link">#70</a>, PR <a href="https://github.com/dmphillippo/multinma/issues/71" class="external-link">#71</a>).</li>
 </ul></div>
 </div>
     <div class="section level2">

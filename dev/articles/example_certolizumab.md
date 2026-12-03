@@ -190,7 +190,7 @@ cert_fit_FE
 #> d[Tocilizumab]                   2.46  2652    1
 #> lp__                         -1703.40  1629    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 17:39:41 2026.
+#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:34:26 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -251,7 +251,7 @@ cert_fit_RE
 #> lp__                         -1706.62   941 1.00
 #> tau                              0.67   609 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 17:39:45 2026.
+#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:34:28 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -560,14 +560,14 @@ values sampled from the `baseline` distribution, for example:
 predict(cert_fit_RE, baseline = distr(qnorm, mean = cert_fit_RE$xbar[[".mu"]], sd = 0.5))
 #> ------------------------------------------------------------------ Study: New 1 ---- 
 #> 
-#>                           mean   sd   2.5%    25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[New 1: Placebo]     -2.42 0.51  -3.43  -2.76 -2.43 -2.08 -1.43     4032     3972    1
-#> pred[New 1: Adalimumab]  -8.12 0.89  -9.65  -8.70 -8.20 -7.64 -6.11     1583     1428    1
-#> pred[New 1: CZP]         -8.47 0.96 -10.13  -9.08 -8.55 -8.00 -6.25     1413     1289    1
-#> pred[New 1: Etanercept]  -8.27 1.07 -10.14  -8.95 -8.37 -7.68 -5.76     1471     1299    1
-#> pred[New 1: Infliximab]  -8.60 0.92 -10.21  -9.19 -8.67 -8.09 -6.54     1483     1497    1
-#> pred[New 1: Rituximab]   -9.94 1.03 -11.83 -10.60 -9.99 -9.32 -7.73     1739     1653    1
-#> pred[New 1: Tocilizumab] -8.05 0.87  -9.54  -8.61 -8.12 -7.57 -6.12     1617     1485    1
+#>                           mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> pred[New 1: Placebo]     -2.42 0.51 -3.43 -2.76 -2.43 -2.08 -1.43     4032     3972 1.00
+#> pred[New 1: Adalimumab]  -0.24 0.21 -0.61 -0.36 -0.25 -0.13  0.23     2455     1487 1.01
+#> pred[New 1: CZP]         -0.59 0.24 -1.07 -0.70 -0.59 -0.48 -0.11     2145     1669 1.00
+#> pred[New 1: Etanercept]  -0.39 0.43 -1.21 -0.65 -0.40 -0.13  0.52     2849     1842 1.00
+#> pred[New 1: Infliximab]  -0.72 0.21 -1.13 -0.83 -0.71 -0.60 -0.28     2573     1816 1.00
+#> pred[New 1: Rituximab]   -2.06 0.56 -3.24 -2.41 -2.03 -1.68 -1.03     4319     2568 1.00
+#> pred[New 1: Tocilizumab] -0.17 0.25 -0.67 -0.31 -0.18 -0.03  0.34     2665     1884 1.00
 ```
 
 When not passing a `baseline` distribution, predictions will be produced
@@ -579,14 +579,14 @@ baseline risk meta-regression.
 predict(cert_fit_RE)
 #> --------------------------------------------------------------- Study: Abe 2006 ---- 
 #> 
-#>                               mean    sd   2.5%    25%    50%   75% 97.5% Bulk_ESS Tail_ESS
-#> pred[Abe 2006: Placebo]     -14.40 12.37 -49.93 -18.44  -9.84 -5.92 -3.40     1202     1642
-#> pred[Abe 2006: Adalimumab]  -14.52 12.43 -50.18 -18.68  -9.97 -6.05 -3.24     1118     1678
-#> pred[Abe 2006: CZP]         -14.88 12.45 -50.41 -19.08 -10.30 -6.38 -3.50     1114     1641
-#> pred[Abe 2006: Etanercept]  -14.67 12.48 -50.50 -18.84 -10.14 -6.20 -3.08     1109     1645
-#> pred[Abe 2006: Infliximab]  -15.00 12.43 -50.47 -19.05 -10.47 -6.49 -3.76     1137     1664
-#> pred[Abe 2006: Rituximab]   -16.34 12.44 -52.00 -20.45 -11.87 -7.93 -4.99     1160     1641
-#> pred[Abe 2006: Tocilizumab] -14.46 12.42 -49.90 -18.55  -9.92 -5.97 -3.25     1144     1642
+#>                               mean    sd   2.5%    25%   50%   75% 97.5% Bulk_ESS Tail_ESS
+#> pred[Abe 2006: Placebo]     -14.40 12.37 -49.93 -18.44 -9.84 -5.92 -3.40     1202     1642
+#> pred[Abe 2006: Adalimumab]   -0.44  0.47  -1.29  -0.71 -0.46 -0.19  0.52     2565     2270
+#> pred[Abe 2006: CZP]          -0.80  0.44  -1.67  -1.04 -0.80 -0.56  0.10     2986     2250
+#> pred[Abe 2006: Etanercept]   -0.59  0.52  -1.66  -0.90 -0.60 -0.29  0.42     3622     2465
+#> pred[Abe 2006: Infliximab]   -0.92  0.39  -1.67  -1.17 -0.93 -0.68 -0.13     2987     2750
+#> pred[Abe 2006: Rituximab]    -2.26  0.71  -3.68  -2.70 -2.24 -1.81 -0.91     3444     2476
+#> pred[Abe 2006: Tocilizumab]  -0.38  0.51  -1.31  -0.69 -0.39 -0.09  0.66     2249     2084
 #>                             Rhat
 #> pred[Abe 2006: Placebo]        1
 #> pred[Abe 2006: Adalimumab]     1
@@ -599,131 +599,131 @@ predict(cert_fit_RE)
 #> ----------------------------------------------------------------- Study: ARMADA ---- 
 #> 
 #>                            mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[ARMADA: Placebo]     -2.47 0.49 -3.54 -2.78 -2.43 -2.13 -1.63     4156     2831    1
-#> pred[ARMADA: Adalimumab]  -2.60 0.59 -3.84 -2.97 -2.57 -2.20 -1.50     2319     2066    1
-#> pred[ARMADA: CZP]         -2.95 0.64 -4.25 -3.35 -2.94 -2.52 -1.74     1909     1882    1
-#> pred[ARMADA: Etanercept]  -2.75 0.76 -4.23 -3.24 -2.75 -2.27 -1.20     1933     1529    1
-#> pred[ARMADA: Infliximab]  -3.08 0.61 -4.36 -3.46 -3.05 -2.67 -1.93     2320     2304    1
-#> pred[ARMADA: Rituximab]   -4.42 0.79 -6.04 -4.93 -4.39 -3.88 -2.96     3077     2765    1
-#> pred[ARMADA: Tocilizumab] -2.53 0.59 -3.76 -2.90 -2.50 -2.13 -1.47     2622     2632    1
+#> pred[ARMADA: Placebo]     -2.47 0.49 -3.54 -2.78 -2.43 -2.13 -1.63     4156     2831 1.00
+#> pred[ARMADA: Adalimumab]  -0.23 0.21 -0.60 -0.35 -0.24 -0.12  0.22     2472     1568 1.01
+#> pred[ARMADA: CZP]         -0.59 0.24 -1.07 -0.70 -0.59 -0.47 -0.10     2066     1682 1.00
+#> pred[ARMADA: Etanercept]  -0.38 0.43 -1.21 -0.65 -0.40 -0.13  0.52     2773     1880 1.00
+#> pred[ARMADA: Infliximab]  -0.71 0.21 -1.14 -0.82 -0.71 -0.60 -0.27     2516     1774 1.00
+#> pred[ARMADA: Rituximab]   -2.05 0.56 -3.23 -2.41 -2.03 -1.67 -1.03     4418     2606 1.00
+#> pred[ARMADA: Tocilizumab] -0.16 0.25 -0.65 -0.31 -0.17 -0.02  0.35     2758     2017 1.00
 #> 
 #> ----------------------------------------------------------------- Study: ATTEST ---- 
 #> 
 #>                            mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[ATTEST: Placebo]     -1.40 0.24 -1.89 -1.56 -1.39 -1.23 -0.94     6349     2833 1.00
-#> pred[ATTEST: Adalimumab]  -1.52 0.37 -2.21 -1.76 -1.53 -1.29 -0.78     2457     1743 1.01
-#> pred[ATTEST: CZP]         -1.88 0.42 -2.70 -2.14 -1.90 -1.63 -0.99     1748     1492 1.00
-#> pred[ATTEST: Etanercept]  -1.68 0.58 -2.82 -2.03 -1.69 -1.33 -0.44     2021     1926 1.00
-#> pred[ATTEST: Infliximab]  -2.00 0.39 -2.78 -2.24 -2.00 -1.76 -1.23     2190     1853 1.00
-#> pred[ATTEST: Rituximab]   -3.34 0.64 -4.63 -3.75 -3.33 -2.91 -2.11     3851     2666 1.00
-#> pred[ATTEST: Tocilizumab] -1.46 0.38 -2.20 -1.71 -1.46 -1.22 -0.73     2831     2081 1.00
+#> pred[ATTEST: Adalimumab]  -0.19 0.22 -0.58 -0.32 -0.20 -0.08  0.28     2308     1283 1.01
+#> pred[ATTEST: CZP]         -0.54 0.27 -1.10 -0.68 -0.55 -0.41  0.02     1647     1380 1.00
+#> pred[ATTEST: Etanercept]  -0.34 0.46 -1.23 -0.62 -0.35 -0.08  0.65     2381     1742 1.00
+#> pred[ATTEST: Infliximab]  -0.67 0.23 -1.14 -0.79 -0.66 -0.54 -0.19     2089     1891 1.00
+#> pred[ATTEST: Rituximab]   -2.01 0.56 -3.20 -2.37 -1.99 -1.63 -0.98     4362     2483 1.00
+#> pred[ATTEST: Tocilizumab] -0.12 0.24 -0.60 -0.26 -0.13  0.01  0.37     2894     1979 1.00
 #> 
 #> --------------------------------------------------------------- Study: CHARISMA ---- 
 #> 
 #>                              mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[CHARISMA: Placebo]     -0.94 0.32 -1.61 -1.15 -0.93 -0.71 -0.34     7025     2794    1
-#> pred[CHARISMA: Adalimumab]  -1.06 0.43 -1.88 -1.35 -1.07 -0.78 -0.21     2685     1890    1
-#> pred[CHARISMA: CZP]         -1.42 0.47 -2.36 -1.73 -1.43 -1.12 -0.42     1997     1732    1
-#> pred[CHARISMA: Etanercept]  -1.22 0.61 -2.38 -1.61 -1.24 -0.83  0.05     2124     2085    1
-#> pred[CHARISMA: Infliximab]  -1.54 0.44 -2.43 -1.82 -1.54 -1.25 -0.70     2316     2205    1
-#> pred[CHARISMA: Rituximab]   -2.89 0.67 -4.30 -3.32 -2.87 -2.43 -1.59     3861     2912    1
-#> pred[CHARISMA: Tocilizumab] -1.00 0.42 -1.84 -1.28 -1.01 -0.72 -0.19     2998     2133    1
+#> pred[CHARISMA: Placebo]     -0.94 0.32 -1.61 -1.15 -0.93 -0.71 -0.34     7025     2794 1.00
+#> pred[CHARISMA: Adalimumab]  -0.17 0.24 -0.60 -0.31 -0.18 -0.04  0.35     2139     1330 1.01
+#> pred[CHARISMA: CZP]         -0.52 0.29 -1.13 -0.68 -0.54 -0.38  0.10     1525     1345 1.00
+#> pred[CHARISMA: Etanercept]  -0.32 0.48 -1.25 -0.61 -0.34 -0.04  0.70     2159     1830 1.00
+#> pred[CHARISMA: Infliximab]  -0.65 0.25 -1.18 -0.78 -0.64 -0.51 -0.13     1825     1772 1.00
+#> pred[CHARISMA: Rituximab]   -1.99 0.57 -3.18 -2.35 -1.97 -1.60 -0.93     4172     2504 1.00
+#> pred[CHARISMA: Tocilizumab] -0.10 0.25 -0.60 -0.25 -0.10  0.04  0.40     2767     1906 1.00
 #> 
 #> ------------------------------------------------------------------ Study: DE019 ---- 
 #> 
 #>                           mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[DE019: Placebo]     -2.29 0.24 -2.78 -2.45 -2.29 -2.13 -1.84     5959     2580    1
-#> pred[DE019: Adalimumab]  -2.42 0.36 -3.11 -2.65 -2.42 -2.20 -1.68     2651     1764    1
-#> pred[DE019: CZP]         -2.77 0.41 -3.61 -3.03 -2.79 -2.53 -1.93     1849     1378    1
-#> pred[DE019: Etanercept]  -2.57 0.57 -3.68 -2.92 -2.59 -2.23 -1.39     2177     1803    1
-#> pred[DE019: Infliximab]  -2.90 0.38 -3.65 -3.13 -2.90 -2.65 -2.15     2286     2211    1
-#> pred[DE019: Rituximab]   -4.24 0.62 -5.54 -4.63 -4.22 -3.82 -3.07     3958     2643    1
-#> pred[DE019: Tocilizumab] -2.35 0.37 -3.04 -2.59 -2.36 -2.12 -1.59     3432     1906    1
+#> pred[DE019: Placebo]     -2.29 0.24 -2.78 -2.45 -2.29 -2.13 -1.84     5959     2580 1.00
+#> pred[DE019: Adalimumab]  -0.23 0.21 -0.60 -0.35 -0.24 -0.13  0.23     2407     1390 1.01
+#> pred[DE019: CZP]         -0.59 0.24 -1.07 -0.70 -0.58 -0.47 -0.11     2090     1665 1.00
+#> pred[DE019: Etanercept]  -0.38 0.43 -1.22 -0.65 -0.39 -0.13  0.52     2836     1859 1.00
+#> pred[DE019: Infliximab]  -0.71 0.21 -1.12 -0.82 -0.71 -0.60 -0.27     2469     1843 1.00
+#> pred[DE019: Rituximab]   -2.05 0.56 -3.23 -2.41 -2.02 -1.67 -1.02     4375     2589 1.00
+#> pred[DE019: Tocilizumab] -0.17 0.25 -0.63 -0.31 -0.18 -0.03  0.34     2710     1880 1.00
 #> 
 #> --------------------------------------------------------------- Study: Kim 2007 ---- 
 #> 
 #>                              mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[Kim 2007: Placebo]     -1.85 0.38 -2.64 -2.10 -1.84 -1.59 -1.16     6913     2988    1
-#> pred[Kim 2007: Adalimumab]  -1.98 0.46 -2.89 -2.27 -1.97 -1.68 -1.10     3758     2289    1
-#> pred[Kim 2007: CZP]         -2.33 0.50 -3.33 -2.65 -2.33 -2.00 -1.38     2617     2357    1
-#> pred[Kim 2007: Etanercept]  -2.13 0.63 -3.38 -2.53 -2.13 -1.75 -0.82     2616     2083    1
-#> pred[Kim 2007: Infliximab]  -2.46 0.48 -3.43 -2.76 -2.44 -2.14 -1.51     3227     2720    1
-#> pred[Kim 2007: Rituximab]   -3.80 0.69 -5.26 -4.24 -3.78 -3.33 -2.47     4418     2807    1
-#> pred[Kim 2007: Tocilizumab] -1.91 0.46 -2.83 -2.21 -1.90 -1.60 -1.03     4004     3133    1
+#> pred[Kim 2007: Placebo]     -1.85 0.38 -2.64 -2.10 -1.84 -1.59 -1.16     6913     2988 1.00
+#> pred[Kim 2007: Adalimumab]  -0.21 0.21 -0.59 -0.33 -0.22 -0.10  0.24     2459     1468 1.01
+#> pred[Kim 2007: CZP]         -0.57 0.25 -1.09 -0.69 -0.57 -0.44 -0.06     1868     1562 1.00
+#> pred[Kim 2007: Etanercept]  -0.36 0.44 -1.23 -0.64 -0.38 -0.10  0.58     2637     1815 1.00
+#> pred[Kim 2007: Infliximab]  -0.69 0.22 -1.14 -0.80 -0.69 -0.57 -0.23     2298     1850 1.00
+#> pred[Kim 2007: Rituximab]   -2.03 0.56 -3.22 -2.39 -2.01 -1.65 -1.01     4457     2554 1.00
+#> pred[Kim 2007: Tocilizumab] -0.15 0.24 -0.61 -0.28 -0.16 -0.01  0.34     2868     1820 1.00
 #> 
 #> ----------------------------------------------------------------- Study: OPTION ---- 
 #> 
 #>                            mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[OPTION: Placebo]     -2.13 0.22 -2.58 -2.28 -2.13 -1.98 -1.72     6427     2614    1
-#> pred[OPTION: Adalimumab]  -2.26 0.36 -2.93 -2.49 -2.26 -2.05 -1.51     2515     1651    1
-#> pred[OPTION: CZP]         -2.61 0.41 -3.40 -2.87 -2.63 -2.38 -1.76     1808     1483    1
-#> pred[OPTION: Etanercept]  -2.41 0.57 -3.53 -2.76 -2.43 -2.07 -1.21     2126     1982    1
-#> pred[OPTION: Infliximab]  -2.74 0.38 -3.49 -2.96 -2.74 -2.51 -1.98     2119     2066    1
-#> pred[OPTION: Rituximab]   -4.08 0.63 -5.38 -4.48 -4.06 -3.66 -2.88     3782     2601    1
-#> pred[OPTION: Tocilizumab] -2.19 0.36 -2.89 -2.42 -2.19 -1.97 -1.51     3064     2322    1
+#> pred[OPTION: Placebo]     -2.13 0.22 -2.58 -2.28 -2.13 -1.98 -1.72     6427     2614 1.00
+#> pred[OPTION: Adalimumab]  -0.22 0.21 -0.59 -0.34 -0.23 -0.12  0.22     2463     1282 1.01
+#> pred[OPTION: CZP]         -0.58 0.24 -1.08 -0.69 -0.58 -0.46 -0.11     1975     1720 1.00
+#> pred[OPTION: Etanercept]  -0.38 0.44 -1.22 -0.64 -0.39 -0.12  0.56     2756     1889 1.00
+#> pred[OPTION: Infliximab]  -0.70 0.21 -1.13 -0.81 -0.70 -0.59 -0.25     2424     1863 1.00
+#> pred[OPTION: Rituximab]   -2.04 0.56 -3.24 -2.40 -2.01 -1.66 -1.00     4412     2624 1.00
+#> pred[OPTION: Tocilizumab] -0.16 0.24 -0.61 -0.30 -0.17 -0.02  0.33     2809     1794 1.00
 #> 
 #> ---------------------------------------------------------------- Study: RAPID 1 ---- 
 #> 
 #>                             mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[RAPID 1: Placebo]     -2.54 0.27 -3.09 -2.71 -2.53 -2.36 -2.04     6226     2580    1
-#> pred[RAPID 1: Adalimumab]  -2.66 0.39 -3.42 -2.91 -2.66 -2.42 -1.85     2763     1594    1
-#> pred[RAPID 1: CZP]         -3.02 0.43 -3.89 -3.28 -3.01 -2.75 -2.13     1993     1680    1
-#> pred[RAPID 1: Etanercept]  -2.82 0.59 -3.95 -3.19 -2.83 -2.45 -1.62     2282     1865    1
-#> pred[RAPID 1: Infliximab]  -3.14 0.41 -4.00 -3.39 -3.13 -2.88 -2.35     2457     2257    1
-#> pred[RAPID 1: Rituximab]   -4.48 0.65 -5.82 -4.90 -4.47 -4.06 -3.20     3939     2811    1
-#> pred[RAPID 1: Tocilizumab] -2.60 0.39 -3.37 -2.84 -2.59 -2.35 -1.84     3233     2511    1
+#> pred[RAPID 1: Placebo]     -2.54 0.27 -3.09 -2.71 -2.53 -2.36 -2.04     6226     2580 1.00
+#> pred[RAPID 1: Adalimumab]  -0.24 0.21 -0.61 -0.36 -0.25 -0.13  0.23     2287     1477 1.01
+#> pred[RAPID 1: CZP]         -0.60 0.23 -1.07 -0.70 -0.59 -0.49 -0.13     2229     1658 1.00
+#> pred[RAPID 1: Etanercept]  -0.39 0.42 -1.21 -0.65 -0.40 -0.14  0.49     2909     1908 1.00
+#> pred[RAPID 1: Infliximab]  -0.72 0.21 -1.13 -0.83 -0.72 -0.61 -0.29     2431     1765 1.00
+#> pred[RAPID 1: Rituximab]   -2.06 0.56 -3.25 -2.41 -2.03 -1.68 -1.03     4354     2629 1.00
+#> pred[RAPID 1: Tocilizumab] -0.17 0.25 -0.65 -0.32 -0.18 -0.03  0.34     2583     1835 1.00
 #> 
 #> ---------------------------------------------------------------- Study: RAPID 2 ---- 
 #> 
 #>                             mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[RAPID 2: Placebo]     -3.54 0.53 -4.66 -3.87 -3.49 -3.18 -2.63     6131     2771    1
-#> pred[RAPID 2: Adalimumab]  -3.67 0.60 -4.91 -4.04 -3.63 -3.25 -2.56     3866     2432    1
-#> pred[RAPID 2: CZP]         -4.02 0.63 -5.35 -4.42 -3.99 -3.60 -2.87     2886     2257    1
-#> pred[RAPID 2: Etanercept]  -3.82 0.75 -5.32 -4.32 -3.81 -3.35 -2.31     2785     2413    1
-#> pred[RAPID 2: Infliximab]  -4.14 0.61 -5.43 -4.53 -4.12 -3.73 -2.97     3531     2697    1
-#> pred[RAPID 2: Rituximab]   -5.49 0.78 -7.11 -6.00 -5.46 -4.96 -4.03     4400     2972    1
-#> pred[RAPID 2: Tocilizumab] -3.60 0.60 -4.86 -3.97 -3.57 -3.20 -2.49     4172     2869    1
+#> pred[RAPID 2: Placebo]     -3.54 0.53 -4.66 -3.87 -3.49 -3.18 -2.63     6131     2771 1.00
+#> pred[RAPID 2: Adalimumab]  -0.29 0.24 -0.74 -0.42 -0.29 -0.16  0.23     1637     1437 1.01
+#> pred[RAPID 2: CZP]         -0.64 0.23 -1.11 -0.75 -0.64 -0.53 -0.17     2233     1510 1.00
+#> pred[RAPID 2: Etanercept]  -0.44 0.41 -1.26 -0.69 -0.45 -0.19  0.40     3138     1890 1.00
+#> pred[RAPID 2: Infliximab]  -0.77 0.22 -1.23 -0.89 -0.76 -0.64 -0.31     1996     1623 1.00
+#> pred[RAPID 2: Rituximab]   -2.11 0.58 -3.32 -2.47 -2.09 -1.71 -1.05     4013     2413 1.00
+#> pred[RAPID 2: Tocilizumab] -0.22 0.29 -0.82 -0.39 -0.22 -0.05  0.37     1705     1498 1.00
 #> 
 #> ------------------------------------------------------------------ Study: START ---- 
 #> 
 #>                           mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[START: Placebo]     -2.32 0.19 -2.69 -2.44 -2.32 -2.20 -1.97     6398     2849    1
-#> pred[START: Adalimumab]  -2.45 0.33 -3.08 -2.66 -2.46 -2.25 -1.75     2392     1583    1
-#> pred[START: CZP]         -2.80 0.39 -3.52 -3.04 -2.82 -2.58 -1.99     1757     1441    1
-#> pred[START: Etanercept]  -2.60 0.56 -3.68 -2.95 -2.62 -2.27 -1.41     2090     2001    1
-#> pred[START: Infliximab]  -2.93 0.35 -3.64 -3.14 -2.93 -2.72 -2.21     1975     1665    1
-#> pred[START: Rituximab]   -4.27 0.62 -5.53 -4.67 -4.25 -3.85 -3.07     3555     2367    1
-#> pred[START: Tocilizumab] -2.38 0.34 -3.03 -2.60 -2.38 -2.18 -1.68     2707     2147    1
+#> pred[START: Placebo]     -2.32 0.19 -2.69 -2.44 -2.32 -2.20 -1.97     6398     2849 1.00
+#> pred[START: Adalimumab]  -0.23 0.21 -0.59 -0.35 -0.24 -0.13  0.22     2426     1312 1.01
+#> pred[START: CZP]         -0.59 0.24 -1.08 -0.70 -0.58 -0.47 -0.12     2056     1420 1.00
+#> pred[START: Etanercept]  -0.38 0.43 -1.21 -0.64 -0.40 -0.13  0.52     2836     1958 1.00
+#> pred[START: Infliximab]  -0.71 0.21 -1.13 -0.82 -0.71 -0.60 -0.27     2525     1831 1.00
+#> pred[START: Rituximab]   -2.05 0.56 -3.25 -2.40 -2.02 -1.67 -1.02     4343     2664 1.00
+#> pred[START: Tocilizumab] -0.17 0.25 -0.64 -0.31 -0.17 -0.03  0.33     2700     1856 1.00
 #> 
 #> ------------------------------------------------------------ Study: Strand 2006 ---- 
 #> 
 #>                                 mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[Strand 2006: Placebo]     -2.03 0.48 -3.04 -2.34 -2.01 -1.69 -1.18     6965     2251    1
-#> pred[Strand 2006: Adalimumab]  -2.15 0.56 -3.29 -2.50 -2.14 -1.79 -1.10     3267     2091    1
-#> pred[Strand 2006: CZP]         -2.51 0.61 -3.78 -2.89 -2.48 -2.11 -1.35     2472     1839    1
-#> pred[Strand 2006: Etanercept]  -2.31 0.71 -3.71 -2.77 -2.31 -1.84 -0.89     2528     2003    1
-#> pred[Strand 2006: Infliximab]  -2.63 0.57 -3.81 -3.00 -2.62 -2.24 -1.55     3028     2313    1
-#> pred[Strand 2006: Rituximab]   -3.97 0.75 -5.58 -4.46 -3.96 -3.44 -2.59     4285     2516    1
-#> pred[Strand 2006: Tocilizumab] -2.09 0.57 -3.28 -2.45 -2.06 -1.71 -1.04     3806     2244    1
+#> pred[Strand 2006: Placebo]     -2.03 0.48 -3.04 -2.34 -2.01 -1.69 -1.18     6965     2251 1.00
+#> pred[Strand 2006: Adalimumab]  -0.22 0.21 -0.59 -0.34 -0.23 -0.11  0.25     2419     1357 1.01
+#> pred[Strand 2006: CZP]         -0.57 0.25 -1.08 -0.69 -0.57 -0.45 -0.05     1864     1238 1.00
+#> pred[Strand 2006: Etanercept]  -0.37 0.44 -1.21 -0.64 -0.38 -0.12  0.55     2625     1787 1.00
+#> pred[Strand 2006: Infliximab]  -0.70 0.22 -1.14 -0.81 -0.69 -0.58 -0.25     2457     1938 1.00
+#> pred[Strand 2006: Rituximab]   -2.04 0.56 -3.21 -2.39 -2.01 -1.66 -1.00     4458     2536 1.00
+#> pred[Strand 2006: Tocilizumab] -0.15 0.25 -0.62 -0.29 -0.16 -0.01  0.35     2862     1914 1.00
 #> 
 #> --------------------------------------------------------- Study: Weinblatt 1999 ---- 
 #> 
 #>                                    mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS
 #> pred[Weinblatt 1999: Placebo]     -3.98 1.37 -7.25 -4.72 -3.76 -3.00 -1.96     3436     1555
-#> pred[Weinblatt 1999: Adalimumab]  -4.10 1.41 -7.48 -4.85 -3.87 -3.10 -1.99     2892     1516
-#> pred[Weinblatt 1999: CZP]         -4.46 1.42 -7.78 -5.25 -4.25 -3.46 -2.26     2679     1629
-#> pred[Weinblatt 1999: Etanercept]  -4.26 1.41 -7.67 -5.00 -4.04 -3.26 -2.14     2931     1708
-#> pred[Weinblatt 1999: Infliximab]  -4.58 1.41 -7.95 -5.32 -4.37 -3.60 -2.45     2847     1544
-#> pred[Weinblatt 1999: Rituximab]   -5.92 1.50 -9.40 -6.75 -5.72 -4.89 -3.51     3072     1673
-#> pred[Weinblatt 1999: Tocilizumab] -4.04 1.42 -7.43 -4.78 -3.82 -3.04 -1.90     3184     1632
+#> pred[Weinblatt 1999: Adalimumab]  -0.30 0.29 -0.94 -0.44 -0.30 -0.15  0.27     1650     1435
+#> pred[Weinblatt 1999: CZP]         -0.66 0.27 -1.29 -0.78 -0.65 -0.52 -0.12     2306     1576
+#> pred[Weinblatt 1999: Etanercept]  -0.46 0.38 -1.21 -0.69 -0.46 -0.23  0.29     3854     2305
+#> pred[Weinblatt 1999: Infliximab]  -0.78 0.27 -1.40 -0.91 -0.77 -0.64 -0.27     1930     1685
+#> pred[Weinblatt 1999: Rituximab]   -2.12 0.60 -3.40 -2.50 -2.10 -1.73 -1.03     3578     2259
+#> pred[Weinblatt 1999: Tocilizumab] -0.24 0.34 -1.00 -0.41 -0.22 -0.05  0.38     1763     1788
 #>                                   Rhat
-#> pred[Weinblatt 1999: Placebo]        1
-#> pred[Weinblatt 1999: Adalimumab]     1
-#> pred[Weinblatt 1999: CZP]            1
-#> pred[Weinblatt 1999: Etanercept]     1
-#> pred[Weinblatt 1999: Infliximab]     1
-#> pred[Weinblatt 1999: Rituximab]      1
-#> pred[Weinblatt 1999: Tocilizumab]    1
+#> pred[Weinblatt 1999: Placebo]     1.00
+#> pred[Weinblatt 1999: Adalimumab]  1.01
+#> pred[Weinblatt 1999: CZP]         1.00
+#> pred[Weinblatt 1999: Etanercept]  1.00
+#> pred[Weinblatt 1999: Infliximab]  1.00
+#> pred[Weinblatt 1999: Rituximab]   1.00
+#> pred[Weinblatt 1999: Tocilizumab] 1.00
 ```
 
 We can also produce treatment rankings, rank probabilities, and
@@ -846,7 +846,7 @@ nma(cert_net,
 #> d[Tocilizumab]                                2.28     2.46  2786    1
 #> lp__                                      -1706.87 -1703.94  1892    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 17:39:56 2026.
+#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:34:35 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

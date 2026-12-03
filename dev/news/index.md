@@ -113,6 +113,20 @@
 - Fix: The `[dpq]gamma()` functions when providing `shape` and `scale`
   dropped the `scale` argument and incorrectly used `rate = 1` (PR
   [\#73](https://github.com/dmphillippo/multinma/issues/73)).
+- Fix: [`predict()`](https://rdrr.io/r/stats/predict.html) and
+  [`marginal_effects()`](https://dmphillippo.github.io/multinma/dev/reference/marginal_effects.md)
+  for baseline risk meta-regression models (`regression = ~.mu:.trt`)
+  did not include the study baseline \mu in the baseline risk
+  interaction \beta_k(\mu - \bar{x}\_\mu), so predictions did not match
+  the fitted model and absolute predictions and marginal effects against
+  a given baseline risk did not depend on the provided `baseline`.
+  Baseline risk interactions are now handled correctly by
+  [`predict()`](https://rdrr.io/r/stats/predict.html) and
+  [`marginal_effects()`](https://dmphillippo.github.io/multinma/dev/reference/marginal_effects.md)
+  for aggregate, individual, and survival predictions, including with
+  `baseline_trt` and `baseline_level = "aggregate"`
+  ([\#70](https://github.com/dmphillippo/multinma/issues/70), PR
+  [\#71](https://github.com/dmphillippo/multinma/issues/71)).
 
 ## multinma 0.9.1
 

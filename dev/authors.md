@@ -8,6 +8,9 @@
 - **Samuel J. Perren**. Contributor.
   [](https://orcid.org/0009-0005-1921-6957)
 
+- **Maciej Nasinski**. Contributor.
+  [](https://orcid.org/0000-0001-5236-8040)
+
 - **Niels Dunnewind**. Contributor.
   [](https://orcid.org/0009-0009-8675-9109)
 
@@ -19,13 +22,13 @@ Source:
 Phillippo DM (2024). *multinma: Bayesian Network Meta-Analysis of
 Individual and Aggregate Data*.
 [doi:10.5281/zenodo.3904454](https://doi.org/10.5281/zenodo.3904454). R
-package version 0.9.1.9004, <https://dmphillippo.github.io/multinma/>.
+package version 0.9.1.9005, <https://dmphillippo.github.io/multinma/>.
 
     @Manual{,
       title = {multinma: Bayesian Network Meta-Analysis of Individual and Aggregate Data},
       author = {David M. Phillippo},
       year = {2024},
-      note = {R package version 0.9.1.9004},
+      note = {R package version 0.9.1.9005},
       url = {https://dmphillippo.github.io/multinma/},
       doi = {10.5281/zenodo.3904454},
     }
