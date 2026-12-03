@@ -387,18 +387,18 @@ disconnected networks</h1>
 <p>This vignette demonstrates the analysis of networks with disconnected
 or single-arm studies using the multilevel network meta-regression with
 bridging (ML-NMR-B) framework presented by <span class="citation">Perren
-et al. (<a href="#ref-Perren_mlnmrb">In Preparation</a>)</span>. This
-framework allows networks of any size to be analysed, from unanchored
-indirect comparisons of two single-arm studies to large networks with
-multiple disconnected components. Fixed or random baseline bridges may
-be used to connect the disconnected/single-arm studies, and multiple
-bridges can be combined in a single analysis where there are multiple
-disconnected components. Bridging requires the strong assumption of
-conditional constancy of absolute effects: that absolute outcomes are
-exchangeable between the bridged studies after adjusting for observed
-prognostic factors and effect modifiers. In other words, we need to be
-able to reliably predict absolute outcomes across the bridge with the
-fitted model. We suggest tools which may be used to assess this strong
+et al. (<a href="#ref-Perren_mlnmrb">2026</a>)</span>. This framework
+allows networks of any size to be analysed, from unanchored indirect
+comparisons of two single-arm studies to large networks with multiple
+disconnected components. Fixed or random baseline bridges may be used to
+connect the disconnected/single-arm studies, and multiple bridges can be
+combined in a single analysis where there are multiple disconnected
+components. Bridging requires the strong assumption of conditional
+constancy of absolute effects: that absolute outcomes are exchangeable
+between the bridged studies after adjusting for observed prognostic
+factors and effect modifiers. In other words, we need to be able to
+reliably predict absolute outcomes across the bridge with the fitted
+model. We suggest tools which may be used to assess this strong
 assumption, alongside clinical expertise, including i) population
 overlap on observed covariates; ii) magnitude of residual baseline
 heterogeneity in a random baseline bridge model; and iii) predictive
@@ -903,7 +903,7 @@ the plausibility of the conditional constancy of absolute effects
 assumption. If there is substantial unexplained variation then this
 assumption is unlikely to be reasonable.</li>
 </ol>
-<p>Further details are given by <span class="citation">Perren et al. (<a href="#ref-Perren_mlnmrb">In Preparation</a>)</span>.</p>
+<p>Further details are given by <span class="citation">Perren et al. (<a href="#ref-Perren_mlnmrb">2026</a>)</span>.</p>
 </div>
 <div id="single-arm-unanchored-indirect-comparison" class="section level1">
 <h1>Single-arm unanchored indirect comparison</h1>
@@ -968,7 +968,7 @@ warning that single-arm studies are present.</p>
 using the fixed baseline bridge ML-NMR model. Note that we cannot
 estimate any effect modifier interactions here: doing so requires
 comparative evidence from one or more IPD studies, or from multiple AgD
-studies at a range of covariate values <span class="citation">(<a href="#ref-Perren_mlnmrb">Perren et al. In Preparation</a>)</span>.</p>
+studies at a range of covariate values <span class="citation">(<a href="#ref-Perren_mlnmrb">Perren et al. 2026</a>)</span>.</p>
 <div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>unanc_fit <span class="ot">&lt;-</span> <span class="fu">nma</span>(unanc_net,</span>
 <span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>                 <span class="at">trt_effects =</span> <span class="st">&quot;fixed&quot;</span>,</span>
 <span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>                 <span class="at">link =</span> <span class="st">&quot;probit&quot;</span>,</span>
@@ -1043,16 +1043,16 @@ population overlap:</p>
 <h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-Perren_mlnmrb" class="csl-entry">
-Perren, S. J., H. Pedder, N. J. Welton, and D. M. Phillippo. In
-Preparation. <em>Bridging Disconnected Networks and Single-Arm Studies
-with Multilevel Network Meta-Regression (<span>ML-NMR-B</span>)</em>. In
-Preparation.
+Perren, S. J., H. Pedder, N. J. Welton, and D. M. Phillippo. 2026.
+<em>Bridging Disconnected Networks and Single-Arm Studies with
+Multilevel Network Meta-Regression (<span>ML-NMR-B</span>)</em>.
+Preprint; arXiv. <a href="https://doi.org/10.48550/arXiv.2612.04089">https://doi.org/10.48550/arXiv.2612.04089</a>.
 </div>
 <div id="ref-Phillippo2022" class="csl-entry">
 Phillippo, D. M., S. Dias, A. E. Ades, et al. 2022. <span>“Validating
 the Assumptions of Population Adjustment: Application of Multilevel
 Network Meta-Regression to a Network of Treatments for Plaque
-Psoriasis.”</span> <em>Medical Decision Making</em>, ahead of print. <a href="https://doi.org/10.1177/0272989X221117162">https://doi.org/10.1177/0272989X221117162</a>.
+Psoriasis.”</span> <em>Medical Decision Making</em> 43 (1): 53–67. <a href="https://doi.org/10.1177/0272989X221117162">https://doi.org/10.1177/0272989X221117162</a>.
 </div>
 </div>
 </div>
