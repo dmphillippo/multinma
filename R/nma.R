@@ -1161,6 +1161,24 @@ nma <- function(network,
   offset_agd_arm <- X_list$offset_agd_arm
   offset_agd_contrast <- X_list$offset_agd_contrast
 
+  # Explicitly cancel BRMR betas in studies with no network reference treatment
+  if (".mu" %in% all.vars(regression)) {
+    if (has_ipd(network)) {
+      col_brmr <- grepl("(^\\.mu\\:)|(\\:\\.mu$)", colnames(X_ipd))
+      for (s in unique(dat_ipd$.study)) {
+        srows <- dat_ipd$.study == s
+        if (nrow(unique(X_ipd[srows, col_brmr, drop = FALSE])) == 1) X_ipd[srows, col_brmr] <- 0
+      }
+    }
+    if (has_agd_arm(network)) {
+      col_brmr <- grepl("(^\\.mu\\:)|(\\:\\.mu$)", colnames(X_agd_arm))
+      for (s in unique(dat_agd_arm$.study)) {
+        srows <- dat_agd_arm$.study == s
+        if (nrow(unique(X_agd_arm[srows, col_brmr, drop = FALSE])) == 1) X_agd_arm[srows, col_brmr] <- 0
+      }
+    }
+  }
+
   # Compute indices for studies in random baseline model, for picking out elements of f_baseline
   X_check <- if (!is.null(X_ipd)) X_ipd else if (!is.null(X_agd_arm)) X_agd_arm else X_agd_contrast
   x_nms   <- colnames(X_check)
@@ -3516,15 +3534,6 @@ make_nma_model_matrix <- function(nma_formula,
     contr_cols <- grepl("^\\.contr", colnames(X_all))
     X_all[, contr_cols] <- sweep(X_all[, contr_cols, drop = FALSE], MARGIN = 1,
                                  STATS = dat_all$.contr_sign, FUN = "*")
-  }
-
-  # Explicitly cancel BRMR betas in studies with no network reference treatment
-  if (".mu" %in% all.vars(nma_formula)) {
-    col_brmr <- grepl("(^\\.mu\\:)|(\\:\\.mu$)", colnames(X_all))
-    for (s in unique(dat_all$.study)) {
-      srows <- dat_all$.study == s
-      if (nrow(unique(X_all[srows, col_brmr, drop = FALSE])) == 1) X_all[srows, col_brmr] <- 0
-    }
   }
 
   if (.has_ipd) {
