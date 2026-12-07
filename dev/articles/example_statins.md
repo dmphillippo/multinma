@@ -133,15 +133,15 @@ statin_fit_FE
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                                          mean se_mean   sd     2.5%      25%      50%      75%
-#> beta[.trtStatin:preventionSecondary]    -0.21    0.00 0.11    -0.42    -0.29    -0.21    -0.13
-#> d[Statin]                               -0.10    0.00 0.10    -0.31    -0.17    -0.10    -0.03
-#> lp__                                 -7246.75    0.08 3.34 -7254.35 -7248.68 -7246.36 -7244.38
+#> beta[.trtStatin:preventionSecondary]    -0.21    0.00 0.11    -0.42    -0.28    -0.21    -0.13
+#> d[Statin]                               -0.11    0.00 0.10    -0.30    -0.17    -0.11    -0.04
+#> lp__                                 -7246.63    0.09 3.29 -7253.82 -7248.65 -7246.37 -7244.29
 #>                                         97.5% n_eff Rhat
-#> beta[.trtStatin:preventionSecondary]     0.02  2034    1
-#> d[Statin]                                0.09  1995    1
-#> lp__                                 -7241.21  1665    1
+#> beta[.trtStatin:preventionSecondary]     0.01  2326    1
+#> d[Statin]                                0.08  2224    1
+#> lp__                                 -7240.92  1218    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:43:21 2026.
+#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:17:16 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -222,17 +222,17 @@ statin_fit_RE
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                                          mean se_mean   sd     2.5%      25%      50%      75%
-#> beta[.trtStatin:preventionSecondary]    -0.31    0.01 0.25    -0.87    -0.45    -0.29    -0.16
-#> d[Statin]                               -0.06    0.01 0.20    -0.45    -0.17    -0.07     0.06
-#> lp__                                 -7255.71    0.16 5.17 -7266.73 -7258.98 -7255.39 -7252.15
-#> tau                                      0.25    0.01 0.20     0.01     0.10     0.20     0.34
+#> beta[.trtStatin:preventionSecondary]    -0.29    0.01 0.26    -0.82    -0.42    -0.27    -0.14
+#> d[Statin]                               -0.08    0.01 0.20    -0.47    -0.18    -0.08     0.03
+#> lp__                                 -7255.94    0.21 5.44 -7267.14 -7259.31 -7255.76 -7252.30
+#> tau                                      0.24    0.01 0.20     0.01     0.09     0.20     0.34
 #>                                         97.5% n_eff Rhat
-#> beta[.trtStatin:preventionSecondary]     0.16  1338    1
-#> d[Statin]                                0.38  1472    1
-#> lp__                                 -7246.37   982    1
-#> tau                                      0.76   793    1
+#> beta[.trtStatin:preventionSecondary]     0.19  1250 1.00
+#> d[Statin]                                0.33  1423 1.00
+#> lp__                                 -7245.52   684 1.00
+#> tau                                      0.77   593 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:43:24 2026.
+#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:17:19 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -268,17 +268,17 @@ function:
 ``` r
 
 (statin_dic_FE <- dic(statin_fit_FE))
-#> Residual deviance: 46.1 (on 38 data points)
-#>                pD: 21.8
-#>               DIC: 67.9
+#> Residual deviance: 45.8 (on 38 data points)
+#>                pD: 21.6
+#>               DIC: 67.4
 ```
 
 ``` r
 
 (statin_dic_RE <- dic(statin_fit_RE))
-#> Residual deviance: 42.6 (on 38 data points)
-#>                pD: 25.2
-#>               DIC: 67.8
+#> Residual deviance: 42.7 (on 38 data points)
+#>                pD: 25.3
+#>               DIC: 68
 ```
 
 The DIC is very similar between FE and RE models, so we might choose the
@@ -332,8 +332,8 @@ statin_releff_FE
 #>  prevention
 #>     Primary
 #> 
-#>                    mean  sd  2.5%   25%  50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[Primary: Statin] -0.1 0.1 -0.31 -0.17 -0.1 -0.03  0.09     1997     2698    1
+#>                     mean  sd 2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> d[Primary: Statin] -0.11 0.1 -0.3 -0.17 -0.11 -0.04  0.08     2220     2461    1
 #> 
 #> -------------------------------------------------------------- Study: Secondary ---- 
 #> 
@@ -342,7 +342,7 @@ statin_releff_FE
 #>   Secondary
 #> 
 #>                       mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[Secondary: Statin] -0.31 0.05 -0.41 -0.35 -0.31 -0.28 -0.21     3807     3451    1
+#> d[Secondary: Statin] -0.31 0.05 -0.42 -0.35 -0.31 -0.28 -0.21     4628     3260    1
 ```
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method may

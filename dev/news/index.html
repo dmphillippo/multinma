@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multinma</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.9.1.9005</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.9.1.9006</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,6 +87,12 @@
 <li>Baseline synthesis models are also useful in standard NMA for obtaining a distribution on baseline risk for which to produce absolute predictions against, see TSD 5.</li>
 </ul></div>
 <div class="section level3">
+<h3 id="fixes-baseline-risk-meta-regression-0-9-1-9000">Fixes: Baseline risk meta-regression<a class="anchor" aria-label="anchor" href="#fixes-baseline-risk-meta-regression-0-9-1-9000"></a></h3>
+<p>There are significant bug fixes for the baseline risk meta-regression features.</p>
+<ul><li>Fix: <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> and <code><a href="../reference/marginal_effects.html">marginal_effects()</a></code> for baseline risk meta-regression models (<code>regression = ~.mu:.trt</code>) did not include the study baseline <span class="math inline">\mu</span> in the baseline risk interaction <span class="math inline">\beta_k(\mu - \bar{x}_\mu)</span>, so predictions did not match the fitted model and absolute predictions and marginal effects against a given baseline risk did not depend on the provided <code>baseline</code>. Baseline risk interactions are now handled correctly by <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> and <code><a href="../reference/marginal_effects.html">marginal_effects()</a></code> for aggregate, individual, and survival predictions, including with <code>baseline_trt</code> and <code>baseline_level = "aggregate"</code> (<a href="https://github.com/dmphillippo/multinma/issues/70" class="external-link">#70</a>, PR <a href="https://github.com/dmphillippo/multinma/issues/71" class="external-link">#71</a>).</li>
+<li>Fix: Baseline risk meta-regression models with studies that did not include an arm with the reference treatment (i.e. non-star networks) could give results where the baseline risk interaction <code>beta</code> is always -1. This is because the log likelihood for the BRMR model is bimodal in these cases, and sampling around the trivial mode at <code>beta = -1</code> is easier than finding the non-trivial mode. This has been fixed by reparameterising the model, explicitly cancelling the <code>beta</code> parameters where necessary (as in TSD3).</li>
+</ul></div>
+<div class="section level3">
 <h3 id="other-updates-0-9-1-9000">Other updates<a class="anchor" aria-label="anchor" href="#other-updates-0-9-1-9000"></a></h3>
 <ul><li>Feature: New function <code><a href="../reference/bind_chains.html">bind_chains()</a></code> combines multiple runs of the same model into a single model object. For MCMC arrays, a new <code><a href="../reference/bind_chains.html">cbind.mcmc_array()</a></code> method combines multiple MCMC arrays containing samples of the same parameters into a single MCMC array.</li>
 <li>Feature: Added <code>debug</code> option to <code><a href="../reference/nma.html">nma()</a></code>. When <code>TRUE</code>, the model will not be fitted and instead a list of input data to Stan is returned.</li>
@@ -96,7 +102,6 @@
 <li>Fix: Error in <code><a href="../reference/dic.html">dic()</a></code> for models with IPD and a Normal likelihood, caused by dplyr deprecation.</li>
 <li>Fix: Indexing error in class effects models with contrast data and integration points, thanks to <a href="https://github.com/dmcalli2" class="external-link">@dmcalli2</a>.</li>
 <li>Fix: The <code>[dpq]gamma()</code> functions when providing <code>shape</code> and <code>scale</code> dropped the <code>scale</code> argument and incorrectly used <code>rate = 1</code> (PR <a href="https://github.com/dmphillippo/multinma/issues/73" class="external-link">#73</a>).</li>
-<li>Fix: <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> and <code><a href="../reference/marginal_effects.html">marginal_effects()</a></code> for baseline risk meta-regression models (<code>regression = ~.mu:.trt</code>) did not include the study baseline <span class="math inline">\mu</span> in the baseline risk interaction <span class="math inline">\beta_k(\mu - \bar{x}_\mu)</span>, so predictions did not match the fitted model and absolute predictions and marginal effects against a given baseline risk did not depend on the provided <code>baseline</code>. Baseline risk interactions are now handled correctly by <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> and <code><a href="../reference/marginal_effects.html">marginal_effects()</a></code> for aggregate, individual, and survival predictions, including with <code>baseline_trt</code> and <code>baseline_level = "aggregate"</code> (<a href="https://github.com/dmphillippo/multinma/issues/70" class="external-link">#70</a>, PR <a href="https://github.com/dmphillippo/multinma/issues/71" class="external-link">#71</a>).</li>
 </ul></div>
 </div>
     <div class="section level2">

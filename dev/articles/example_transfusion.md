@@ -124,11 +124,11 @@ tr_fit_RE_noninf
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                   mean se_mean   sd    2.5%     25%     50%     75%   97.5% n_eff Rhat
-#> d[Transfusion]   -1.18    0.04 1.05   -3.62   -1.69   -1.11   -0.59    0.65   826 1.01
-#> lp__           -134.27    0.10 3.09 -141.06 -136.13 -133.94 -132.04 -129.17  1047 1.00
-#> tau               1.86    0.03 1.05    0.55    1.15    1.62    2.29    4.72  1167 1.00
+#> d[Transfusion]   -1.17    0.02 0.93   -3.22   -1.69   -1.13   -0.60    0.56  1921    1
+#> lp__           -134.32    0.08 2.98 -141.00 -136.11 -134.01 -132.19 -129.27  1231    1
+#> tau               1.83    0.03 1.00    0.58    1.16    1.62    2.25    4.29  1403    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:44:27 2026.
+#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:18:37 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -165,7 +165,7 @@ noninf_tausq <- noninf_tau^2
 names(noninf_tausq) <- "tausq"
 summary(noninf_tausq)
 #>       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tausq 4.57 6.26  0.3 1.32 2.62 5.23 22.31     1188     1571    1
+#> tausq 4.36 6.12 0.34 1.34 2.62 5.05 18.37     1410     2310    1
 ```
 
 ### Random effects meta-analysis with informative heterogeneity prior
@@ -199,6 +199,11 @@ tr_fit_RE_inf <- nma(tr_net,
                      prior_het_type = "var")
 ```
 
+    #> Warning: There were 1 divergent transitions after warmup. See
+    #> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+    #> to find out why this is a problem and how to eliminate them.
+    #> Warning: Examine the pairs() plot to diagnose sampling problems
+
 Basic parameter summaries are given by the
 [`print()`](https://rdrr.io/r/base/print.html) method:
 
@@ -211,11 +216,11 @@ tr_fit_RE_inf
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                   mean se_mean   sd    2.5%     25%     50%     75%   97.5% n_eff Rhat
-#> d[Transfusion]   -0.77    0.01 0.44   -1.71   -1.02   -0.74   -0.48   -0.05  1988 1.01
-#> lp__           -141.20    0.08 2.81 -147.35 -142.94 -140.92 -139.21 -136.58  1255 1.00
-#> tau               0.47    0.01 0.35    0.05    0.19    0.40    0.66    1.29  1421 1.00
+#> d[Transfusion]   -0.78    0.01 0.44   -1.71   -1.04   -0.76   -0.48    0.00  1905 1.00
+#> lp__           -141.12    0.07 2.78 -147.35 -142.77 -140.79 -139.14 -136.49  1537 1.00
+#> tau               0.47    0.01 0.35    0.05    0.19    0.40    0.67    1.31  1201 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:44:29 2026.
+#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:18:39 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -255,7 +260,7 @@ inf_tausq <- inf_tau^2
 names(inf_tausq) <- "tausq"
 summary(inf_tausq)
 #>       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tausq 0.34 0.51    0 0.04 0.16 0.43  1.66     1286     2783    1
+#> tausq 0.35 0.51    0 0.04 0.16 0.45  1.72     1149     2478    1
 ```
 
 ## References

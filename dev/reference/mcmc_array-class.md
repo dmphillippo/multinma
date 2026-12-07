@@ -76,9 +76,9 @@ smk_OR_RE <- summary(OR_array)
 # This can then be printed or plotted
 smk_OR_RE
 #>                           mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> d[Group counselling]      3.34 1.76 1.31 2.25 2.97 3.97  7.61     1924     2375
-#> d[Individual counselling] 2.39 0.62 1.45 1.96 2.31 2.71  3.87     1147     1549
-#> d[Self-help]              1.79 0.79 0.74 1.27 1.64 2.14  3.67     1830     2353
+#> d[Group counselling]      3.32 1.59 1.29 2.26 2.98 3.94  7.51     1888     2195
+#> d[Individual counselling] 2.37 0.57 1.46 1.98 2.30 2.69  3.72     1184     2093
+#> d[Self-help]              1.80 0.76 0.79 1.29 1.65 2.13  3.82     1962     2198
 #>                           Rhat
 #> d[Group counselling]         1
 #> d[Individual counselling]    1
@@ -95,7 +95,7 @@ names(tausq_array) <- "tausq"
 
 # Summarise
 summary(tausq_array)
-#>       mean   sd 2.5% 25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tausq 0.73 0.34 0.29 0.5 0.66 0.88   1.6     1154     1750 1.01
+#>       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> tausq 0.72 0.34 0.29 0.49 0.65 0.87  1.57     1109     2004    1
 # }
 ```

@@ -414,51 +414,51 @@ print(pso_fit_FE)
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                                         mean se_mean   sd     2.5%      25%      50%      75%
-#> beta[durnpso]                           0.04    0.00 0.06    -0.08     0.00     0.04     0.08
-#> beta[prevsys]                          -0.14    0.00 0.16    -0.44    -0.25    -0.14    -0.03
-#> beta[bsa]                              -0.07    0.01 0.43    -0.97    -0.35    -0.05     0.22
+#> beta[durnpso]                           0.04    0.00 0.06    -0.08     0.00     0.05     0.09
+#> beta[prevsys]                          -0.14    0.00 0.16    -0.45    -0.24    -0.14    -0.03
+#> beta[bsa]                              -0.06    0.01 0.45    -0.97    -0.36    -0.05     0.25
 #> beta[weight]                            0.04    0.00 0.03    -0.02     0.02     0.04     0.06
-#> beta[psa]                              -0.08    0.00 0.17    -0.41    -0.19    -0.08     0.04
-#> beta[durnpso:.trtclassTNFa blocker]    -0.03    0.00 0.07    -0.18    -0.08    -0.03     0.02
-#> beta[durnpso:.trtclassIL blocker]      -0.01    0.00 0.07    -0.14    -0.06    -0.01     0.03
-#> beta[prevsys:.trtclassTNFa blocker]     0.19    0.00 0.19    -0.17     0.07     0.19     0.31
-#> beta[prevsys:.trtclassIL blocker]       0.07    0.00 0.17    -0.28    -0.05     0.07     0.19
-#> beta[bsa:.trtclassTNFa blocker]         0.06    0.01 0.51    -0.92    -0.28     0.04     0.38
-#> beta[bsa:.trtclassIL blocker]           0.29    0.01 0.47    -0.59    -0.03     0.27     0.59
-#> beta[weight:.trtclassTNFa blocker]     -0.17    0.00 0.04    -0.24    -0.19    -0.17    -0.14
+#> beta[psa]                              -0.08    0.00 0.17    -0.41    -0.20    -0.08     0.03
+#> beta[durnpso:.trtclassTNFa blocker]    -0.03    0.00 0.07    -0.17    -0.08    -0.03     0.02
+#> beta[durnpso:.trtclassIL blocker]      -0.01    0.00 0.07    -0.15    -0.06    -0.01     0.03
+#> beta[prevsys:.trtclassTNFa blocker]     0.19    0.00 0.19    -0.18     0.06     0.19     0.32
+#> beta[prevsys:.trtclassIL blocker]       0.07    0.00 0.18    -0.28    -0.06     0.07     0.19
+#> beta[bsa:.trtclassTNFa blocker]         0.05    0.01 0.53    -0.97    -0.30     0.04     0.41
+#> beta[bsa:.trtclassIL blocker]           0.28    0.01 0.49    -0.65    -0.05     0.27     0.61
+#> beta[weight:.trtclassTNFa blocker]     -0.17    0.00 0.03    -0.23    -0.19    -0.17    -0.14
 #> beta[weight:.trtclassIL blocker]       -0.10    0.00 0.03    -0.16    -0.12    -0.10    -0.08
-#> beta[psa:.trtclassTNFa blocker]        -0.05    0.00 0.21    -0.46    -0.19    -0.06     0.09
-#> beta[psa:.trtclassIL blocker]           0.01    0.00 0.19    -0.35    -0.12     0.01     0.13
+#> beta[psa:.trtclassTNFa blocker]        -0.05    0.00 0.21    -0.45    -0.19    -0.05     0.09
+#> beta[psa:.trtclassIL blocker]           0.01    0.00 0.18    -0.33    -0.11     0.01     0.13
 #> d[ETN]                                  1.55    0.00 0.08     1.40     1.50     1.55     1.60
-#> d[IXE_Q2W]                              2.95    0.00 0.09     2.79     2.90     2.95     3.01
-#> d[IXE_Q4W]                              2.54    0.00 0.08     2.39     2.49     2.54     2.59
-#> d[SEC_150]                              2.15    0.00 0.12     1.91     2.07     2.14     2.22
+#> d[IXE_Q2W]                              2.96    0.00 0.09     2.79     2.90     2.95     3.01
+#> d[IXE_Q4W]                              2.54    0.00 0.08     2.38     2.49     2.54     2.60
+#> d[SEC_150]                              2.14    0.00 0.11     1.93     2.06     2.14     2.22
 #> d[SEC_300]                              2.45    0.00 0.12     2.22     2.37     2.45     2.53
-#> lp__                                -1576.26    0.08 3.46 -1583.65 -1578.39 -1575.98 -1573.73
+#> lp__                                -1576.30    0.09 3.47 -1584.11 -1578.39 -1575.83 -1573.81
 #>                                        97.5% n_eff Rhat
-#> beta[durnpso]                           0.17  5481    1
-#> beta[prevsys]                           0.18  6154    1
-#> beta[bsa]                               0.75  5777    1
-#> beta[weight]                            0.09  5148    1
-#> beta[psa]                               0.24  5779    1
-#> beta[durnpso:.trtclassTNFa blocker]     0.12  6062    1
-#> beta[durnpso:.trtclassIL blocker]       0.12  6198    1
-#> beta[prevsys:.trtclassTNFa blocker]     0.55  6930    1
-#> beta[prevsys:.trtclassIL blocker]       0.41  6911    1
-#> beta[bsa:.trtclassTNFa blocker]         1.10  5838    1
-#> beta[bsa:.trtclassIL blocker]           1.26  7041    1
-#> beta[weight:.trtclassTNFa blocker]     -0.10  4989    1
-#> beta[weight:.trtclassIL blocker]       -0.04  6290    1
-#> beta[psa:.trtclassTNFa blocker]         0.35  5683    1
-#> beta[psa:.trtclassIL blocker]           0.39  6829    1
-#> d[ETN]                                  1.71  4920    1
-#> d[IXE_Q2W]                              3.13  5359    1
-#> d[IXE_Q4W]                              2.70  5995    1
-#> d[SEC_150]                              2.38  5729    1
-#> d[SEC_300]                              2.68  6502    1
-#> lp__                                -1570.45  1745    1
+#> beta[durnpso]                           0.16  6750    1
+#> beta[prevsys]                           0.18  5469    1
+#> beta[bsa]                               0.81  5529    1
+#> beta[weight]                            0.09  6419    1
+#> beta[psa]                               0.23  5794    1
+#> beta[durnpso:.trtclassTNFa blocker]     0.12  7415    1
+#> beta[durnpso:.trtclassIL blocker]       0.12  8601    1
+#> beta[prevsys:.trtclassTNFa blocker]     0.55  5181    1
+#> beta[prevsys:.trtclassIL blocker]       0.41  7035    1
+#> beta[bsa:.trtclassTNFa blocker]         1.08  5714    1
+#> beta[bsa:.trtclassIL blocker]           1.27  6508    1
+#> beta[weight:.trtclassTNFa blocker]     -0.10  6951    1
+#> beta[weight:.trtclassIL blocker]       -0.04  8000    1
+#> beta[psa:.trtclassTNFa blocker]         0.36  5710    1
+#> beta[psa:.trtclassIL blocker]           0.38  7473    1
+#> d[ETN]                                  1.71  4586    1
+#> d[IXE_Q2W]                              3.13  5189    1
+#> d[IXE_Q4W]                              2.70  5725    1
+#> d[SEC_150]                              2.36  5059    1
+#> d[SEC_300]                              2.68  6017    1
+#> lp__                                -1570.61  1513    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:36:47 2026.
+#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:09:57 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -546,7 +546,7 @@ pso_fit_RE <- nma(pso_net,
                   init_r = 0.1,
                   QR = TRUE)
 #> Note: Setting "PBO" as the network reference treatment.
-#> Warning: There were 9 divergent transitions after warmup. See
+#> Warning: There were 8 divergent transitions after warmup. See
 #> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
 #> to find out why this is a problem and how to eliminate them.
 #> Warning: Examine the pairs() plot to diagnose sampling problems
@@ -569,52 +569,52 @@ print(pso_fit_RE)
 #> 
 #>                                         mean se_mean   sd     2.5%      25%      50%      75%
 #> beta[durnpso]                           0.05    0.00 0.06    -0.07     0.01     0.05     0.09
-#> beta[prevsys]                          -0.13    0.00 0.16    -0.43    -0.24    -0.13    -0.02
-#> beta[bsa]                              -0.10    0.01 0.46    -1.00    -0.42    -0.08     0.21
-#> beta[weight]                            0.04    0.00 0.03    -0.01     0.03     0.05     0.06
-#> beta[psa]                              -0.06    0.00 0.17    -0.40    -0.17    -0.06     0.06
-#> beta[durnpso:.trtclassTNFa blocker]    -0.04    0.00 0.07    -0.18    -0.08    -0.03     0.01
-#> beta[durnpso:.trtclassIL blocker]      -0.02    0.00 0.07    -0.15    -0.06    -0.02     0.03
-#> beta[prevsys:.trtclassTNFa blocker]     0.19    0.00 0.19    -0.18     0.06     0.19     0.32
-#> beta[prevsys:.trtclassIL blocker]       0.05    0.00 0.17    -0.28    -0.07     0.05     0.17
-#> beta[bsa:.trtclassTNFa blocker]         0.08    0.01 0.53    -0.95    -0.28     0.08     0.45
-#> beta[bsa:.trtclassIL blocker]           0.34    0.01 0.49    -0.59     0.00     0.33     0.67
+#> beta[prevsys]                          -0.13    0.00 0.16    -0.43    -0.24    -0.13    -0.03
+#> beta[bsa]                              -0.09    0.01 0.45    -0.99    -0.39    -0.08     0.21
+#> beta[weight]                            0.04    0.00 0.03    -0.01     0.02     0.04     0.06
+#> beta[psa]                              -0.06    0.00 0.17    -0.41    -0.17    -0.06     0.06
+#> beta[durnpso:.trtclassTNFa blocker]    -0.03    0.00 0.07    -0.17    -0.08    -0.03     0.02
+#> beta[durnpso:.trtclassIL blocker]      -0.01    0.00 0.07    -0.14    -0.06    -0.01     0.03
+#> beta[prevsys:.trtclassTNFa blocker]     0.19    0.00 0.19    -0.18     0.07     0.19     0.32
+#> beta[prevsys:.trtclassIL blocker]       0.06    0.00 0.18    -0.29    -0.06     0.05     0.18
+#> beta[bsa:.trtclassTNFa blocker]         0.08    0.01 0.53    -0.94    -0.27     0.08     0.42
+#> beta[bsa:.trtclassIL blocker]           0.33    0.01 0.49    -0.62    -0.01     0.32     0.65
 #> beta[weight:.trtclassTNFa blocker]     -0.17    0.00 0.04    -0.24    -0.20    -0.17    -0.15
-#> beta[weight:.trtclassIL blocker]       -0.10    0.00 0.03    -0.17    -0.13    -0.10    -0.08
-#> beta[psa:.trtclassTNFa blocker]        -0.07    0.00 0.21    -0.49    -0.22    -0.07     0.07
-#> beta[psa:.trtclassIL blocker]          -0.01    0.00 0.19    -0.36    -0.14    -0.01     0.12
-#> d[ETN]                                  1.56    0.00 0.14     1.29     1.47     1.55     1.64
-#> d[IXE_Q2W]                              2.98    0.00 0.15     2.70     2.88     2.97     3.06
-#> d[IXE_Q4W]                              2.56    0.00 0.15     2.27     2.47     2.56     2.64
-#> d[SEC_150]                              2.13    0.00 0.23     1.65     2.00     2.13     2.26
-#> d[SEC_300]                              2.44    0.01 0.23     1.96     2.30     2.44     2.57
-#> lp__                                -1580.38    0.16 4.78 -1590.71 -1583.39 -1579.97 -1576.93
-#> tau                                     0.18    0.00 0.12     0.01     0.10     0.17     0.24
+#> beta[weight:.trtclassIL blocker]       -0.10    0.00 0.03    -0.17    -0.12    -0.10    -0.08
+#> beta[psa:.trtclassTNFa blocker]        -0.07    0.00 0.21    -0.48    -0.22    -0.08     0.07
+#> beta[psa:.trtclassIL blocker]          -0.01    0.00 0.19    -0.38    -0.14    -0.02     0.11
+#> d[ETN]                                  1.56    0.00 0.15     1.26     1.48     1.56     1.64
+#> d[IXE_Q2W]                              2.97    0.00 0.14     2.70     2.88     2.96     3.06
+#> d[IXE_Q4W]                              2.56    0.00 0.15     2.27     2.47     2.55     2.64
+#> d[SEC_150]                              2.12    0.01 0.23     1.63     2.00     2.13     2.25
+#> d[SEC_300]                              2.44    0.01 0.23     1.99     2.31     2.44     2.57
+#> lp__                                -1580.35    0.15 4.72 -1590.65 -1583.28 -1579.93 -1576.96
+#> tau                                     0.18    0.00 0.12     0.02     0.10     0.16     0.24
 #>                                        97.5% n_eff Rhat
-#> beta[durnpso]                           0.16  4127 1.00
-#> beta[prevsys]                           0.18  4057 1.00
-#> beta[bsa]                               0.75  3729 1.00
-#> beta[weight]                            0.10  4403 1.00
-#> beta[psa]                               0.27  4013 1.00
-#> beta[durnpso:.trtclassTNFa blocker]     0.11  3991 1.00
-#> beta[durnpso:.trtclassIL blocker]       0.12  5423 1.00
-#> beta[prevsys:.trtclassTNFa blocker]     0.56  4217 1.00
-#> beta[prevsys:.trtclassIL blocker]       0.38  4229 1.00
-#> beta[bsa:.trtclassTNFa blocker]         1.14  4024 1.00
-#> beta[bsa:.trtclassIL blocker]           1.34  4555 1.00
-#> beta[weight:.trtclassTNFa blocker]     -0.10  4682 1.00
-#> beta[weight:.trtclassIL blocker]       -0.04  4803 1.00
-#> beta[psa:.trtclassTNFa blocker]         0.36  4417 1.00
-#> beta[psa:.trtclassIL blocker]           0.37  4974 1.00
-#> d[ETN]                                  1.85  2005 1.00
-#> d[IXE_Q2W]                              3.29  1947 1.00
-#> d[IXE_Q4W]                              2.87  1978 1.00
-#> d[SEC_150]                              2.61  2336 1.00
-#> d[SEC_300]                              2.94  2164 1.00
-#> lp__                                -1572.13   911 1.01
-#> tau                                     0.46   570 1.00
+#> beta[durnpso]                           0.16  5208    1
+#> beta[prevsys]                           0.18  5292    1
+#> beta[bsa]                               0.79  4927    1
+#> beta[weight]                            0.10  5006    1
+#> beta[psa]                               0.27  4950    1
+#> beta[durnpso:.trtclassTNFa blocker]     0.11  5896    1
+#> beta[durnpso:.trtclassIL blocker]       0.12  5965    1
+#> beta[prevsys:.trtclassTNFa blocker]     0.55  5628    1
+#> beta[prevsys:.trtclassIL blocker]       0.40  5976    1
+#> beta[bsa:.trtclassTNFa blocker]         1.15  4649    1
+#> beta[bsa:.trtclassIL blocker]           1.33  5549    1
+#> beta[weight:.trtclassTNFa blocker]     -0.10  5494    1
+#> beta[weight:.trtclassIL blocker]       -0.04  5877    1
+#> beta[psa:.trtclassTNFa blocker]         0.35  5198    1
+#> beta[psa:.trtclassIL blocker]           0.36  5325    1
+#> d[ETN]                                  1.86  1766    1
+#> d[IXE_Q2W]                              3.27  2096    1
+#> d[IXE_Q4W]                              2.86  1928    1
+#> d[SEC_150]                              2.59  1673    1
+#> d[SEC_300]                              2.92  1929    1
+#> lp__                                -1572.29  1044    1
+#> tau                                     0.48   715    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:38:06 2026.
+#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:11:27 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -666,13 +666,13 @@ function.
 ``` r
 
 (pso_dic_FE <- dic(pso_fit_FE))
-#> Residual deviance: 3129.3 (on 3858 data points)
+#> Residual deviance: 3129.4 (on 3858 data points)
 #>                pD: 24
-#>               DIC: 3153.3
+#>               DIC: 3153.5
 (pso_dic_RE <- dic(pso_fit_RE))
-#> Residual deviance: 3123.4 (on 3858 data points)
-#>                pD: 28
-#>               DIC: 3151.4
+#> Residual deviance: 3123.6 (on 3858 data points)
+#>                pD: 28.1
+#>               DIC: 3151.8
 ```
 
 The DIC is similar between the FE and RE models, suggesting that there
@@ -717,11 +717,11 @@ function.
 #>      1.6    0.62 0.34   8.34 0.14
 #> 
 #>                     mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[FIXTURE: ETN]     1.66 0.09 1.49 1.60 1.66 1.72  1.84     4580     3480    1
-#> d[FIXTURE: IXE_Q2W] 3.03 0.10 2.83 2.96 3.03 3.09  3.23     5427     3478    1
-#> d[FIXTURE: IXE_Q4W] 2.61 0.09 2.44 2.55 2.61 2.68  2.80     5764     3447    1
-#> d[FIXTURE: SEC_150] 2.22 0.12 1.99 2.14 2.22 2.30  2.46     5362     3249    1
-#> d[FIXTURE: SEC_300] 2.52 0.12 2.28 2.44 2.52 2.61  2.77     6134     3560    1
+#> d[FIXTURE: ETN]     1.66 0.09 1.49 1.60 1.66 1.72  1.84     4675     3418    1
+#> d[FIXTURE: IXE_Q2W] 3.03 0.10 2.84 2.96 3.03 3.10  3.23     5195     3396    1
+#> d[FIXTURE: IXE_Q4W] 2.61 0.10 2.43 2.55 2.61 2.68  2.81     5771     3485    1
+#> d[FIXTURE: SEC_150] 2.22 0.12 1.99 2.14 2.22 2.30  2.45     4943     3238    1
+#> d[FIXTURE: SEC_300] 2.52 0.12 2.29 2.44 2.52 2.61  2.76     5818     3216    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-1 ---- 
 #> 
@@ -730,11 +730,11 @@ function.
 #>        2    0.73 0.28   9.24 0.28
 #> 
 #>                       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[UNCOVER-1: ETN]     1.51 0.08 1.35 1.45 1.51 1.56  1.68     5138     3697    1
-#> d[UNCOVER-1: IXE_Q2W] 2.92 0.09 2.76 2.87 2.93 2.98  3.09     5368     3270    1
-#> d[UNCOVER-1: IXE_Q4W] 2.51 0.08 2.36 2.46 2.51 2.57  2.67     5801     3552    1
-#> d[UNCOVER-1: SEC_150] 2.11 0.12 1.88 2.03 2.11 2.19  2.37     5935     3399    1
-#> d[UNCOVER-1: SEC_300] 2.42 0.12 2.18 2.34 2.42 2.50  2.66     6717     3451    1
+#> d[UNCOVER-1: ETN]     1.51 0.08 1.35 1.45 1.51 1.57  1.67     4674     3563    1
+#> d[UNCOVER-1: IXE_Q2W] 2.93 0.09 2.76 2.87 2.93 2.98  3.10     5395     3358    1
+#> d[UNCOVER-1: IXE_Q4W] 2.51 0.08 2.35 2.45 2.51 2.57  2.67     5914     3368    1
+#> d[UNCOVER-1: SEC_150] 2.11 0.12 1.89 2.03 2.11 2.20  2.34     5155     3069    1
+#> d[UNCOVER-1: SEC_300] 2.42 0.12 2.18 2.33 2.42 2.50  2.67     6134     3398    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-2 ---- 
 #> 
@@ -743,11 +743,11 @@ function.
 #>     1.87    0.64 0.27   9.17 0.24
 #> 
 #>                       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[UNCOVER-2: ETN]     1.51 0.08 1.35 1.45 1.51 1.56  1.67     5091     3599    1
-#> d[UNCOVER-2: IXE_Q2W] 2.92 0.09 2.75 2.87 2.92 2.98  3.09     5561     2965    1
-#> d[UNCOVER-2: IXE_Q4W] 2.51 0.08 2.36 2.46 2.51 2.56  2.67     6154     3548    1
-#> d[UNCOVER-2: SEC_150] 2.11 0.12 1.88 2.03 2.11 2.19  2.36     5982     3175    1
-#> d[UNCOVER-2: SEC_300] 2.42 0.12 2.19 2.34 2.42 2.50  2.66     6655     3436    1
+#> d[UNCOVER-2: ETN]     1.51 0.08 1.36 1.45 1.51 1.56  1.66     4703     3487    1
+#> d[UNCOVER-2: IXE_Q2W] 2.93 0.09 2.76 2.87 2.92 2.98  3.10     5435     3308    1
+#> d[UNCOVER-2: IXE_Q4W] 2.51 0.08 2.35 2.45 2.51 2.56  2.67     5895     3555    1
+#> d[UNCOVER-2: SEC_150] 2.11 0.12 1.89 2.03 2.11 2.19  2.33     5212     3320    1
+#> d[UNCOVER-2: SEC_300] 2.42 0.12 2.19 2.33 2.42 2.50  2.66     6225     3458    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-3 ---- 
 #> 
@@ -756,11 +756,11 @@ function.
 #>     1.78    0.59 0.28   9.01 0.2
 #> 
 #>                       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[UNCOVER-3: ETN]     1.53 0.08 1.38 1.48 1.53 1.58  1.69     5099     3669    1
-#> d[UNCOVER-3: IXE_Q2W] 2.94 0.09 2.77 2.88 2.94 3.00  3.11     5728     3140    1
-#> d[UNCOVER-3: IXE_Q4W] 2.53 0.08 2.37 2.48 2.53 2.58  2.68     6312     3639    1
-#> d[UNCOVER-3: SEC_150] 2.13 0.12 1.90 2.05 2.13 2.21  2.37     5916     3225    1
-#> d[UNCOVER-3: SEC_300] 2.44 0.12 2.20 2.36 2.44 2.52  2.67     6476     3458    1
+#> d[UNCOVER-3: ETN]     1.53 0.08 1.38 1.48 1.53 1.58  1.68     4707     3420    1
+#> d[UNCOVER-3: IXE_Q2W] 2.94 0.09 2.78 2.89 2.94 3.00  3.11     5366     3429    1
+#> d[UNCOVER-3: IXE_Q4W] 2.53 0.08 2.37 2.47 2.53 2.58  2.69     5870     3482    1
+#> d[UNCOVER-3: SEC_150] 2.13 0.11 1.91 2.05 2.13 2.21  2.35     5201     3066    1
+#> d[UNCOVER-3: SEC_300] 2.44 0.12 2.21 2.35 2.44 2.51  2.67     6207     3649    1
 plot(pso_releff_FE, ref_line = 0)
 ```
 
@@ -778,42 +778,42 @@ rather than probit probabilities.
 #> ---------------------------------------------------------------- Study: FIXTURE ---- 
 #> 
 #>                        mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[FIXTURE: PBO]     0.04 0.01 0.03 0.04 0.04 0.05  0.06     4829     3288    1
-#> pred[FIXTURE: ETN]     0.46 0.02 0.41 0.44 0.46 0.47  0.51     8192     3363    1
-#> pred[FIXTURE: IXE_Q2W] 0.89 0.02 0.85 0.88 0.89 0.90  0.92     6884     2780    1
-#> pred[FIXTURE: IXE_Q4W] 0.80 0.03 0.74 0.78 0.80 0.81  0.84     7691     3132    1
-#> pred[FIXTURE: SEC_150] 0.67 0.03 0.62 0.65 0.67 0.69  0.72     9046     3068    1
-#> pred[FIXTURE: SEC_300] 0.77 0.02 0.72 0.75 0.77 0.79  0.81    10364     3111    1
+#> pred[FIXTURE: PBO]     0.04 0.01 0.03 0.04 0.04 0.05  0.06     4420     3215    1
+#> pred[FIXTURE: ETN]     0.46 0.02 0.41 0.44 0.46 0.47  0.51     8658     3700    1
+#> pred[FIXTURE: IXE_Q2W] 0.89 0.02 0.86 0.88 0.89 0.90  0.92     6119     3073    1
+#> pred[FIXTURE: IXE_Q4W] 0.80 0.03 0.74 0.78 0.80 0.81  0.84     7002     3399    1
+#> pred[FIXTURE: SEC_150] 0.67 0.03 0.62 0.65 0.67 0.69  0.72     9155     3119    1
+#> pred[FIXTURE: SEC_300] 0.77 0.02 0.73 0.75 0.77 0.79  0.81    11881     3037    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-1 ---- 
 #> 
 #>                          mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[UNCOVER-1: PBO]     0.06 0.01 0.04 0.05 0.06 0.06  0.07     6031     3565    1
-#> pred[UNCOVER-1: ETN]     0.46 0.03 0.41 0.44 0.46 0.48  0.52     7495     2977    1
-#> pred[UNCOVER-1: IXE_Q2W] 0.90 0.01 0.88 0.89 0.90 0.91  0.92     8117     3037    1
-#> pred[UNCOVER-1: IXE_Q4W] 0.81 0.01 0.78 0.80 0.81 0.82  0.84     9219     3098    1
-#> pred[UNCOVER-1: SEC_150] 0.69 0.04 0.60 0.66 0.69 0.72  0.77     8552     3049    1
-#> pred[UNCOVER-1: SEC_300] 0.78 0.04 0.71 0.76 0.79 0.81  0.85     8069     3229    1
+#> pred[UNCOVER-1: PBO]     0.06 0.01 0.04 0.05 0.06 0.06  0.07     5690     3272    1
+#> pred[UNCOVER-1: ETN]     0.46 0.03 0.40 0.44 0.46 0.48  0.52     6213     3506    1
+#> pred[UNCOVER-1: IXE_Q2W] 0.90 0.01 0.88 0.89 0.90 0.91  0.92     8100     3033    1
+#> pred[UNCOVER-1: IXE_Q4W] 0.81 0.02 0.78 0.80 0.81 0.82  0.84     8367     3266    1
+#> pred[UNCOVER-1: SEC_150] 0.69 0.04 0.61 0.66 0.69 0.72  0.76     6346     2733    1
+#> pred[UNCOVER-1: SEC_300] 0.78 0.04 0.71 0.76 0.79 0.81  0.85     6287     3286    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-2 ---- 
 #> 
 #>                          mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[UNCOVER-2: PBO]     0.05 0.01 0.03 0.04 0.05 0.05  0.06     6180     3792    1
-#> pred[UNCOVER-2: ETN]     0.42 0.02 0.38 0.41 0.42 0.43  0.46     8335     2981    1
-#> pred[UNCOVER-2: IXE_Q2W] 0.88 0.01 0.86 0.87 0.88 0.89  0.90     6812     3289    1
-#> pred[UNCOVER-2: IXE_Q4W] 0.78 0.02 0.75 0.77 0.78 0.79  0.81     8317     3252    1
-#> pred[UNCOVER-2: SEC_150] 0.65 0.04 0.56 0.62 0.65 0.68  0.73     9461     3201    1
-#> pred[UNCOVER-2: SEC_300] 0.75 0.04 0.68 0.73 0.75 0.78  0.82     8899     3354    1
+#> pred[UNCOVER-2: PBO]     0.05 0.01 0.03 0.04 0.05 0.05  0.06     5545     3380    1
+#> pred[UNCOVER-2: ETN]     0.42 0.02 0.38 0.41 0.42 0.43  0.46     8811     3241    1
+#> pred[UNCOVER-2: IXE_Q2W] 0.88 0.01 0.86 0.87 0.88 0.89  0.91     7055     3261    1
+#> pred[UNCOVER-2: IXE_Q4W] 0.78 0.02 0.74 0.77 0.78 0.79  0.81     8150     2890    1
+#> pred[UNCOVER-2: SEC_150] 0.65 0.04 0.57 0.62 0.65 0.68  0.72     7916     2816    1
+#> pred[UNCOVER-2: SEC_300] 0.75 0.04 0.68 0.73 0.75 0.78  0.82     9508     3547    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-3 ---- 
 #> 
 #>                          mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[UNCOVER-3: PBO]     0.08 0.01 0.06 0.07 0.08 0.08  0.10     6515     3433    1
-#> pred[UNCOVER-3: ETN]     0.53 0.02 0.49 0.51 0.53 0.54  0.57     8336     3522    1
-#> pred[UNCOVER-3: IXE_Q2W] 0.93 0.01 0.91 0.92 0.93 0.93  0.94     6795     2623    1
-#> pred[UNCOVER-3: IXE_Q4W] 0.85 0.01 0.83 0.85 0.85 0.86  0.88     8459     2508    1
-#> pred[UNCOVER-3: SEC_150] 0.75 0.04 0.67 0.72 0.75 0.77  0.81     9169     3098    1
-#> pred[UNCOVER-3: SEC_300] 0.83 0.03 0.77 0.81 0.83 0.85  0.88     8736     3445    1
+#> pred[UNCOVER-3: PBO]     0.08 0.01 0.06 0.07 0.08 0.08  0.10     5932     3362    1
+#> pred[UNCOVER-3: ETN]     0.53 0.02 0.49 0.52 0.53 0.54  0.57    10074     3192    1
+#> pred[UNCOVER-3: IXE_Q2W] 0.93 0.01 0.91 0.92 0.93 0.93  0.94     5915     2814    1
+#> pred[UNCOVER-3: IXE_Q4W] 0.85 0.01 0.83 0.85 0.85 0.86  0.88     7025     3392    1
+#> pred[UNCOVER-3: SEC_150] 0.75 0.03 0.68 0.72 0.75 0.77  0.81     8331     3332    1
+#> pred[UNCOVER-3: SEC_300] 0.83 0.03 0.77 0.81 0.83 0.85  0.88    10518     3511    1
 plot(pso_pred_FE, ref_line = c(0, 1))
 ```
 
@@ -842,9 +842,9 @@ of achieving PASI 75).
 #> rank[FIXTURE: PBO]     6.00 0.00    6   6   6   6     6       NA       NA   NA
 #> rank[FIXTURE: ETN]     5.00 0.00    5   5   5   5     5       NA       NA   NA
 #> rank[FIXTURE: IXE_Q2W] 1.00 0.00    1   1   1   1     1       NA       NA   NA
-#> rank[FIXTURE: IXE_Q4W] 2.23 0.42    2   2   2   2     3     5019     4016    1
-#> rank[FIXTURE: SEC_150] 4.00 0.05    4   4   4   4     4     4034       NA    1
-#> rank[FIXTURE: SEC_300] 2.77 0.42    2   3   3   3     3     4985     4031    1
+#> rank[FIXTURE: IXE_Q4W] 2.23 0.42    2   2   2   2     3     4287     4016    1
+#> rank[FIXTURE: SEC_150] 4.00 0.04    4   4   4   4     4     4031       NA    1
+#> rank[FIXTURE: SEC_300] 2.77 0.42    2   3   3   3     3     4354     4029    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-1 ---- 
 #> 
@@ -856,9 +856,9 @@ of achieving PASI 75).
 #> rank[UNCOVER-1: PBO]     6.00 0.00    6   6   6   6     6       NA       NA   NA
 #> rank[UNCOVER-1: ETN]     5.00 0.00    5   5   5   5     5       NA       NA   NA
 #> rank[UNCOVER-1: IXE_Q2W] 1.00 0.00    1   1   1   1     1       NA       NA   NA
-#> rank[UNCOVER-1: IXE_Q4W] 2.23 0.42    2   2   2   2     3     5019     4016    1
-#> rank[UNCOVER-1: SEC_150] 4.00 0.05    4   4   4   4     4     4034       NA    1
-#> rank[UNCOVER-1: SEC_300] 2.77 0.42    2   3   3   3     3     4985     4031    1
+#> rank[UNCOVER-1: IXE_Q4W] 2.23 0.42    2   2   2   2     3     4287     4016    1
+#> rank[UNCOVER-1: SEC_150] 4.00 0.04    4   4   4   4     4     4031       NA    1
+#> rank[UNCOVER-1: SEC_300] 2.77 0.42    2   3   3   3     3     4354     4029    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-2 ---- 
 #> 
@@ -870,9 +870,9 @@ of achieving PASI 75).
 #> rank[UNCOVER-2: PBO]     6.00 0.00    6   6   6   6     6       NA       NA   NA
 #> rank[UNCOVER-2: ETN]     5.00 0.00    5   5   5   5     5       NA       NA   NA
 #> rank[UNCOVER-2: IXE_Q2W] 1.00 0.00    1   1   1   1     1       NA       NA   NA
-#> rank[UNCOVER-2: IXE_Q4W] 2.23 0.42    2   2   2   2     3     5019     4016    1
-#> rank[UNCOVER-2: SEC_150] 4.00 0.05    4   4   4   4     4     4034       NA    1
-#> rank[UNCOVER-2: SEC_300] 2.77 0.42    2   3   3   3     3     4985     4031    1
+#> rank[UNCOVER-2: IXE_Q4W] 2.23 0.42    2   2   2   2     3     4287     4016    1
+#> rank[UNCOVER-2: SEC_150] 4.00 0.04    4   4   4   4     4     4031       NA    1
+#> rank[UNCOVER-2: SEC_300] 2.77 0.42    2   3   3   3     3     4354     4029    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-3 ---- 
 #> 
@@ -884,9 +884,9 @@ of achieving PASI 75).
 #> rank[UNCOVER-3: PBO]     6.00 0.00    6   6   6   6     6       NA       NA   NA
 #> rank[UNCOVER-3: ETN]     5.00 0.00    5   5   5   5     5       NA       NA   NA
 #> rank[UNCOVER-3: IXE_Q2W] 1.00 0.00    1   1   1   1     1       NA       NA   NA
-#> rank[UNCOVER-3: IXE_Q4W] 2.23 0.42    2   2   2   2     3     5019     4016    1
-#> rank[UNCOVER-3: SEC_150] 4.00 0.05    4   4   4   4     4     4034       NA    1
-#> rank[UNCOVER-3: SEC_300] 2.77 0.42    2   3   3   3     3     4985     4031    1
+#> rank[UNCOVER-3: IXE_Q4W] 2.23 0.42    2   2   2   2     3     4287     4016    1
+#> rank[UNCOVER-3: SEC_150] 4.00 0.04    4   4   4   4     4     4031       NA    1
+#> rank[UNCOVER-3: SEC_300] 2.77 0.42    2   3   3   3     3     4354     4029    1
 plot(pso_ranks_FE)
 ```
 
@@ -1055,11 +1055,11 @@ function, and can be plotted with the corresponding
 #>        3     0.1 0.6     10 0.2
 #> 
 #>                   mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[New 1: ETN]     1.25 0.23 0.81 1.10 1.25 1.41  1.73     7193     3253    1
-#> d[New 1: IXE_Q2W] 2.89 0.23 2.46 2.73 2.88 3.04  3.36     7536     2900    1
-#> d[New 1: IXE_Q4W] 2.47 0.22 2.06 2.32 2.47 2.62  2.92     7471     3074    1
-#> d[New 1: SEC_150] 2.08 0.23 1.64 1.92 2.07 2.23  2.54     7354     2811    1
-#> d[New 1: SEC_300] 2.38 0.23 1.95 2.22 2.38 2.54  2.84     7932     3144    1
+#> d[New 1: ETN]     1.25 0.23 0.81 1.10 1.25 1.40  1.72     6164     3450    1
+#> d[New 1: IXE_Q2W] 2.89 0.22 2.46 2.73 2.89 3.04  3.34     6853     2969    1
+#> d[New 1: IXE_Q4W] 2.47 0.22 2.06 2.32 2.47 2.62  2.92     7044     2862    1
+#> d[New 1: SEC_150] 2.08 0.23 1.65 1.92 2.07 2.23  2.53     6856     2968    1
+#> d[New 1: SEC_300] 2.38 0.23 1.95 2.22 2.38 2.54  2.84     7389     2929    1
 plot(pso_releff_FE_new, ref_line = 0)
 ```
 
@@ -1125,12 +1125,12 @@ then produced using the
 #> ------------------------------------------------------------------ Study: New 1 ---- 
 #> 
 #>                      mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[New 1: PBO]     0.06 0.03 0.03 0.04 0.06 0.07  0.12     5374     3175    1
-#> pred[New 1: ETN]     0.37 0.06 0.26 0.33 0.37 0.41  0.49     5984     3616    1
-#> pred[New 1: IXE_Q2W] 0.90 0.03 0.84 0.88 0.90 0.92  0.94     4895     3616    1
-#> pred[New 1: IXE_Q4W] 0.80 0.04 0.73 0.78 0.81 0.83  0.87     5365     3751    1
-#> pred[New 1: SEC_150] 0.68 0.06 0.56 0.64 0.68 0.72  0.78     5129     3480    1
-#> pred[New 1: SEC_300] 0.78 0.05 0.68 0.75 0.78 0.81  0.86     5431     3005    1
+#> pred[New 1: PBO]     0.06 0.03 0.03 0.04 0.06 0.08  0.12     5585     3582    1
+#> pred[New 1: ETN]     0.37 0.06 0.26 0.33 0.37 0.41  0.49     6031     3439    1
+#> pred[New 1: IXE_Q2W] 0.90 0.03 0.84 0.88 0.90 0.92  0.94     5086     3464    1
+#> pred[New 1: IXE_Q4W] 0.81 0.04 0.73 0.78 0.81 0.83  0.87     5146     3372    1
+#> pred[New 1: SEC_150] 0.68 0.06 0.57 0.64 0.68 0.72  0.78     4791     3683    1
+#> pred[New 1: SEC_300] 0.78 0.05 0.68 0.75 0.78 0.81  0.86     5333     3680    1
 plot(pso_pred_FE_new, ref_line = c(0, 1))
 ```
 

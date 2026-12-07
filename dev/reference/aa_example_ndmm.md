@@ -58,25 +58,25 @@ ndmm_fit
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                         mean se_mean   sd     2.5%      25%      50%      75%
-#> d[Len]                 -0.54    0.00 0.04    -0.63    -0.57    -0.54    -0.51
+#> d[Len]                 -0.54    0.00 0.04    -0.62    -0.57    -0.54    -0.51
 #> d[Thal]                -0.11    0.00 0.09    -0.28    -0.17    -0.11    -0.05
-#> lp__                -6230.03    0.06 2.43 -6235.71 -6231.45 -6229.77 -6228.25
-#> shape[Attal2012]        1.30    0.00 0.06     1.18     1.25     1.30     1.34
+#> lp__                -6230.03    0.06 2.47 -6235.87 -6231.51 -6229.71 -6228.22
+#> shape[Attal2012]        1.30    0.00 0.06     1.17     1.26     1.30     1.34
 #> shape[Jackson2019]      0.93    0.00 0.02     0.89     0.92     0.93     0.95
-#> shape[McCarthy2012]     1.29    0.00 0.07     1.16     1.25     1.29     1.34
+#> shape[McCarthy2012]     1.29    0.00 0.07     1.17     1.25     1.29     1.34
 #> shape[Morgan2012]       0.88    0.00 0.03     0.82     0.86     0.88     0.90
-#> shape[Palumbo2014]      1.02    0.00 0.07     0.88     0.97     1.01     1.06
+#> shape[Palumbo2014]      1.02    0.00 0.07     0.88     0.96     1.01     1.06
 #>                        97.5% n_eff Rhat
-#> d[Len]                 -0.45  5305    1
-#> d[Thal]                 0.06  5012    1
-#> lp__                -6226.20  1820    1
-#> shape[Attal2012]        1.42  4170    1
-#> shape[Jackson2019]      0.98  4719    1
-#> shape[McCarthy2012]     1.43  4930    1
-#> shape[Morgan2012]       0.94  4713    1
-#> shape[Palumbo2014]      1.16  4706    1
+#> d[Len]                 -0.45  5166    1
+#> d[Thal]                 0.06  5462    1
+#> lp__                -6226.21  1655    1
+#> shape[Attal2012]        1.43  4692    1
+#> shape[Jackson2019]      0.98  4992    1
+#> shape[McCarthy2012]     1.43  4497    1
+#> shape[Morgan2012]       0.94  4490    1
+#> shape[Palumbo2014]      1.16  4739    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:25:40 2026.
+#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 16:58:02 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

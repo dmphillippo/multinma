@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">multinma</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.9.1.9005</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.9.1.9006</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -204,11 +204,11 @@ method:</p>
 <span><span class="co">#&gt; post-warmup draws per chain=1000, total post-warmup draws=4000.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                   mean se_mean   sd    2.5%     25%     50%     75%   97.5% n_eff Rhat</span></span>
-<span><span class="co">#&gt; d[Transfusion]   -1.18    0.04 1.05   -3.62   -1.69   -1.11   -0.59    0.65   826 1.01</span></span>
-<span><span class="co">#&gt; lp__           -134.27    0.10 3.09 -141.06 -136.13 -133.94 -132.04 -129.17  1047 1.00</span></span>
-<span><span class="co">#&gt; tau               1.86    0.03 1.05    0.55    1.15    1.62    2.29    4.72  1167 1.00</span></span>
+<span><span class="co">#&gt; d[Transfusion]   -1.17    0.02 0.93   -3.22   -1.69   -1.13   -0.60    0.56  1921    1</span></span>
+<span><span class="co">#&gt; lp__           -134.32    0.08 2.98 -141.00 -136.11 -134.01 -132.19 -129.27  1231    1</span></span>
+<span><span class="co">#&gt; tau               1.83    0.03 1.00    0.58    1.16    1.62    2.25    4.29  1403    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:44:27 2026.</span></span>
+<span><span class="co">#&gt; Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:18:37 2026.</span></span>
 <span><span class="co">#&gt; For each parameter, n_eff is a crude measure of effective sample size,</span></span>
 <span><span class="co">#&gt; and Rhat is the potential scale reduction factor on split chains (at </span></span>
 <span><span class="co">#&gt; convergence, Rhat=1).</span></span></code></pre></div>
@@ -230,7 +230,7 @@ the <code><a href="../reference/plot_prior_posterior.html">plot_prior_posterior(
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">noninf_tausq</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="st">"tausq"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">noninf_tausq</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; tausq 4.57 6.26  0.3 1.32 2.62 5.23 22.31     1188     1571    1</span></span></code></pre></div>
+<span><span class="co">#&gt; tausq 4.36 6.12 0.34 1.34 2.62 5.05 18.37     1410     2310    1</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="random-effects-meta-analysis-with-informative-heterogeneity-prior">Random effects meta-analysis with informative heterogeneity
@@ -258,9 +258,13 @@ deviation, the default).</p>
 <span>                     prior_trt <span class="op">=</span> <span class="fu"><a href="../reference/priors.html">normal</a></span><span class="op">(</span>scale <span class="op">=</span> <span class="fl">100</span><span class="op">)</span>,</span>
 <span>                     prior_het <span class="op">=</span> <span class="fu"><a href="../reference/priors.html">log_normal</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3.93</span>, <span class="fl">1.51</span><span class="op">)</span>,</span>
 <span>                     prior_het_type <span class="op">=</span> <span class="st">"var"</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">#&gt; Warning: There were 1 divergent transitions after warmup. See</span></span>
+<span><span class="co">#&gt; https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup</span></span>
+<span><span class="co">#&gt; to find out why this is a problem and how to eliminate them.</span></span>
+<span><span class="co">#&gt; Warning: Examine the pairs() plot to diagnose sampling problems</span></span></code></pre>
 <p>Basic parameter summaries are given by the <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>
 method:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tr_fit_RE_inf</span></span>
 <span><span class="co">#&gt; A random effects NMA with a binomial likelihood (logit link).</span></span>
 <span><span class="co">#&gt; Inference for Stan model: binomial_1par.</span></span>
@@ -268,23 +272,23 @@ method:</p>
 <span><span class="co">#&gt; post-warmup draws per chain=1000, total post-warmup draws=4000.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                   mean se_mean   sd    2.5%     25%     50%     75%   97.5% n_eff Rhat</span></span>
-<span><span class="co">#&gt; d[Transfusion]   -0.77    0.01 0.44   -1.71   -1.02   -0.74   -0.48   -0.05  1988 1.01</span></span>
-<span><span class="co">#&gt; lp__           -141.20    0.08 2.81 -147.35 -142.94 -140.92 -139.21 -136.58  1255 1.00</span></span>
-<span><span class="co">#&gt; tau               0.47    0.01 0.35    0.05    0.19    0.40    0.66    1.29  1421 1.00</span></span>
+<span><span class="co">#&gt; d[Transfusion]   -0.78    0.01 0.44   -1.71   -1.04   -0.76   -0.48    0.00  1905 1.00</span></span>
+<span><span class="co">#&gt; lp__           -141.12    0.07 2.78 -147.35 -142.77 -140.79 -139.14 -136.49  1537 1.00</span></span>
+<span><span class="co">#&gt; tau               0.47    0.01 0.35    0.05    0.19    0.40    0.67    1.31  1201 1.01</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:44:29 2026.</span></span>
+<span><span class="co">#&gt; Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:18:39 2026.</span></span>
 <span><span class="co">#&gt; For each parameter, n_eff is a crude measure of effective sample size,</span></span>
 <span><span class="co">#&gt; and Rhat is the potential scale reduction factor on split chains (at </span></span>
 <span><span class="co">#&gt; convergence, Rhat=1).</span></span></code></pre></div>
 <p>By default, summaries of the study-specific intercepts <span class="math inline">\mu_j</span> and study-specific relative effects
 <span class="math inline">\delta_{jk}</span> are hidden, but could be
 examined by changing the <code>pars</code> argument:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Not run</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">tr_fit_RE_inf</span>, pars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"d"</span>, <span class="st">"mu"</span>, <span class="st">"delta"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>The prior and posterior distributions can be compared visually using
 the <code><a href="../reference/plot_prior_posterior.html">plot_prior_posterior()</a></code> function:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_prior_posterior.html">plot_prior_posterior</a></span><span class="op">(</span><span class="va">tr_fit_RE_inf</span>, prior <span class="op">=</span> <span class="st">"het"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="example_transfusion_files/figure-html/tr_RE_inf_pp_plot-1.png" class="r-plt" alt="" width="700" style="display: block; margin: auto;"></p>
 <blockquote>
@@ -292,13 +296,13 @@ the <code><a href="../reference/plot_prior_posterior.html">plot_prior_posterior(
 specified on <span class="math inline">\tau^2</span>.</p>
 </blockquote>
 <p>The posterior distribution for the heterogeneity variance <span class="math inline">\tau^2</span> is summarised by</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">inf_tau</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/array.html" class="external-link">as.array</a></span><span class="op">(</span><span class="va">tr_fit_RE_inf</span>, pars <span class="op">=</span> <span class="st">"tau"</span><span class="op">)</span></span>
 <span><span class="va">inf_tausq</span> <span class="op">&lt;-</span> <span class="va">inf_tau</span><span class="op">^</span><span class="fl">2</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">inf_tausq</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="st">"tausq"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">inf_tausq</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; tausq 0.34 0.51    0 0.04 0.16 0.43  1.66     1286     2783    1</span></span></code></pre></div>
+<span><span class="co">#&gt; tausq 0.35 0.51    0 0.04 0.16 0.45  1.72     1149     2478    1</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2 unnumbered">

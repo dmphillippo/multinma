@@ -129,10 +129,10 @@ diet_fit_FE
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                   mean se_mean   sd    2.5%     25%     50%     75%   97.5% n_eff Rhat
-#> d[Reduced Fat]   -0.01    0.00 0.05   -0.11   -0.04   -0.01    0.03    0.10  3568    1
-#> lp__           5386.16    0.06 2.49 5380.38 5384.77 5386.50 5387.97 5389.91  1586    1
+#> d[Reduced Fat]   -0.01    0.00 0.05   -0.11   -0.04   -0.01    0.03    0.10  3120    1
+#> lp__           5386.08    0.06 2.49 5380.25 5384.69 5386.45 5387.89 5389.83  1657    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:35:06 2026.
+#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:08:16 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -205,11 +205,11 @@ diet_fit_RE
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                   mean se_mean   sd    2.5%     25%     50%     75%   97.5% n_eff Rhat
-#> d[Reduced Fat]   -0.02    0.00 0.08   -0.19   -0.07   -0.01    0.03    0.15  1608    1
-#> lp__           5379.04    0.12 3.87 5370.72 5376.69 5379.29 5381.73 5385.88  1063    1
-#> tau               0.13    0.00 0.11    0.00    0.04    0.10    0.18    0.41   877    1
+#> d[Reduced Fat]   -0.02    0.00 0.09   -0.19   -0.07   -0.02    0.03    0.17  2198    1
+#> lp__           5379.37    0.11 3.86 5371.22 5376.90 5379.60 5382.01 5386.22  1138    1
+#> tau               0.13    0.00 0.12    0.01    0.05    0.10    0.18    0.44   998    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Thu Dec  3 18:35:09 2026.
+#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:08:20 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -245,17 +245,17 @@ function:
 ``` r
 
 (dic_FE <- dic(diet_fit_FE))
-#> Residual deviance: 22.5 (on 21 data points)
-#>                pD: 11.3
-#>               DIC: 33.8
+#> Residual deviance: 22.7 (on 21 data points)
+#>                pD: 11.4
+#>               DIC: 34.1
 ```
 
 ``` r
 
 (dic_RE <- dic(diet_fit_RE))
-#> Residual deviance: 21.4 (on 21 data points)
+#> Residual deviance: 21.3 (on 21 data points)
 #>                pD: 13.5
-#>               DIC: 34.9
+#>               DIC: 34.8
 ```
 
 Both models appear to fit the data well, as the residual deviance is
@@ -301,7 +301,7 @@ pred_FE <- predict(diet_fit_FE,
 pred_FE
 #>                   mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Control]     0.06 0.05 0.01 0.03 0.05 0.08  0.21     4142     3904    1
-#> pred[Reduced Fat] 0.06 0.05 0.01 0.03 0.05 0.08  0.21     4118     3909    1
+#> pred[Reduced Fat] 0.06 0.05 0.01 0.03 0.05 0.08  0.21     4126     4033    1
 plot(pred_FE)
 ```
 
@@ -315,7 +315,7 @@ pred_RE <- predict(diet_fit_RE,
 pred_RE
 #>                   mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Control]     0.07 0.06 0.01 0.03 0.05 0.08  0.22     4379     3576    1
-#> pred[Reduced Fat] 0.07 0.06 0.01 0.03 0.05 0.08  0.21     4352     3769    1
+#> pred[Reduced Fat] 0.07 0.06 0.01 0.03 0.05 0.08  0.22     4397     3790    1
 plot(pred_RE)
 ```
 
@@ -332,14 +332,14 @@ pred_FE_studies
 #> ------------------------------------------------------------------- Study: DART ---- 
 #> 
 #>                         mean sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[DART: Control]     0.06  0 0.05 0.06 0.06 0.06  0.07     6187     3190    1
-#> pred[DART: Reduced Fat] 0.06  0 0.05 0.06 0.06 0.06  0.07     7818     3376    1
+#> pred[DART: Control]     0.06  0 0.05 0.06 0.06 0.06  0.07     5450     3282    1
+#> pred[DART: Reduced Fat] 0.06  0 0.05 0.06 0.06 0.06  0.07     8476     2782    1
 #> 
 #> ------------------------------------------------------ Study: London Corn/Olive ---- 
 #> 
 #>                                      mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> pred[London Corn/Olive: Control]     0.07 0.03 0.03 0.06 0.07 0.09  0.13     8422     3035
-#> pred[London Corn/Olive: Reduced Fat] 0.07 0.02 0.03 0.06 0.07 0.09  0.13     8512     3110
+#> pred[London Corn/Olive: Control]     0.07 0.02 0.03 0.06 0.07 0.09  0.13     8020     3103
+#> pred[London Corn/Olive: Reduced Fat] 0.07 0.02 0.03 0.06 0.07 0.09  0.13     8128     3053
 #>                                      Rhat
 #> pred[London Corn/Olive: Control]        1
 #> pred[London Corn/Olive: Reduced Fat]    1
@@ -347,56 +347,56 @@ pred_FE_studies
 #> --------------------------------------------------------- Study: London Low Fat ---- 
 #> 
 #>                                   mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[London Low Fat: Control]     0.06 0.01 0.04 0.05 0.06 0.06  0.08     7697     2749    1
-#> pred[London Low Fat: Reduced Fat] 0.06 0.01 0.04 0.05 0.06 0.06  0.08     8588     2715    1
+#> pred[London Low Fat: Control]     0.06 0.01 0.04 0.05 0.06 0.06  0.08     8348     2732 1.01
+#> pred[London Low Fat: Reduced Fat] 0.06 0.01 0.04 0.05 0.06 0.06  0.08     9037     2790 1.01
 #> 
 #> ----------------------------------------------------- Study: Minnesota Coronary ---- 
 #> 
 #>                                       mean sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[Minnesota Coronary: Control]     0.05  0 0.05 0.05 0.05 0.06  0.06     5035     3586    1
-#> pred[Minnesota Coronary: Reduced Fat] 0.05  0 0.05 0.05 0.05 0.06  0.06     6263     3698    1
+#> pred[Minnesota Coronary: Control]     0.05  0 0.05 0.05 0.05 0.06  0.06     4289     3206    1
+#> pred[Minnesota Coronary: Reduced Fat] 0.05  0 0.05 0.05 0.05 0.06  0.06     6927     3520    1
 #> 
 #> --------------------------------------------------------------- Study: MRC Soya ---- 
 #> 
 #>                             mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[MRC Soya: Control]     0.04 0.01 0.03 0.04 0.04 0.04  0.05     7530     2448    1
-#> pred[MRC Soya: Reduced Fat] 0.04 0.01 0.03 0.04 0.04 0.04  0.05     8515     2983    1
+#> pred[MRC Soya: Control]     0.04 0.01 0.03 0.04 0.04 0.04  0.05     5875     2472    1
+#> pred[MRC Soya: Reduced Fat] 0.04 0.01 0.03 0.04 0.04 0.04  0.05     7745     2791    1
 #> 
 #> -------------------------------------------------------- Study: Oslo Diet-Heart ---- 
 #> 
 #>                                    mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[Oslo Diet-Heart: Control]     0.06 0.01 0.05 0.06 0.06 0.07  0.08     6664     3113    1
-#> pred[Oslo Diet-Heart: Reduced Fat] 0.06 0.01 0.05 0.06 0.06 0.07  0.08     8209     3279    1
+#> pred[Oslo Diet-Heart: Control]     0.06 0.01 0.05 0.06 0.06 0.07  0.08     5700     3222    1
+#> pred[Oslo Diet-Heart: Reduced Fat] 0.06 0.01 0.05 0.06 0.06 0.07  0.08     8300     3270    1
 #> 
 #> ------------------------------------------------------------------ Study: STARS ---- 
 #> 
 #>                          mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[STARS: Control]     0.02 0.01 0.01 0.01 0.02 0.03  0.05     6720     2887    1
-#> pred[STARS: Reduced Fat] 0.02 0.01 0.01 0.01 0.02 0.03  0.05     6802     2867    1
+#> pred[STARS: Control]     0.02 0.01 0.01 0.01 0.02 0.03  0.05     6260     2673    1
+#> pred[STARS: Reduced Fat] 0.02 0.01 0.01 0.01 0.02 0.03  0.05     6415     2730    1
 #> 
 #> ------------------------------------------------------ Study: Sydney Diet-Heart ---- 
 #> 
 #>                                      mean sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> pred[Sydney Diet-Heart: Control]     0.03  0 0.03 0.03 0.03 0.04  0.04     7106     2707    1
-#> pred[Sydney Diet-Heart: Reduced Fat] 0.03  0 0.03 0.03 0.03 0.04  0.04     7635     2816    1
+#> pred[Sydney Diet-Heart: Control]     0.03  0 0.03 0.03 0.03 0.04  0.04     6747     2615    1
+#> pred[Sydney Diet-Heart: Reduced Fat] 0.03  0 0.03 0.03 0.03 0.04  0.04     7222     3121    1
 #> 
 #> ------------------------------------------------ Study: Veterans Administration ---- 
 #> 
 #>                                            mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> pred[Veterans Administration: Control]     0.11 0.01  0.1 0.11 0.11 0.12  0.13     5091
-#> pred[Veterans Administration: Reduced Fat] 0.11 0.01  0.1 0.11 0.11 0.12  0.12     6910
+#> pred[Veterans Administration: Control]     0.11 0.01  0.1 0.11 0.11 0.12  0.13     5189
+#> pred[Veterans Administration: Reduced Fat] 0.11 0.01  0.1 0.11 0.11 0.12  0.13     7203
 #>                                            Tail_ESS Rhat
-#> pred[Veterans Administration: Control]         3139    1
-#> pred[Veterans Administration: Reduced Fat]     3250    1
+#> pred[Veterans Administration: Control]         3302    1
+#> pred[Veterans Administration: Reduced Fat]     3273    1
 #> 
 #> ------------------------------------------------ Study: Veterans Diet & Skin CA ---- 
 #> 
 #>                                            mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> pred[Veterans Diet & Skin CA: Control]     0.01 0.01    0 0.01 0.01 0.02  0.03     5371
-#> pred[Veterans Diet & Skin CA: Reduced Fat] 0.01 0.01    0 0.01 0.01 0.02  0.03     5342
+#> pred[Veterans Diet & Skin CA: Control]     0.01 0.01    0 0.01 0.01 0.02  0.03     6337
+#> pred[Veterans Diet & Skin CA: Reduced Fat] 0.01 0.01    0 0.01 0.01 0.02  0.03     6257
 #>                                            Tail_ESS Rhat
-#> pred[Veterans Diet & Skin CA: Control]         2466    1
-#> pred[Veterans Diet & Skin CA: Reduced Fat]     2556    1
+#> pred[Veterans Diet & Skin CA: Control]         2437    1
+#> pred[Veterans Diet & Skin CA: Reduced Fat]     2539    1
 plot(pred_FE_studies) + ggplot2::facet_grid(Study~., labeller = ggplot2::label_wrap_gen(width = 10))
 ```
 
