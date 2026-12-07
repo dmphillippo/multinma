@@ -77,6 +77,7 @@ Authors:
 Other contributors:
 \itemize{
   \item Samuel J. Perren \email{samuel.perren@bristol.ac.uk} (\href{https://orcid.org/0009-0005-1921-6957}{ORCID}) [contributor]
+  \item Maciej Nasinski \email{nasinski.maciej@gmail.com} (\href{https://orcid.org/0000-0001-5236-8040}{ORCID}) [contributor]
   \item Niels Dunnewind (\href{https://orcid.org/0009-0009-8675-9109}{ORCID}) [contributor]
 }
 
