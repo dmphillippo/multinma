@@ -679,7 +679,7 @@ tcrossprod_mcmc_array <- function(a, x) {
 #' Sample predictive distribution of deltas for new study
 #'
 #' @param x Fitted RE stan_nma object
-#' @param ...
+#' @param ... Unused
 #'
 #' @return A 3D MCMC array
 #' @noRd
