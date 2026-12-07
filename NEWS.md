@@ -57,6 +57,26 @@ unexplained variation in absolute outcomes between studies.
 distribution on baseline risk for which to produce absolute predictions against,
 see TSD 5.
 
+## Fixes: Baseline risk meta-regression
+
+There are significant bug fixes for the baseline risk meta-regression features.
+
+* Fix: `predict()` and `marginal_effects()` for baseline risk meta-regression 
+models (`regression = ~.mu:.trt`) did not include the study baseline $\mu$ in 
+the baseline risk interaction $\beta_k(\mu - \bar{x}_\mu)$, so predictions did
+not match the fitted model and absolute predictions and marginal effects against
+a given baseline risk did not depend on the provided `baseline`. Baseline risk 
+interactions are now handled correctly by `predict()` and `marginal_effects()` 
+for aggregate, individual, and survival predictions, including with 
+`baseline_trt` and `baseline_level = "aggregate"` (#70, PR #71).
+* Fix: Baseline risk meta-regression models with studies that did not include
+an arm with the reference treatment (i.e. non-star networks) could give results
+where the baseline risk interaction `beta` is always -1. This is because the 
+log likelihood for the BRMR model is bimodal in these cases, and sampling around
+the trivial mode at `beta = -1` is easier than finding the non-trivial mode.
+This has been fixed by reparameterising the model, explicitly cancelling the 
+`beta` parameters where necessary (as in TSD3).
+
 ## Other updates
 
 * Feature: New function `bind_chains()` combines multiple runs of the same model
@@ -79,14 +99,6 @@ dplyr deprecation.
 points, thanks to @dmcalli2.
 * Fix: The `[dpq]gamma()` functions when providing `shape` and `scale` dropped 
 the `scale` argument and incorrectly used `rate = 1` (PR #73).
-* Fix: `predict()` and `marginal_effects()` for baseline risk meta-regression 
-models (`regression = ~.mu:.trt`) did not include the study baseline $\mu$ in 
-the baseline risk interaction $\beta_k(\mu - \bar{x}_\mu)$, so predictions did
-not match the fitted model and absolute predictions and marginal effects against
-a given baseline risk did not depend on the provided `baseline`. Baseline risk 
-interactions are now handled correctly by `predict()` and `marginal_effects()` 
-for aggregate, individual, and survival predictions, including with 
-`baseline_trt` and `baseline_level = "aggregate"` (#70, PR #71).
 
 # multinma 0.9.1
 
