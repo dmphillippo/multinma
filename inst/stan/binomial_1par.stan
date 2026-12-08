@@ -49,7 +49,7 @@ if (no_agd_regression){
       }else if (link == 2){ // probit link
        mu_red[(c_x+1):(c_x+agd_regression_nx[i])]  =  Phi(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]);
        agd_regression_OVB_w[(c_x+1):(c_x+agd_regression_nx[i])] =
-        exp(std_normal_lpdf(eta_red[(c_x+1):(c_x+agd_regression_nx[i])])) ./
+        (exp(-0.5 * square(eta_red[(c_x+1):(c_x+agd_regression_nx[i])])) / sqrt(2 * pi())) ./  // std_normal_lpdf() is not vectorised
         (mu_red[(c_x+1):(c_x+agd_regression_nx[i])].*(1-mu_red[(c_x+1):(c_x+agd_regression_nx[i])]));
       }else if (link == 3){ // cloglog link
        mu_red[(c_x+1):(c_x+agd_regression_nx[i])]  =  inv_cloglog(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]);
