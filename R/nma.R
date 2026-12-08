@@ -4432,44 +4432,47 @@ make_nma_model_matrix <- function(nma_formula,
         xbar_name <- names(xbar)
 
         for (i in 1:nrow(X_agd_regression)) {
-          term <- row_term[[i]]
+          # In ordinal likelihood cutpoints, except the baseline study, should not be centred.
+          if ( ( ".rank_intercept" %in% colnames(dat_agd_regression_nonbl) && dat_agd_regression_nonbl$.rank_intercept[i] <= 1) |
+               (!".rank_intercept" %in% colnames(dat_agd_regression_nonbl)) ){
+            term <- row_term[[i]]
 
-          # Map treatment class to its treatment
-          if ( any(grepl(".trtclass",col_coef)) ){
+            # Map treatment class to its treatment
+            if ( any(grepl(".trtclass",col_coef)) ){
 
-            term_trt <-
-              gsub(paste0(".trtclass", as.character(dat_agd_regression_nonbl$.trtclass[i])),
-                   paste0(".trt", as.character(dat_agd_regression_nonbl$.trt[i])), term)
-
-            col_term_trt <-
-              col_term %>% purrr::map(~{
+              term_trt <-
                 gsub(paste0(".trtclass", as.character(dat_agd_regression_nonbl$.trtclass[i])),
-                     paste0(".trt", as.character(dat_agd_regression_nonbl$.trt[i])), .x) })
+                     paste0(".trt", as.character(dat_agd_regression_nonbl$.trt[i])), term)
 
-          } else {
-            term_trt <- term
-            col_term_trt <- col_term
-          }
+              col_term_trt <-
+                col_term %>% purrr::map(~{
+                  gsub(paste0(".trtclass", as.character(dat_agd_regression_nonbl$.trtclass[i])),
+                       paste0(".trt", as.character(dat_agd_regression_nonbl$.trt[i])), .x) })
 
-          # Change the study baseline to be detectable
-          if( length(term) == 1 && term == paste0(".study",dat_agd_regression_nonbl$.study[i]) )
-            term_trt <- character(0)
+            } else {
+              term_trt <- term
+              col_term_trt <- col_term
+            }
 
-          xbar_name_extra <- setdiff(xbar_name,intersect(xbar_name,term_trt))
+            # Change the study baseline to be detectable
+            if( length(term) == 1 && term == paste0(".study",dat_agd_regression_nonbl$.study[i]) )
+              term_trt <- character(0)
 
-          cen_term <-
-            purrr::map(col_term_trt, ~{
-              term_cen <- character(0)
-              if( setequal(term_trt, setdiff(.x, xbar_name_extra)) )
-                term_cen <- intersect(.x, xbar_name_extra)
-              term_cen
+            xbar_name_extra <- setdiff(xbar_name,intersect(xbar_name,term_trt))
+
+            cen_term <-
+              purrr::map(col_term_trt, ~{
+                term_cen <- character(0)
+                if( setequal(term_trt, setdiff(.x, xbar_name_extra)) )
+                  term_cen <- intersect(.x, xbar_name_extra)
+                term_cen
+              })
+
+            seq_len(ncol(X_agd_regression)) %>% purrr::iwalk(~{
+              if(length(cen_term[[.x]]) != 0)
+                X_agd_regression[i,.x] <<- prod(-xbar[cen_term[[.x]]])
             })
-
-          seq_len(ncol(X_agd_regression)) %>% purrr::iwalk(~{
-            if(length(cen_term[[.x]]) != 0)
-              X_agd_regression[i,.x] <<- prod(-xbar[cen_term[[.x]]])
-          })
-
+          }
         }
       }
 
