@@ -633,7 +633,7 @@ make_all_contrasts <- function(d, trt_ref) {
   contrs <- array(NA_real_, dim = dim_out)
 
   contrs[ , , 1:(ntrt - 1)] <- d
-  for (i in ntrt:ncol(d_ab)) {
+  for (i in seq(ntrt, length.out = ncol(d_ab) - ntrt + 1L)) {
     contrs[ , , i] <- d[ , , d_ab[2, i] - 1] - d[ , , d_ab[1, i] - 1]
   }
 

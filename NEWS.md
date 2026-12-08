@@ -99,6 +99,8 @@ dplyr deprecation.
 points, thanks to @dmcalli2.
 * Fix: The `[dpq]gamma()` functions when providing `shape` and `scale` dropped 
 the `scale` argument and incorrectly used `rate = 1` (PR #73).
+* Fix: `relative_effects(all_contrasts = TRUE)` no longer errors for networks
+with only two treatments.
 
 # multinma 0.9.1
 

@@ -62,6 +62,38 @@ test_that("newdata argument", {
 })
 
 
+test_that("make_all_contrasts handles two treatments", {
+  d <- array(seq_len(8) / 10, dim = c(4, 2, 1),
+             dimnames = list(iterations = NULL, chains = c("1", "2"),
+                             parameters = "d[Self-help]"))
+
+  expected <- d
+  dimnames(expected)[[3]] <- "d[Self-help vs. No intervention]"
+
+  expect_identical(make_all_contrasts(d, trt_ref = "No intervention"), expected)
+})
+
+test_that("make_all_contrasts preserves pairwise differences and ordering", {
+  for (ntrt in 3:6) {
+    trts <- LETTERS[seq_len(ntrt)]
+    d <- array(seq_len(8 * (ntrt - 1)) / 10, dim = c(4, 2, ntrt - 1),
+               dimnames = list(iterations = NULL, chains = c("1", "2"),
+                               parameters = paste0("d[", trts[-1], "]")))
+
+    contrasts <- make_all_contrasts(d, trt_ref = trts[1])
+    pairs <- utils::combn(seq_len(ntrt), 2)
+    expect_identical(dim(contrasts), c(4L, 2L, ncol(pairs)))
+    expect_identical(dimnames(contrasts)[[3]],
+                     paste0("d[", trts[pairs[2, ]], " vs. ", trts[pairs[1, ]], "]"))
+
+    for (i in seq_len(ncol(pairs))) {
+      expected <- d[ , , pairs[2, i] - 1]
+      if (pairs[1, i] != 1) expected <- expected - d[ , , pairs[1, i] - 1]
+      expect_identical(contrasts[ , , i], expected)
+    }
+  }
+})
+
 skip_on_cran()  # Reduce CRAN check time
 
 # Only small number of samples to test
