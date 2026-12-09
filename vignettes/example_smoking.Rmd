@@ -218,6 +218,77 @@ plot(smk_rankprobs)
 plot(smk_cumrankprobs)
 ```
 
+## Baseline synthesis
+
+For decision modelling, estimates of absolute predictions in a representative target population are often required.
+Producing these estimates requires a distribution for the baseline risk in this target population.
+Ideally, information on outcomes on a reference treatment are available from a representative registry or cohort study in the target population of interest, which are then used to inform this baseline risk distribution (e.g. see `vignette("example_hta_psoriasis")`).
+Otherwise, this information is often taken from a trial or trials in the network deemed representative.
+Where information is available from multiple sources, a baseline synthesis model may be used to combine the available evidence. 
+These models are described in Technical Support Document 5 [@TSD5].
+
+Here, we recreate the analyses of TSD5 with baseline syntheses of the smoking cessation data, using the `baseline_synthesis()` function.
+
+First, we fit a baseline synthesis in the full smoking network, placing a random effect on the placebo arm outcomes.
+Placebo is the network reference treatment, so this is the default; a different treatment on which to perform the baseline synthesis can be chosen with the `baseline_trt` argument.
+`prior_intercept` is the prior for the mean of this baseline random effects distribution, and `prior_intercept_sd` is the prior for the standard deviation.
+This analysis is the same as the "simultaneous modelling" analysis in TSD 5, since the studies without a placebo arm also contribute some information to the estimation of the baseline distribution (via the response levels on the other treatment arms and the connected network structure).
+
+```{r, eval=!params$run_tests}
+blfit_sim <- baseline_synthesis(smknet,
+                                trt_effects = "random",
+                                prior_trt = normal(scale = 100),
+                                prior_het = normal(scale = 5),
+                                prior_intercept = normal(scale = 100),
+                                prior_intercept_sd = half_normal(2.5))
+```
+```{r, eval=params$run_tests, echo=FALSE}
+blfit_sim <- baseline_synthesis(smknet,
+                                trt_effects = "random",
+                                prior_trt = normal(scale = 100),
+                                prior_het = normal(scale = 5),
+                                prior_intercept = normal(scale = 100),
+                                prior_intercept_sd = half_normal(2.5),
+                                iter = 10000)
+```
+```{r}
+blfit_sim
+```
+
+In the output, `baseline_mean` is the mean of the baseline effect distribution, i.e. the average response probability on placebo in the network.
+`baseline_sd` is the between-study heterogeneity in the baseline response on placebo.
+`baseline_new` gives the predictive distribution for the baseline response on placebo in a new study, drawn from the random effects distribution.
+Also shown are the estimates of the study baseline (intercept) parameters `mu`; note that every study estimates a `mu` and contributes to the baseline synthesis, even in studies without a placebo arm (where the estimates of `mu` are simply less precise).
+
+Next, we fit the baseline synthesis to only the placebo arms of the included studies.
+This recreates the results of the "separate modelling" analysis in TSD 5.
+Note that since there are only single arms in the network we now cannot fit a RE NMA model, as there are no relative treatment effects.
+If `trt_effects = "random"` is specified, this will be automatically reset to `"fixed"`.
+
+```{r, eval=!params$run_tests}
+pbonet <- set_agd_arm(subset(smoking, trtc == "No intervention"),
+                      studyn, trtc, r = r, n = n,
+                      allow_single_arm = TRUE)
+blfit_sep <- baseline_synthesis(pbonet,
+                                prior_trt = normal(scale = 100),
+                                prior_intercept = normal(scale = 100),
+                                prior_intercept_sd = half_normal(2.5))
+```
+```{r, eval=params$run_tests, echo=FALSE}
+pbonet <- set_agd_arm(subset(smoking, trtc == "No intervention"),
+                      studyn, trtc, r = r, n = n,
+                      allow_single_arm = TRUE)
+blfit_sep <- baseline_synthesis(pbonet,
+                                prior_trt = normal(scale = 100),
+                                prior_intercept = normal(scale = 100),
+                                prior_intercept_sd = half_normal(2.5),
+                                iter = 10000)
+```
+```{r}
+blfit_sep
+```
+
+
 ## References
 
 ```{r smoking_tests, include=FALSE, eval=params$run_tests}
@@ -440,6 +511,85 @@ test_that("Robust to custom options(contrasts) settings", {
   expect_equal(smkfit_ume_SAS_summary,
                as_tibble(summary(smkfit_ume))[, c("parameter", "mean", "sd")],
                tolerance = tol)
+})
+
+# Baseline synthesis
+test_that("TSD5 smoking cessation - simultaneous modelling", {
+  tol <- 0.05
+
+  s_mean <- as.data.frame(summary(blfit_sim, pars = "baseline_mean"))
+  expect_equal(s_mean$mean, -2.49, tolerance = tol)
+  expect_equal(s_mean$sd, 0.13, tolerance = tol)
+  expect_equal(s_mean$`2.5%`, -2.75, tolerance = tol)
+  expect_equal(s_mean$`97.5%`, -2.25, tolerance = tol)
+
+  s_sd <- as.data.frame(summary(blfit_sim, pars = "baseline_sd"))
+  expect_equal(s_sd$`50%`, 0.45, tolerance = tol)
+  expect_equal(s_sd$sd, 0.11, tolerance = tol)
+  expect_equal(s_sd$`2.5%`, 0.29, tolerance = tol)
+  expect_equal(s_sd$`97.5%`, 0.71, tolerance = tol)
+
+  s_new <- as.data.frame(summary(blfit_sim, pars = "baseline_new"))
+  expect_equal(s_new$mean, -2.49, tolerance = tol)
+  expect_equal(s_new$sd, 0.49, tolerance = tol)
+  expect_equal(s_new$`2.5%`, -3.48, tolerance = tol)
+  expect_equal(s_new$`97.5%`, -1.52, tolerance = tol)
+})
+
+test_that("TSD5 smoking cessation - simultaneous modelling, baseline_trt", {
+  smknet <- set_agd_arm(smoking, studyn, trtc, r = r, n = n,
+                        trt_ref = "Individual counselling")
+  fit <- baseline_synthesis(smknet,
+                            baseline_trt = "No intervention",
+                            trt_effects = "random",
+                            prior_intercept = normal(scale = 100),
+                            prior_trt = normal(scale = 100),
+                            prior_het = normal(scale = 5),
+                            prior_intercept_sd = half_normal(2.5),
+                            iter = 10000)
+
+
+  tol <- 0.05
+
+  s_mean <- as.data.frame(summary(fit, pars = "baseline_mean"))
+  expect_equal(s_mean$mean, -2.49, tolerance = tol)
+  expect_equal(s_mean$sd, 0.13, tolerance = tol)
+  expect_equal(s_mean$`2.5%`, -2.75, tolerance = tol)
+  expect_equal(s_mean$`97.5%`, -2.25, tolerance = tol)
+
+  s_sd <- as.data.frame(summary(fit, pars = "baseline_sd"))
+  expect_equal(s_sd$`50%`, 0.45, tolerance = tol)
+  expect_equal(s_sd$sd, 0.11, tolerance = tol)
+  expect_equal(s_sd$`2.5%`, 0.29, tolerance = tol)
+  expect_equal(s_sd$`97.5%`, 0.71, tolerance = tol)
+
+  s_new <- as.data.frame(summary(fit, pars = "baseline_new"))
+  expect_equal(s_new$mean, -2.49, tolerance = tol)
+  expect_equal(s_new$sd, 0.49, tolerance = tol)
+  expect_equal(s_new$`2.5%`, -3.48, tolerance = tol)
+  expect_equal(s_new$`97.5%`, -1.52, tolerance = tol)
+})
+
+test_that("TSD5 smoking cessation - separate modelling", {
+  tol <- 0.05
+
+  s_mean <- as.data.frame(summary(blfit_sep, pars = "baseline_mean"))
+  expect_equal(s_mean$mean, -2.59, tolerance = tol)
+  expect_equal(s_mean$sd, 0.16, tolerance = tol)
+  expect_equal(s_mean$`2.5%`, -2.94, tolerance = tol)
+  expect_equal(s_mean$`97.5%`, -2.30, tolerance = tol)
+
+  s_sd <- as.data.frame(summary(blfit_sep, pars = "baseline_sd"))
+  expect_equal(s_sd$`50%`, 0.54, tolerance = tol)
+  expect_equal(s_sd$sd, 0.16, tolerance = tol)
+  expect_equal(s_sd$`2.5%`, 0.32, tolerance = tol)
+  expect_equal(s_sd$`97.5%`, 0.93, tolerance = tol)
+
+  s_new <- as.data.frame(summary(blfit_sep, pars = "baseline_new"))
+  expect_equal(s_new$mean, -2.59, tolerance = tol)
+  expect_equal(s_new$sd, 0.60, tolerance = tol)
+  expect_equal(s_new$`2.5%`, -3.82, tolerance = tol)
+  expect_equal(s_new$`97.5%`, -1.41, tolerance = tol)
 })
 ```
 
