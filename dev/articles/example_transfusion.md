@@ -128,7 +128,7 @@ tr_fit_RE_noninf
 #> lp__           -134.32    0.08 2.98 -141.00 -136.11 -134.01 -132.19 -129.27  1231    1
 #> tau               1.83    0.03 1.00    0.58    1.16    1.62    2.25    4.29  1403    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:18:37 2026.
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:15:36 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -220,7 +220,7 @@ tr_fit_RE_inf
 #> lp__           -141.12    0.07 2.78 -147.35 -142.77 -140.79 -139.14 -136.49  1537 1.00
 #> tau               0.47    0.01 0.35    0.05    0.19    0.40    0.67    1.31  1201 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:18:39 2026.
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:15:39 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

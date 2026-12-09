@@ -123,7 +123,7 @@ blocker_fit_FE
 #> d[Beta Blocker]    -0.26    0.00 0.05    -0.36    -0.30    -0.26    -0.23    -0.16  3179    1
 #> lp__            -5960.55    0.08 3.43 -5968.00 -5962.68 -5960.25 -5958.07 -5954.72  1847    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:07:28 2026.
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:52:35 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -200,7 +200,7 @@ blocker_fit_RE
 #> lp__            -5970.97    0.17 5.46 -5982.40 -5974.53 -5970.77 -5967.16 -5961.09   987 1.01
 #> tau                 0.13    0.00 0.08     0.01     0.07     0.12     0.18     0.31   775 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:07:30 2026.
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:52:38 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

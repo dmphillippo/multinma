@@ -458,7 +458,7 @@ print(pso_fit_FE)
 #> d[SEC_300]                              2.68  6017    1
 #> lp__                                -1570.61  1513    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:09:57 2026.
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:57:49 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -614,7 +614,7 @@ print(pso_fit_RE)
 #> lp__                                -1572.29  1044    1
 #> tau                                     0.48   715    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:11:27 2026.
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:01:39 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

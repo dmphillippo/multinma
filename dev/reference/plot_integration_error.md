@@ -268,7 +268,7 @@ pso_fit
 #> d[SEC_300]                              2.45     2.53     2.69  5080    1
 #> lp__                                -1576.16 -1573.90 -1570.37  1619    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:04:21 2026.
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:39:58 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

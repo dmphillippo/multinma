@@ -146,7 +146,7 @@ smkfit
 #> lp__                       1047 1.01
 #> tau                        1412 1.00
 #> 
-#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:12:53 2026.
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:04:37 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -272,7 +272,7 @@ smkfit_ume
 #> lp__                                            -5764.73 -5760.52 -5753.53   894    1
 #> tau                                                 0.91     1.07     1.49  1107    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Mon Dec  7 17:13:00 2026.
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:04:45 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -546,6 +546,166 @@ plot(smk_cumrankprobs)
 ```
 
 ![](example_smoking_files/figure-html/smoking_cumrankprobs-1.png)
+
+## Baseline synthesis
+
+For decision modelling, estimates of absolute predictions in a
+representative target population are often required. Producing these
+estimates requires a distribution for the baseline risk in this target
+population. Ideally, information on outcomes on a reference treatment
+are available from a representative registry or cohort study in the
+target population of interest, which are then used to inform this
+baseline risk distribution (e.g. see
+[`vignette("example_hta_psoriasis")`](https://dmphillippo.github.io/multinma/dev/articles/example_hta_psoriasis.md)).
+Otherwise, this information is often taken from a trial or trials in the
+network deemed representative. Where information is available from
+multiple sources, a baseline synthesis model may be used to combine the
+available evidence. These models are described in Technical Support
+Document 5 ([**TSD5?**](#ref-TSD5)).
+
+Here, we recreate the analyses of TSD5 with baseline syntheses of the
+smoking cessation data, using the
+[`baseline_synthesis()`](https://dmphillippo.github.io/multinma/dev/reference/baseline_synthesis.md)
+function.
+
+First, we fit a baseline synthesis in the full smoking network, placing
+a random effect on the placebo arm outcomes. Placebo is the network
+reference treatment, so this is the default; a different treatment on
+which to perform the baseline synthesis can be chosen with the
+`baseline_trt` argument. `prior_intercept` is the prior for the mean of
+this baseline random effects distribution, and `prior_intercept_sd` is
+the prior for the standard deviation. This analysis is the same as the
+“simultaneous modelling” analysis in TSD 5, since the studies without a
+placebo arm also contribute some information to the estimation of the
+baseline distribution (via the response levels on the other treatment
+arms and the connected network structure).
+
+``` r
+
+blfit_sim <- baseline_synthesis(smknet,
+                                trt_effects = "random",
+                                prior_trt = normal(scale = 100),
+                                prior_het = normal(scale = 5),
+                                prior_intercept = normal(scale = 100),
+                                prior_intercept_sd = half_normal(2.5))
+```
+
+``` r
+
+blfit_sim
+#> A baseline synthesis model with a binomial likelihood (logit link).
+#> Study baselines correspond to reference treatment: No intervention.
+#> Inference for Stan model: binomial_1par.
+#> 4 chains, each with iter=2000; warmup=1000; thin=1; 
+#> post-warmup draws per chain=1000, total post-warmup draws=4000.
+#> 
+#>                   mean se_mean   sd     2.5%      25%      50%      75%    97.5% n_eff Rhat
+#> baseline_new     -2.51    0.01 0.50    -3.52    -2.82    -2.51    -2.19    -1.55  3445    1
+#> baseline_mean    -2.49    0.00 0.12    -2.73    -2.57    -2.49    -2.41    -2.25  1954    1
+#> baseline_sd       0.46    0.00 0.11     0.28     0.39     0.45     0.53     0.70  1793    1
+#> mu[1]            -2.68    0.00 0.26    -3.20    -2.85    -2.67    -2.50    -2.19  5609    1
+#> mu[2]            -2.52    0.01 0.39    -3.29    -2.77    -2.52    -2.27    -1.76  4639    1
+#> mu[3]            -2.16    0.00 0.12    -2.39    -2.23    -2.15    -2.08    -1.93  5493    1
+#> mu[4]            -3.20    0.01 0.35    -3.97    -3.42    -3.18    -2.96    -2.55  4515    1
+#> mu[5]            -2.19    0.00 0.13    -2.44    -2.27    -2.19    -2.10    -1.94  7427    1
+#> mu[6]            -2.75    0.01 0.37    -3.52    -2.98    -2.74    -2.50    -2.07  4948    1
+#> mu[7]            -2.72    0.00 0.30    -3.33    -2.92    -2.70    -2.51    -2.16  5632    1
+#> mu[8]            -2.51    0.01 0.35    -3.23    -2.73    -2.51    -2.27    -1.85  4717    1
+#> mu[9]            -2.12    0.00 0.32    -2.73    -2.33    -2.12    -1.92    -1.47  5475    1
+#> mu[10]           -2.11    0.00 0.12    -2.35    -2.19    -2.11    -2.03    -1.89  5704    1
+#> mu[11]           -3.40    0.00 0.21    -3.82    -3.53    -3.39    -3.26    -3.02  5145    1
+#> mu[12]           -2.24    0.00 0.13    -2.50    -2.33    -2.24    -2.16    -2.01  6696    1
+#> mu[13]           -2.58    0.00 0.31    -3.22    -2.79    -2.58    -2.37    -2.00  5931    1
+#> mu[14]           -2.42    0.00 0.20    -2.84    -2.55    -2.42    -2.29    -2.03  6474    1
+#> mu[15]           -2.48    0.01 0.39    -3.26    -2.73    -2.47    -2.21    -1.73  5610    1
+#> mu[16]           -2.56    0.00 0.27    -3.11    -2.74    -2.56    -2.38    -2.04  6357    1
+#> mu[17]           -2.38    0.00 0.11    -2.60    -2.45    -2.38    -2.31    -2.19  6383    1
+#> mu[18]           -2.56    0.00 0.23    -3.02    -2.71    -2.55    -2.40    -2.12  6752    1
+#> mu[19]           -1.95    0.00 0.12    -2.20    -2.03    -1.95    -1.87    -1.71  6693    1
+#> mu[20]           -2.78    0.00 0.12    -3.02    -2.86    -2.78    -2.70    -2.56  5883    1
+#> mu[21]           -2.03    0.01 0.44    -2.83    -2.33    -2.05    -1.75    -1.12  3447    1
+#> mu[22]           -2.45    0.01 0.41    -3.27    -2.72    -2.44    -2.17    -1.67  5286    1
+#> mu[23]           -2.40    0.01 0.40    -3.17    -2.66    -2.40    -2.14    -1.65  4342    1
+#> mu[24]           -2.56    0.01 0.41    -3.36    -2.84    -2.55    -2.29    -1.78  4861    1
+#> lp__          -5794.54    0.25 8.23 -5811.39 -5799.74 -5794.17 -5788.84 -5779.34  1043    1
+#> 
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:05:24 2026.
+#> For each parameter, n_eff is a crude measure of effective sample size,
+#> and Rhat is the potential scale reduction factor on split chains (at 
+#> convergence, Rhat=1).
+```
+
+In the output, `baseline_mean` is the mean of the baseline effect
+distribution, i.e. the average response probability on placebo in the
+network. `baseline_sd` is the between-study heterogeneity in the
+baseline response on placebo. `baseline_new` gives the predictive
+distribution for the baseline response on placebo in a new study, drawn
+from the random effects distribution. Also shown are the estimates of
+the study baseline (intercept) parameters `mu`; note that every study
+estimates a `mu` and contributes to the baseline synthesis, even in
+studies without a placebo arm (where the estimates of `mu` are simply
+less precise).
+
+Next, we fit the baseline synthesis to only the placebo arms of the
+included studies. This recreates the results of the “separate modelling”
+analysis in TSD 5. Note that since there are only single arms in the
+network we now cannot fit a RE NMA model, as there are no relative
+treatment effects. If `trt_effects = "random"` is specified, this will
+be automatically reset to `"fixed"`.
+
+``` r
+
+pbonet <- set_agd_arm(subset(smoking, trtc == "No intervention"),
+                      studyn, trtc, r = r, n = n,
+                      allow_single_arm = TRUE)
+#> Single-arm studies present in the network: "1", "3", "4", "5", "6", "7", "8", "9", "10", "11",
+#> "12", "13", "14", "15", "16", "17", "18", "19" and "20".
+blfit_sep <- baseline_synthesis(pbonet,
+                                prior_trt = normal(scale = 100),
+                                prior_intercept = normal(scale = 100),
+                                prior_intercept_sd = half_normal(2.5))
+#> Note: Setting "No intervention" as the network reference treatment.
+```
+
+``` r
+
+blfit_sep
+#> A baseline synthesis model with a binomial likelihood (logit link).
+#> Study baselines correspond to reference treatment: No intervention.
+#> Inference for Stan model: binomial_1par.
+#> 4 chains, each with iter=2000; warmup=1000; thin=1; 
+#> post-warmup draws per chain=1000, total post-warmup draws=4000.
+#> 
+#>                   mean se_mean   sd     2.5%      25%      50%      75%    97.5% n_eff Rhat
+#> baseline_new     -2.59    0.01 0.59    -3.77    -2.95    -2.59    -2.22    -1.41  3482    1
+#> baseline_mean    -2.59    0.00 0.16    -2.92    -2.69    -2.58    -2.48    -2.30  1204    1
+#> baseline_sd       0.55    0.00 0.16     0.32     0.44     0.52     0.64     0.92  1066    1
+#> mu[1]            -2.67    0.00 0.29    -3.27    -2.86    -2.66    -2.47    -2.14  7734    1
+#> mu[3]            -2.20    0.00 0.12    -2.44    -2.27    -2.19    -2.11    -1.97  6091    1
+#> mu[4]            -3.23    0.01 0.41    -4.14    -3.48    -3.20    -2.94    -2.52  3996    1
+#> mu[5]            -2.17    0.00 0.13    -2.44    -2.26    -2.17    -2.08    -1.92  5425    1
+#> mu[6]            -3.07    0.01 0.54    -4.30    -3.38    -3.01    -2.71    -2.17  3183    1
+#> mu[7]            -3.07    0.01 0.39    -3.92    -3.30    -3.04    -2.80    -2.36  4750    1
+#> mu[8]            -2.83    0.01 0.46    -3.84    -3.11    -2.79    -2.50    -2.00  5580    1
+#> mu[9]            -2.13    0.01 0.39    -2.89    -2.40    -2.12    -1.86    -1.35  5698    1
+#> mu[10]           -2.10    0.00 0.12    -2.33    -2.18    -2.10    -2.01    -1.87  6123    1
+#> mu[11]           -3.43    0.00 0.22    -3.89    -3.58    -3.42    -3.28    -3.04  4830    1
+#> mu[12]           -2.23    0.00 0.13    -2.49    -2.32    -2.23    -2.14    -1.98  6219    1
+#> mu[13]           -2.52    0.00 0.36    -3.28    -2.75    -2.51    -2.28    -1.86  6631    1
+#> mu[14]           -2.42    0.00 0.21    -2.85    -2.56    -2.41    -2.27    -2.02  6858    1
+#> mu[15]           -2.92    0.01 0.53    -4.08    -3.24    -2.88    -2.56    -2.00  4119    1
+#> mu[16]           -2.62    0.00 0.31    -3.25    -2.82    -2.61    -2.41    -2.04  6782    1
+#> mu[17]           -2.38    0.00 0.10    -2.59    -2.45    -2.38    -2.31    -2.17  5949    1
+#> mu[18]           -2.49    0.00 0.25    -3.03    -2.65    -2.48    -2.32    -2.01  8581    1
+#> mu[19]           -1.91    0.00 0.12    -2.16    -2.00    -1.91    -1.83    -1.68  4161    1
+#> mu[20]           -2.77    0.00 0.12    -3.02    -2.85    -2.77    -2.69    -2.55  5077    1
+#> lp__          -2057.06    0.19 5.41 -2068.26 -2060.69 -2056.67 -2053.22 -2047.57   811    1
+#> 
+#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:05:27 2026.
+#> For each parameter, n_eff is a crude measure of effective sample size,
+#> and Rhat is the potential scale reduction factor on split chains (at 
+#> convergence, Rhat=1).
+```
 
 ## References
 

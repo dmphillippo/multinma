@@ -22,7 +22,7 @@ network meta-regression ([Phillippo et al. 2020](#ref-methods_paper),
 | [HTA plaque psoriasis](https://dmphillippo.github.io/multinma/dev/articles/example_hta_psoriasis.md) | Ordered | Multinomial (ordered) | probit | Analysis of ordered categorical outcomes |
 | [Statins](https://dmphillippo.github.io/multinma/dev/articles/example_statins.md) | Counts | Binomial | logit | Meta-regression with subgroups |
 | [BCG vaccine](https://dmphillippo.github.io/multinma/dev/articles/example_bcg_vaccine.md) | Counts | Binomial | logit | Meta-regression with a continuous covariate, predictive distributions |
-| [Smoking cessation](https://dmphillippo.github.io/multinma/dev/articles/example_smoking.md) | Counts | Binomial | logit | Assessing inconsistency with unrelated mean effects and node-splitting models |
+| [Smoking cessation](https://dmphillippo.github.io/multinma/dev/articles/example_smoking.md) | Counts | Binomial | logit | Assessing inconsistency with unrelated mean effects and node-splitting models; baseline synthesis model |
 | [Thrombolytics](https://dmphillippo.github.io/multinma/dev/articles/example_thrombolytics.md) | Counts | Binomial | logit | Assessing inconsistency with unrelated mean effects and node-splitting models |
 | [Atrial fibrillation](https://dmphillippo.github.io/multinma/dev/articles/example_atrial_fibrillation.md) | Counts | Binomial | logit | Meta-regression with shared class interactions |
 | [WBC transfusion](https://dmphillippo.github.io/multinma/dev/articles/example_transfusion.md) | Counts | Binomial | logit | Informative log-Normal prior on \tau^2 |
