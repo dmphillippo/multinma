@@ -4161,6 +4161,28 @@ apply_connect_fixed <- function(network, studies) {
 #' @param ... Additional arguments passed directly to [nma()].
 #' @return A `stan_baseline` object, inheriting from [stan_nma].
 #' @export
+#'
+#' @examples
+#' ## Smoking cessation baseline synthesis
+#' @template ex_smoking_network
+#' @examples \donttest{
+#' # Fit baseline synthesis model on network reference treatment (placebo)
+#' baseline_synthesis(smknet,
+#'                    trt_effects = "random",
+#'                    prior_trt = normal(scale = 100),
+#'                    prior_het = normal(scale = 5),
+#'                    prior_intercept = normal(scale = 100),
+#'                    prior_intercept_sd = half_normal(2.5))
+#'
+#' # Change the treatment on which the baseline random effect is placed with baseline_trt
+#' baseline_synthesis(smknet,
+#'                    trt_effects = "random",
+#'                    baseline_trt = "Individual counselling",
+#'                    prior_trt = normal(scale = 100),
+#'                    prior_het = normal(scale = 5),
+#'                    prior_intercept = normal(scale = 100),
+#'                    prior_intercept_sd = half_normal(2.5))
+#' }
 
 baseline_synthesis <- function(network,
                                baseline_trt = NULL,
