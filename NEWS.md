@@ -55,7 +55,7 @@ disconnected or includes single-arm studies, as the input to the
 unexplained variation in absolute outcomes between studies.
 * Baseline synthesis models are also useful in standard NMA for obtaining a
 distribution on baseline risk for which to produce absolute predictions against,
-see TSD 5.
+see TSD 5. This is demonstrated in the Smoking Cessation vignette.
 
 ## Fixes: Baseline risk meta-regression
 
