@@ -141,7 +141,7 @@ bcg_fit_unadj
 #> lp__             1
 #> tau              1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:52:09 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:08:54 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -239,7 +239,7 @@ bcg_fit_lat
 #> lp__                          -13448.08  1859    1
 #> tau                                0.73  1793    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:52:20 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:09:02 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -479,7 +479,7 @@ effects:
 
 (bcg_predeff_unadj <- relative_effects(bcg_fit_unadj, predictive_distribution = TRUE))
 #> 
-#>  Elapsed Time: 0.012 seconds (Generated Quantities)
+#>  Elapsed Time: 0.02 seconds (Generated Quantities)
 #>                        mean   sd  2.5%   25%   50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> delta_new[Vaccinated] -0.76 0.74 -2.25 -1.22 -0.76 -0.3  0.73    16811    17353    1
 ```
@@ -504,7 +504,7 @@ bcg_predeff_lat <- relative_effects(bcg_fit_lat,
                                    study = label,
                                    predictive_distribution = TRUE)
 #> 
-#>  Elapsed Time: 0.005 seconds (Generated Quantities)
+#>  Elapsed Time: 0.008 seconds (Generated Quantities)
 
 bcg_predeff_lat
 #> ------------------------------------------------------------ Study: 0° latitude ---- 

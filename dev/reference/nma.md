@@ -535,7 +535,7 @@ smk_fit_FE
 #> d[Self-help]                  0.31     0.47  2705    1
 #> lp__                      -5856.68 -5853.13  1707    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:29:49 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:43:17 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -568,7 +568,7 @@ smk_fit_RE
 #> lp__                      -5763.41 -5756.16  1056    1
 #> tau                           0.94     1.26  1126    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:29:57 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:43:27 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -618,7 +618,7 @@ smk_fit_RE_UME
 #> lp__                                            -5753.89   930 1.00
 #> tau                                                 1.46   996 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:30:04 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:43:35 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -947,7 +947,7 @@ pso_fit
 #> d[SEC_300]                              2.45     2.53     2.69  5226    1
 #> lp__                                -1575.93 -1573.80 -1570.35  1728    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:31:26 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:45:51 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -1022,7 +1022,7 @@ ndmm_fit
 #> shape[Morgan2012]       0.94  5255    1
 #> shape[Palumbo2014]      1.16  5784    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:35:23 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:51:32 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

@@ -78,7 +78,7 @@ smk_fit_FE
 #> d[Self-help]                  0.30     0.47  2065    1
 #> lp__                      -5856.66 -5853.25  1573    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:25:44 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:38:16 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

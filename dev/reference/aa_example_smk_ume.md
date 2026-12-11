@@ -98,7 +98,7 @@ smk_fit_RE_UME
 #> lp__                                            -5753.14   938    1
 #> tau                                                 1.48   910    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:26:42 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:39:22 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

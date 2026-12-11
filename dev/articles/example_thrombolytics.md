@@ -150,7 +150,7 @@ thrombo_fit
 #> d[UK]           1
 #> lp__            1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:13:59 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:29:55 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -270,7 +270,7 @@ thrombo_fit_ume
 #> d[UK vs. t-PA]         5175    1
 #> lp__                   1711    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:14:07 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:30:04 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

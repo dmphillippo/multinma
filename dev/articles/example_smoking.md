@@ -16,8 +16,9 @@ options(mc.cores = parallel::detectCores())
 
 This vignette describes the analysis of smoking cessation data
 ([Hasselblad 1998](#ref-Hasselblad1998)), replicating the analysis in
-NICE Technical Support Document 4 ([Dias et al. 2011](#ref-TSD4)). The
-data are available in this package as `smoking`:
+NICE Technical Support Document 4 ([Dias, Welton, Sutton, Caldwell, et
+al. 2011](#ref-TSD4)). The data are available in this package as
+`smoking`:
 
 ``` r
 
@@ -146,7 +147,7 @@ smkfit
 #> lp__                       1047 1.01
 #> tau                        1412 1.00
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:04:37 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:20:24 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -222,7 +223,7 @@ smoking[smoking$r == 0, ]
 ## Checking for inconsistency
 
 > **Note:** The results of the inconsistency models here are slightly
-> different to those of Dias et al. ([2010](#ref-Dias2010),
+> different to those of Dias et al. ([2010](#ref-Dias2010);
 > [2011](#ref-TSD4)), although the overall conclusions are the same.
 > This is due to the presence of multi-arm trials and a different
 > ordering of treatments, meaning that inconsistency is parameterised
@@ -232,9 +233,9 @@ smoking[smoking$r == 0, ]
 
 ### Unrelated mean effects
 
-We first fit an unrelated mean effects (UME) model ([Dias et al.
-2011](#ref-TSD4)) to assess the consistency assumption. Again, we use
-the function
+We first fit an unrelated mean effects (UME) model ([Dias, Welton,
+Sutton, Caldwell, et al. 2011](#ref-TSD4)) to assess the consistency
+assumption. Again, we use the function
 [`nma()`](https://dmphillippo.github.io/multinma/dev/reference/nma.md),
 but now with the argument `consistency = "ume"`.
 
@@ -272,7 +273,7 @@ smkfit_ume
 #> lp__                                            -5764.73 -5760.52 -5753.53   894    1
 #> tau                                                 0.91     1.07     1.49  1107    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:04:45 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:20:32 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -312,11 +313,12 @@ for inconsistency here.
 
 ### Node-splitting
 
-Another method for assessing inconsistency is node-splitting ([Dias et
-al. 2011](#ref-TSD4), [2010](#ref-Dias2010)). Whereas the UME model
-assesses inconsistency globally, node-splitting assesses inconsistency
-locally for each potentially inconsistent comparison (those with both
-direct and indirect evidence) in turn.
+Another method for assessing inconsistency is node-splitting ([Dias,
+Welton, Sutton, Caldwell, et al. 2011](#ref-TSD4); [Dias et al.
+2010](#ref-Dias2010)). Whereas the UME model assesses inconsistency
+globally, node-splitting assesses inconsistency locally for each
+potentially inconsistent comparison (those with both direct and indirect
+evidence) in turn.
 
 Node-splitting can be performed using the
 [`nma()`](https://dmphillippo.github.io/multinma/dev/reference/nma.md)
@@ -561,7 +563,7 @@ Otherwise, this information is often taken from a trial or trials in the
 network deemed representative. Where information is available from
 multiple sources, a baseline synthesis model may be used to combine the
 available evidence. These models are described in Technical Support
-Document 5 ([**TSD5?**](#ref-TSD5)).
+Document 5 ([Dias, Welton, Sutton, and Ades 2011](#ref-TSD5)).
 
 Here, we recreate the analyses of TSD5 with baseline syntheses of the
 smoking cessation data, using the
@@ -629,7 +631,7 @@ blfit_sim
 #> mu[24]           -2.56    0.01 0.41    -3.36    -2.84    -2.55    -2.29    -1.78  4861    1
 #> lp__          -5794.54    0.25 8.23 -5811.39 -5799.74 -5794.17 -5788.84 -5779.34  1043    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:05:24 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:21:18 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -701,7 +703,7 @@ blfit_sep
 #> mu[20]           -2.77    0.00 0.12    -3.02    -2.85    -2.77    -2.69    -2.55  5077    1
 #> lp__          -2057.06    0.19 5.41 -2068.26 -2060.69 -2056.67 -2053.22 -2047.57   811    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:05:27 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:21:20 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -712,6 +714,11 @@ blfit_sep
 Dias, S., N. J. Welton, D. M. Caldwell, and A. E. Ades. 2010. “Checking
 Consistency in Mixed Treatment Comparison Meta-Analysis.” *Statistics in
 Medicine* 29 (7-8): 932–44. <https://doi.org/10.1002/sim.3767>.
+
+Dias, S., N. J. Welton, A. J. Sutton, and A. E. Ades. 2011. *NICE DSU
+Technical Support Document 5: Evidence Synthesis in the Baseline Natural
+History Model*. National Institute for Health and Care Excellence.
+<https://sheffield.ac.uk/nice-dsu>.
 
 Dias, S., N. J. Welton, A. J. Sutton, D. M. Caldwell, G. Lu, and A. E.
 Ades. 2011. *NICE DSU Technical Support Document 4: Inconsistency in

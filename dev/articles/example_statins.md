@@ -141,7 +141,7 @@ statin_fit_FE
 #> d[Statin]                                0.08  2224    1
 #> lp__                                 -7240.92  1218    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:13:39 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:29:37 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -232,7 +232,7 @@ statin_fit_RE
 #> lp__                                 -7245.52   684 1.00
 #> tau                                      0.77   593 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 17:13:45 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:29:42 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

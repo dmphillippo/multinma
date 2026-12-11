@@ -190,7 +190,7 @@ cert_fit_FE
 #> d[Tocilizumab]                   2.45  3227    1
 #> lp__                         -1703.65  1811    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:52:56 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:09:35 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -251,7 +251,7 @@ cert_fit_RE
 #> lp__                         -1706.99  1270 1.00
 #> tau                              0.69   434 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:53:00 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:09:39 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -846,7 +846,7 @@ nma(cert_net,
 #> d[Tocilizumab]                                2.28     2.47  2877    1
 #> lp__                                      -1706.81 -1703.79  1607    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:53:15 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:09:51 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

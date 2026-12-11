@@ -160,7 +160,7 @@ db_fit_FE
 #> d[Placebo]        1482    1
 #> lp__              1824    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:53:27 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:10:01 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -256,7 +256,7 @@ db_fit_RE
 #> lp__               903 1.00
 #> tau                907 1.00
 #> 
-#> Samples were drawn using NUTS(diag_e) at Wed Dec  9 16:53:38 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:10:12 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
