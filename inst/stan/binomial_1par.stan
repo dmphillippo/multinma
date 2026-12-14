@@ -54,7 +54,7 @@ if (no_agd_regression){
       }else if (link == 3){ // cloglog link
        mu_red[(c_x+1):(c_x+agd_regression_nx[i])]  =  inv_cloglog(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]);
        agd_regression_OVB_w[(c_x+1):(c_x+agd_regression_nx[i])] =
-        exp(mu_red[(c_x+1):(c_x+agd_regression_nx[i])]) ./
+        exp(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]) ./
         mu_red[(c_x+1):(c_x+agd_regression_nx[i])];
       }
     }
@@ -352,15 +352,13 @@ model {
 
           if (link == 1){ // logit link (canonical link function)
 
-          (
-            ((X_agd_regression_int[(c_x+1):(c_x+agd_regression_nx[i]) , XI_col_vec[(c_i+1):(c_i+agd_regression_ncoef_inc[i])]])' *
+          (((X_agd_regression_int[(c_x+1):(c_x+agd_regression_nx[i]) , XI_col_vec[(c_i+1):(c_i+agd_regression_ncoef_inc[i])]])' *
             mu_err[(c_x+1):(c_x+agd_regression_nx[i])]) / agd_regression_nx[i]
             ) ~ normal( 0 , 0.01) ;
 
           } else { // (non-canonical link function)
 
-            (
-              ((X_agd_regression_int[(c_x+1):(c_x+agd_regression_nx[i]) , XI_col_vec[(c_i+1):(c_i+agd_regression_ncoef_inc[i])]])' *
+            (((X_agd_regression_int[(c_x+1):(c_x+agd_regression_nx[i]) , XI_col_vec[(c_i+1):(c_i+agd_regression_ncoef_inc[i])]])' *
               (mu_err[(c_x+1):(c_x+agd_regression_nx[i])] .* agd_regression_OVB_w[(c_x+1):(c_x+agd_regression_nx[i])])) / agd_regression_nx[i]
               ) ~ normal( 0 , 0.01) ;
 
