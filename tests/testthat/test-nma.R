@@ -918,15 +918,14 @@ test_that("mixed connections", {
 
 test_that("AgD_Reg - fit AgD-reg netwrok only", {
 
-
+  set.seed(123)
   n <- 2*1000
   Sigma <- matrix(c(1,0.1,0.1,1),2,2)
   dat <- tibble::tibble(
     X1 = rnorm(n),
     X2 = 0.1 * X1 + sqrt(1 - 0.1^2) * rnorm(n),
     trt = sample(c('A','B'),n, replace = TRUE),
-    eta = drop(cbind(1, factor(trt, levels= c('A','B')), X1, X2) %*% c(-2,0.5,0.5,0.5))
-  )
+    eta = drop(cbind(1, factor(trt, levels= c('A','B')), X1, X2) %*% c(-.3,0.3,0.3,-0.3)))
 
   regression <- list(st_1 = ~ .trt + X1 + X2,
                      st_2 = ~ .trt + X2)
@@ -951,6 +950,130 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
       "B", NA, NA,
       NA , NA,  1
     ))
+
+  reg_coef_ord <-
+    as.data.frame(tribble(
+      ~"trt",  ~"X1", ~"X2", ~"cut",
+
+      "A", 0 ,  0,    NA,
+      NA , NA, NA, '1|2',
+      NA , NA, NA, '2|3',
+      NA , NA, NA, '3|4',
+      "B", NA, NA,    NA,
+      NA , 1 , NA,    NA,
+      NA , NA,  1,    NA,
+
+      "A", 0 ,  0,    NA,
+      NA , NA, NA, '1|2',
+      NA , NA, NA, '2|3',
+      NA , NA, NA, '3|4',
+      "B", NA, NA,    NA,
+      # NA ,  1, NA,    NA
+      NA , NA, 1,     NA
+    ))
+
+  # --- Ordinal (logit) ---
+
+  # cut points
+  alpha <- c(-1,0, 1)
+  dat <- dat %>%
+    dplyr::mutate(
+
+      p_cum1 = plogis(eta - alpha[1]), # P(Y>1)
+      p_cum2 = plogis(eta - alpha[2]), # P(Y>2)
+      p_cum3 = plogis(eta - alpha[3]), # P(Y>3)
+
+      prob_cat1 = 1      - p_cum1,
+      prob_cat2 = p_cum1 - p_cum2,
+      prob_cat3 = p_cum2 - p_cum3,
+      prob_cat4 = p_cum3)
+
+  prob_matrix <- dat %>% dplyr::select(prob_cat1, prob_cat2, prob_cat3, prob_cat4) %>% cbind()
+
+  dat <-
+    dat %>%
+    dplyr::mutate(
+      y_int = apply(prob_matrix, 1, function(p) which(rmultinom(1, 1, p) == 1)),
+      y = factor(y_int, ordered = TRUE),
+      r_1 = as.integer(y_int == 1),
+      r_2 = as.integer(y_int == 2),
+      r_3 = as.integer(y_int == 3),
+      r_4 = as.integer(y_int == 4))
+
+  dat %>% with( table(trt,y) )
+
+  fit_ful <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat)
+  fit_1 <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat[   1:1000,])
+  fit_2 <- ordinal::clm(formula = y ~ trt + X2     , link = "logit", data = dat[1001:2000,])
+  # fit_2 <- ordinal::clm(formula = y ~ trt + X1+X2     , link = "logit", data = dat[1001:2000,])
+
+  summary(fit_ful)
+  summary(fit_1)
+  summary(fit_2)
+
+  est_ful <- coef(fit_ful)
+  intercept_loc <- grepl("\\|", names(est_ful))
+  est_ful[intercept_loc] <- -1 * est_ful[intercept_loc]
+
+  est_1 <- coef(fit_1)
+  intercept_loc <- grepl("\\|", names(est_1))
+  est_1[intercept_loc] <- -1 * est_1[intercept_loc]
+
+  est_2 <- coef(fit_2);
+  intercept_loc <- grepl("\\|", names(est_2))
+  est_2[intercept_loc] <- -1 * est_2[intercept_loc]
+
+  se_1 <- summary(fit_1)$coefficients[, "Std. Error"]
+  se_2 <- summary(fit_2)$coefficients[, "Std. Error"]
+
+  V_1 <- vcov(fit_1)
+  V_2 <- vcov(fit_2)
+
+  reg_data <- reg_coef_ord %>%
+    dplyr::mutate(estimate = c(NA,est_1,NA,est_2),
+                  se       = c(NA,se_1,NA,se_2),
+                  study    = rep(paste0('st_',1:2),c(length(est_1)+1,length(est_2)+1)))
+
+  reg_cov <- list(st_1 = V_1, st_2 = V_2)
+
+  reg_obj <- set_agd_regression(
+    data       = reg_data,
+    study      = "study",
+    trt        = "trt",
+    # trt_class  = "trt_class",
+    estimate   = "estimate",
+    se         = "se",
+    cov        = reg_cov,
+    covariates = reg_covariates,
+    regression = regression,
+    trt_ref    = "A",
+    ordinal_cut = cut,
+    ordinal_cut_lab = c('1|2','2|3','3|4'))
+
+  reg_obj <- add_integration(reg_obj,
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
+                             cor = cov2cor(Sigma),
+                             n_int = 64)
+
+  # fit
+  fit <- suppressWarnings(nma(reg_obj,
+                              regression = ~ .trt + X1 + X2,
+                              likelihood = 'ordered',
+                              link = 'logit',
+                              OVB_adj = 'all',
+                              iter = 4000))
+
+
+  result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
+
+  result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("cc[2|3]","cc[3|4]"))$summary[, c("mean",'Rhat')])
+  expect_equivalent(result$mean, c(est_ful["1|2"] - est_ful["2|3"],   # c1 = 0; c2 = (b0 - c1) - (b0 - c2)
+                                   est_ful["1|2"] - est_ful["3|4"]) , # c1 = 0; c3 = (b0 - c1) - (b0 - c3)
+                    tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
   # --- Normal (identity) ---
   dat <- dat %>% dplyr::mutate(y = eta + rnorm( n, 2) )
@@ -994,8 +1117,8 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
     trt_ref    = "A")
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
 
@@ -1007,8 +1130,8 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.1)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
   # --- Binary (logit) ---
   dat <- dat %>% dplyr::mutate(y = rbinom(n, 1, plogis(eta)) )
@@ -1053,8 +1176,8 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
     trt_ref    = "A")
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
 
@@ -1066,8 +1189,68 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.1)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
+
+  # --- Binary (probit) ---
+  dat <- dat %>% dplyr::mutate(y = rbinom(n, 1, pnorm(eta)) )
+  mean(dat$y)
+
+  fit_ful <- glm( y ~ trt + X1 + X2, family = binomial , data = dat)
+  fit_1 <- glm( y ~ trt + X1 + X2, family = binomial, data = dat[1:1000,])
+  fit_2 <- glm( y ~ trt + X2, family = binomial, data = dat[1001:2000,])
+
+  summary(fit_ful)
+  summary(fit_1)
+  summary(fit_2)
+
+  est_ful <- coef(fit_ful)
+  est_1 <- coef(fit_1)
+  est_2 <- coef(fit_2)
+
+  se_1 <- summary(fit_1)$coefficients[, "Std. Error"]
+  se_2 <- summary(fit_2)$coefficients[, "Std. Error"]
+
+  V_1 <- vcov(fit_1)
+  V_2 <- vcov(fit_2)
+
+  reg_data <- reg_coef %>%
+    dplyr::mutate(estimate = c(NA,est_1,NA,est_2),
+                  se       = c(NA,se_1,NA,se_2),
+                  study    = rep(paste0('st_',1:2),c(length(est_1)+1,length(est_2)+1))
+    )
+
+  reg_cov <- list(st_1 = V_1, st_2 = V_2)
+
+  reg_obj <- set_agd_regression(
+    data       = reg_data,
+    study      = "study",
+    trt        = "trt",
+    estimate   = "estimate",
+    se         = "se",
+    cov        = reg_cov,
+    covariates = reg_covariates,
+    regression = regression,
+    # trt_class  = "trt_class",
+    trt_ref    = "A")
+
+  reg_obj <- add_integration(reg_obj,
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
+                             cor = cov2cor(Sigma),
+                             n_int = 64)
+
+  fit <- suppressWarnings(nma(reg_obj,
+                              regression = ~ .trt + X1 + X2,
+                              likelihood = 'bernoulli',
+                              link = 'probit',
+                              OVB_adj = 'all',
+                              iter = 4000))
+  result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
+
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.1)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
+
 
   # --- Count (log) ---
   dat <- dat %>% dplyr::mutate(y = rpois(n, exp(eta)) )
@@ -1112,8 +1295,8 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
     trt_ref    = "A")
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
 
@@ -1125,8 +1308,8 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.1)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
   # --- AFT (Weibull) ---
   dat <- dat %>% dplyr::mutate(eventtime_raw = rweibull(n, shape = 1, scale= exp(eta)),
@@ -1176,8 +1359,8 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
 
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
 
@@ -1189,12 +1372,12 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.1)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
   # --- Cox PH ---
   dat <- dat %>% dplyr::mutate(eventtime_raw = rexp(n, rate = exp(eta)),
-                               cen = rexp(n, rate = 0.05),
+                               cen = rexp(n, rate = 0.1),
                                status = as.integer(eventtime_raw < cen),
                                eventtime = pmin(eventtime_raw,cen))
   mean(dat$status)
@@ -1237,8 +1420,8 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
     trt_ref    = "A")
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
 
@@ -1250,20 +1433,21 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.1)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
 })
 
 test_that("AgD_Reg - fit AgD-reg & IPD network", {
 
+  set.seed(123)
   n <- 3*1000
   Sigma <- matrix(c(1,0.1,0.1,1),2,2)
   dat <- tibble::tibble(
     X1 = rnorm(n),
     X2 = 0.1 * X1 + sqrt(1 - 0.1^2) * rnorm(n),
     trt = sample(c('A','B'),n, replace = TRUE),
-    eta = drop(cbind(1, factor(trt, levels= c('A','B')), X1, X2) %*% c(-2,0.5,0.5,0.5))
+    eta = drop(cbind(1, factor(trt, levels= c('A','B')), X1, X2) %*% c(-.3,0.3,0.3,-0.3))
   )
 
   regression <- list(st_1 = ~ .trt + X1 + X2,
@@ -1289,6 +1473,142 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
       "B", NA, NA,
       NA , NA,  1
     ))
+
+  reg_coef_ord <-
+    as.data.frame(tribble(
+      ~"trt",  ~"X1", ~"X2", ~"cut",
+
+      "A", 0 ,  0,    NA,
+      NA , NA, NA, '1|2',
+      NA , NA, NA, '2|3',
+      NA , NA, NA, '3|4',
+      "B", NA, NA,    NA,
+      NA , 1 , NA,    NA,
+      NA , NA,  1,    NA,
+
+      "A", 0 ,  0,    NA,
+      NA , NA, NA, '1|2',
+      NA , NA, NA, '2|3',
+      NA , NA, NA, '3|4',
+      "B", NA, NA,    NA,
+      # NA ,  1, NA,    NA
+      NA , NA, 1,     NA
+    ))
+
+  # --- Ordinal (logit) ---
+
+  # cut points
+  alpha <- c(-1,0, 1)
+  dat <- dat %>%
+    dplyr::mutate(
+
+      p_cum1 = plogis(eta - alpha[1]), # P(Y>1)
+      p_cum2 = plogis(eta - alpha[2]), # P(Y>2)
+      p_cum3 = plogis(eta - alpha[3]), # P(Y>3)
+
+      prob_cat1 = 1      - p_cum1,
+      prob_cat2 = p_cum1 - p_cum2,
+      prob_cat3 = p_cum2 - p_cum3,
+      prob_cat4 = p_cum3)
+
+  prob_matrix <- dat %>% dplyr::select(prob_cat1, prob_cat2, prob_cat3, prob_cat4) %>% cbind()
+
+  dat <-
+    dat %>%
+    dplyr::mutate(
+      y_int = apply(prob_matrix, 1, function(p) which(rmultinom(1, 1, p) == 1)),
+      y = factor(y_int, ordered = TRUE),
+      r_1 = as.integer(y_int == 1),
+      r_2 = as.integer(y_int == 2),
+      r_3 = as.integer(y_int == 3),
+      r_4 = as.integer(y_int == 4))
+
+  dat %>% with( table(trt,y) )
+
+  fit_ful <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat)
+  fit_1 <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat[   1:1000,])
+  fit_2 <- ordinal::clm(formula = y ~ trt + X2     , link = "logit", data = dat[1001:2000,])
+  # fit_2 <- ordinal::clm(formula = y ~ trt + X1+X2     , link = "logit", data = dat[1001:2000,])
+
+  summary(fit_ful)
+  summary(fit_1)
+  summary(fit_2)
+
+  est_ful <- coef(fit_ful)
+  intercept_loc <- grepl("\\|", names(est_ful))
+  est_ful[intercept_loc] <- -1 * est_ful[intercept_loc]
+
+  est_1 <- coef(fit_1)
+  intercept_loc <- grepl("\\|", names(est_1))
+  est_1[intercept_loc] <- -1 * est_1[intercept_loc]
+
+  est_2 <- coef(fit_2);
+  intercept_loc <- grepl("\\|", names(est_2))
+  est_2[intercept_loc] <- -1 * est_2[intercept_loc]
+
+  se_1 <- summary(fit_1)$coefficients[, "Std. Error"]
+  se_2 <- summary(fit_2)$coefficients[, "Std. Error"]
+
+  V_1 <- vcov(fit_1)
+  V_2 <- vcov(fit_2)
+
+  reg_data <- reg_coef_ord %>%
+    dplyr::mutate(estimate = c(NA,est_1,NA,est_2),
+                  se       = c(NA,se_1,NA,se_2),
+                  study    = rep(paste0('st_',1:2),c(length(est_1)+1,length(est_2)+1)))
+
+  reg_cov <- list(st_1 = V_1, st_2 = V_2)
+
+  reg_obj <- set_agd_regression(
+    data       = reg_data,
+    study      = "study",
+    trt        = "trt",
+    # trt_class  = "trt_class",
+    estimate   = "estimate",
+    se         = "se",
+    cov        = reg_cov,
+    covariates = reg_covariates,
+    regression = regression,
+    trt_ref    = "A",
+    ordinal_cut = cut,
+    ordinal_cut_lab = c('1|2','2|3','3|4'))
+
+  reg_obj <- add_integration(reg_obj,
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
+                             cor = cov2cor(Sigma),
+                             n_int = 64)
+
+  # IPD
+  ipd_obj <- set_ipd( dat[2001:3000,] %>% mutate(study='st_ipd'),
+                      study = study,
+                      trt = trt,
+                      r = multi(c1 = r_1,
+                                c2 = r_2,
+                                c3 = r_3,
+                                c4 = r_4,
+                                type = "ordered", inclusive = FALSE))
+
+  net_IPD_Reg <- combine_network(reg_obj , ipd_obj, trt_ref = "A")
+
+  # fit
+  fit <- suppressWarnings(nma(net_IPD_Reg,
+                              regression = ~ .trt + X1 + X2,
+                              likelihood = 'ordered',
+                              link = 'logit',
+                              OVB_adj = 'all',
+                              iter = 4000))
+
+
+  result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
+
+  result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("cc[c3]","cc[c4]"))$summary[, c("mean",'Rhat')])
+  expect_equivalent(result$mean, c(est_ful["1|2"] - est_ful["2|3"],   # c1 = 0; c2 = (b0 - c1) - (b0 - c2)
+                                   est_ful["1|2"] - est_ful["3|4"]) , # c1 = 0; c3 = (b0 - c1) - (b0 - c3)
+                    tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
   # --- Normal (identity) ---
   dat <- dat %>% dplyr::mutate(y = eta + rnorm( n, 2) )
@@ -1332,8 +1652,8 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
     trt_ref    = "A")
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
 
@@ -1353,8 +1673,8 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
 
   # --- Binary (logit) ---
@@ -1400,8 +1720,8 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
     trt_ref    = "A")
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
 
@@ -1420,8 +1740,75 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
+
+  # --- Binary (probit) ---
+  dat <- dat %>% dplyr::mutate(y = rbinom(n, 1, pnorm(eta)) )
+  mean(dat$y)
+
+  fit_ful <- glm( y ~ trt + X1 + X2, family = binomial , data = dat)
+  fit_1 <- glm( y ~ trt + X1 + X2, family = binomial, data = dat[1:1000,])
+  fit_2 <- glm( y ~ trt + X2, family = binomial, data = dat[1001:2000,])
+
+  summary(fit_ful)
+  summary(fit_1)
+  summary(fit_2)
+
+  est_ful <- coef(fit_ful)
+  est_1 <- coef(fit_1)
+  est_2 <- coef(fit_2)
+
+  se_1 <- summary(fit_1)$coefficients[, "Std. Error"]
+  se_2 <- summary(fit_2)$coefficients[, "Std. Error"]
+
+  V_1 <- vcov(fit_1)
+  V_2 <- vcov(fit_2)
+
+  reg_data <- reg_coef %>%
+    dplyr::mutate(estimate = c(NA,est_1,NA,est_2),
+                  se       = c(NA,se_1,NA,se_2),
+                  study    = rep(paste0('st_',1:2),c(length(est_1)+1,length(est_2)+1))
+    )
+
+  reg_cov <- list(st_1 = V_1, st_2 = V_2)
+
+  reg_obj <- set_agd_regression(
+    data       = reg_data,
+    study      = "study",
+    trt        = "trt",
+    estimate   = "estimate",
+    se         = "se",
+    cov        = reg_cov,
+    covariates = reg_covariates,
+    regression = regression,
+    # trt_class  = "trt_class",
+    trt_ref    = "A")
+
+  reg_obj <- add_integration(reg_obj,
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
+                             cor = cov2cor(Sigma),
+                             n_int = 64)
+
+  # IPD
+  ipd_obj <- set_ipd( dat[2001:3000,] %>% mutate(study='st_ipd') ,
+                      study = study,
+                      trt = trt,
+                      r = y)
+  net_IPD_Reg <- combine_network(reg_obj , ipd_obj, trt_ref = "A")
+
+  fit <- suppressWarnings(nma(net_IPD_Reg,
+                              regression = ~ .trt + X1 + X2,
+                              likelihood = 'bernoulli',
+                              link = 'probit',
+                              OVB_adj = 'all',
+                              iter = 4000))
+  result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
+
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
+
 
 
   # --- Count (log) ---
@@ -1471,8 +1858,8 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
 
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
   # IPD
@@ -1491,8 +1878,8 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
   # --- AFT (Weibull) ---
   dat <- dat %>% dplyr::mutate(eventtime_raw = rweibull(n, shape = 1, scale= exp(eta)),
@@ -1544,8 +1931,8 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
 
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
 
@@ -1563,12 +1950,12 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
   # --- Cox PH ---
   dat <- dat %>% dplyr::mutate(eventtime_raw = rexp(n, rate = exp(eta)),
-                               cen = rexp(n, rate = 0.05),
+                               cen = rexp(n, rate = 0.1),
                                status = as.integer(eventtime_raw < cen),
                                eventtime = pmin(eventtime_raw,cen))
   mean(dat$status)
@@ -1612,8 +1999,8 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
 
 
   reg_obj <- add_integration(reg_obj,
-                             X1 = distr(qnorm, mean = 0, sd = 1),
-                             X2 = distr(qnorm, mean = 0, sd = 1),
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
                              cor = cov2cor(Sigma),
                              n_int = 64)
   # IPD
@@ -1630,8 +2017,8 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
                               iter = 4000))
   result <- as.data.frame(rstan::summary(fit$stanfit, pars = c("beta[X1]","beta[X2]","d[B]"))$summary[, c("mean",'Rhat')])
 
-  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.3)
-  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.3)
+  expect_equivalent(result$mean, est_ful[c("X1","X2","trtB")] , tol=0.2)
+  expect_equivalent(result$Rhat, rep(1,nrow(result)) , tol=0.1)
 
 
 })
@@ -1682,22 +2069,14 @@ test_that("AgD_Reg - centering, check design matrix", {
       "B","Active",NA, 1
     ))
 
-  # --- Normal (identity) ---
+  # --- Uncentered result ---
   dat <- dat %>% dplyr::mutate(y = eta + rnorm( n, 0.1) )
 
   fit_1 <- lm( y ~ trt_fac * X1 * X2, data = dat[1001:2000,])
   fit_2 <- lm( y ~ trt_fac *(X1 + X2), data = dat[2001:3000,])
 
-  dat_cen <- dat
-  dat_cen$X1 <- dat_cen$X1 - 3; dat_cen$X2 <- dat_cen$X2 - 5
-  fit_cen_1 <- lm( y ~ trt_fac * X1 * X2, data = dat_cen[1001:2000,])
-  fit_cen_2 <- lm( y ~ trt_fac *(X1 + X2), data = dat_cen[2001:3000,])
-
   est_1 <- coef(fit_1)
   est_2 <- coef(fit_2)
-
-  est_cen_1 <- coef(fit_cen_1)
-  est_cen_2 <- coef(fit_cen_2)
 
   se_1 <- summary(fit_1)$coefficients[, "Std. Error"]
   se_2 <- summary(fit_2)$coefficients[, "Std. Error"]
@@ -1708,8 +2087,7 @@ test_that("AgD_Reg - centering, check design matrix", {
   reg_data <- reg_coef %>%
     dplyr::mutate(estimate = c(NA,est_1,NA,est_2),
                   se       = c(NA,se_1,NA,se_2),
-                  study    = rep(paste0('st_',1:2),c(length(est_1)+1,length(est_2)+1))
-    )
+                  study    = rep(paste0('st_',1:2),c(length(est_1)+1,length(est_2)+1)))
 
   reg_cov <- list(st_1 = V_1, st_2 = V_2)
 
@@ -1738,12 +2116,6 @@ test_that("AgD_Reg - centering, check design matrix", {
                       y = y)
 
   net_IPD_Reg <- combine_network(reg_obj , ipd_obj, trt_ref = "P")
-  net_IPD_IPD <- set_ipd( dat %>% mutate(study=rep(paste0('st_',1:3),each=1000)) ,
-                          study = study,
-                          trt = trt,
-                          trt_class  = trt_class,
-                          trt_ref = "P",
-                          y = y)
 
   fit_ipd_reg_cen <-
     suppressWarnings(nma(net_IPD_Reg,regression = ~ .trt * X1 * X2,
@@ -1751,6 +2123,18 @@ test_that("AgD_Reg - centering, check design matrix", {
                          class_effects = "independent", class_interactions = "independent",
                          center = TRUE,debug = TRUE))
 
+  # --- Centered result ---
+  dat_cen <- dat
+  dat_cen$X1 <- dat_cen$X1 - 3
+  dat_cen$X2 <- dat_cen$X2 - 5
+
+  fit_cen_1 <- lm( y ~ trt_fac * X1 * X2,  data = dat_cen[1001:2000,])
+  fit_cen_2 <- lm( y ~ trt_fac *(X1 + X2), data = dat_cen[2001:3000,])
+
+  est_cen_1 <- coef(fit_cen_1)
+  est_cen_2 <- coef(fit_cen_2)
+
+  # --- Compare ---
   expect_lt( max(abs(est_1 - fit_ipd_reg_cen$X[1001:1008,c(1,5,6,7,9,11,12,14)] %*% est_cen_1)), 0.1)
   expect_lt( max(abs(est_2 - fit_ipd_reg_cen$X[1009:1014,c(2,5,6,7,9,11)      ] %*% est_cen_2)), 0.1)
 
@@ -1812,14 +2196,12 @@ test_that("AgD_Reg - centering, check fitted values", {
 
   V_1 <- vcov(fit_1)
   V_2 <- vcov(fit_2)
+  reg_cov <- list(st_1 = V_1, st_2 = V_2)
 
   reg_data <- reg_coef %>%
     dplyr::mutate(estimate = c(NA,est_1,NA,est_2),
                   se       = c(NA,se_1,NA,se_2),
-                  study    = rep(paste0('st_',1:2),c(length(est_1)+1,length(est_2)+1))
-    )
-
-  reg_cov <- list(st_1 = V_1, st_2 = V_2)
+                  study    = rep(paste0('st_',1:2),c(length(est_1)+1,length(est_2)+1)))
 
   reg_obj <- set_agd_regression(
     data       = reg_data,
@@ -1882,3 +2264,134 @@ test_that("AgD_Reg - centering, check fitted values", {
   expect_lt(max(abs(result_ipd_ipd_uncen - result_ipd_reg_uncen)), 0.1)
 
 })
+
+test_that("AgD_Reg - scaling, check design matrix", {
+
+  set.seed(123)
+  n <- 3*1000
+  Sigma <- matrix(c(1,0.2,0.2,1),2,2)
+  dat <- tibble::tibble(
+    X1 = rnorm(n,3,1),
+    X2 = 5 + 0.2 * (X1-3) + sqrt(1 - 0.2^2) * rnorm(n),
+    trt = c(sample(c('P','A'),1000, replace = T),
+            sample(c('P','B'),2000, replace = T)),
+    trt_fac = factor(trt, levels= c('P','A','B')),
+    trt_class = ifelse(trt=='P', 'Placebo','Active')
+  ) %>% dplyr::mutate(eta = drop(model.matrix( ~ trt_fac*(X1 * X2), .) %*%
+                                   c(-2, 1,1, 1,1,0.5, 0.5,0.5, 0.5,0.5, 0.2,0.2)))
+
+  regression <- list(st_1 = ~ .trt * X1 * X2,
+                     st_2 = ~ .trt *(X1 + X2))
+
+
+  reg_coef <-
+    as.data.frame(tribble(
+      ~"trt", ~"trt_class", ~"X1", ~"X2",
+      "P","Placebo",0 , 0 ,
+      NA ,NA,NA, NA,
+      "B","Active",NA, NA,
+      NA ,NA,0.5 , NA,
+      NA ,NA,NA,  1,
+      "B","Active",0.5, NA,
+      "B","Active",NA, 1,
+      NA ,NA, 0.5,  1,
+      "B","Active", 0.5, 1,
+
+      "P","Placebo",0 , 0 ,
+      NA ,NA,NA, NA,
+      "B","Active",NA, NA,
+      NA ,NA,1 , NA,
+      NA ,NA,NA,  3,
+      "B","Active",1, NA,
+      "B","Active",NA, 3
+    ))
+
+  # --- Common scale ---
+  dat <- dat %>% dplyr::mutate(y = eta + rnorm( n, 0.1) )
+
+  fit_1 <- lm( y ~ trt_fac * X1 * X2, data = dat[1001:2000,])
+  fit_2 <- lm( y ~ trt_fac *(X1 + X2), data = dat[2001:3000,])
+
+  est_1 <- coef(fit_1)
+  est_2 <- coef(fit_2)
+
+  # --- Define new scale ---
+  dat_scl <- dat
+  dat_scl$X1[1001:2000] <- dat_scl$X1[1001:2000] / .5
+  dat_scl$X2[2001:3000] <- dat_scl$X2[2001:3000] / 3
+
+  reg_covariates_scl <- data.frame(study=paste0('st_',1:2),
+                                   X1_mean = c( mean(dat_scl$X1[1001:2000]), mean(dat_scl$X1[2001:3000]) ),
+                                   X2_mean = c( mean(dat_scl$X2[1001:2000]), mean(dat_scl$X2[2001:3000]) ),
+                                   X1_sd   = c(   sd(dat_scl$X1[1001:2000]),   sd(dat_scl$X1[2001:3000]) ),
+                                   X2_sd   = c(   sd(dat_scl$X2[1001:2000]),   sd(dat_scl$X2[2001:3000]) ))
+
+  fit_scl_1 <- lm( y ~ trt_fac * X1 * X2,  data = dat_scl[1001:2000,])
+  fit_scl_2 <- lm( y ~ trt_fac *(X1 + X2), data = dat_scl[2001:3000,])
+
+  est_scl_1 <- coef(fit_scl_1)
+  est_scl_2 <- coef(fit_scl_2)
+
+  se_scl_1 <- summary(fit_scl_1)$coefficients[, "Std. Error"]
+  se_scl_2 <- summary(fit_scl_2)$coefficients[, "Std. Error"]
+
+  V_1 <- vcov(fit_scl_1)
+  V_2 <- vcov(fit_scl_2)
+  reg_cov <- list(st_1 = V_1, st_2 = V_2)
+
+  reg_data <- reg_coef %>%
+    dplyr::mutate(estimate = c(NA,est_scl_1,NA,est_scl_2),
+                  se       = c(NA,se_scl_1,NA,se_scl_2),
+                  study    = rep(paste0('st_',1:2),c(length(est_scl_1)+1,length(est_scl_2)+1)))
+
+  reg_obj <- set_agd_regression(
+    data       = reg_data,
+    study      = "study",
+    trt        = "trt",
+    estimate   = "estimate",
+    se         = "se",
+    cov        = reg_cov,
+    covariates = reg_covariates_scl,
+    regression = regression,
+    trt_class  = "trt_class",
+    trt_ref    = "P")
+
+  reg_obj <- add_integration(reg_obj,
+                             X1 = distr(qnorm, mean = X1_mean, sd = X1_sd),
+                             X2 = distr(qnorm, mean = X2_mean, sd = X2_sd),
+                             cor = cor(dat_scl[,c("X1","X2")]),
+                             n_int = 64)
+
+  ipd_obj <- set_ipd( dat[1:1000,] %>% mutate(study='st_ipd') ,
+                      study = study,
+                      trt = trt,
+                      trt_class  = trt_class,
+                      y = y)
+
+  net_IPD_Reg <- combine_network(reg_obj , ipd_obj, trt_ref = "P")
+
+  fit_ipd_reg_scl <-
+    suppressWarnings(nma(net_IPD_Reg,regression = ~ .trt * X1 * X2,
+                         likelihood = 'normal',link = 'identity',OVB_adj = 'all',
+                         class_effects = "independent", class_interactions = "independent",
+                         center = FALSE,debug = TRUE))
+
+  # --- Compare ---
+  expect_lt( max(abs(est_scl_1 - fit_ipd_reg_scl$X[1001:1008,c(1,5,6,7,9,11,12,14)] %*% est_1)), 0.1)
+  expect_lt( max(abs(est_scl_2 - fit_ipd_reg_scl$X[1009:1014,c(2,5,6,7,9,11)      ] %*% est_2)), 0.1)
+
+})
+
+test_that("AgD_Reg - centering & scaling, check design matrix", {
+  # To be completed.
+})
+
+test_that("AgD_Reg - centering & scaling, check fitted values", {
+  # To be completed.
+})
+
+test_that("AgD_Reg - random effect", {
+  # To be completed.
+})
+
+
