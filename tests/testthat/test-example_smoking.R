@@ -12,8 +12,8 @@ list(run_tests = FALSE)
 
 
 ## ----eval = FALSE---------------------------------------------------------------------------------
-## library(multinma)
-## options(mc.cores = parallel::detectCores())
+# library(multinma)
+# options(mc.cores = parallel::detectCores())
 
 ## ----setup, echo = FALSE--------------------------------------------------------------------------
 library(multinma)
@@ -38,7 +38,7 @@ smknet
 
 
 ## ----eval=FALSE-----------------------------------------------------------------------------------
-## plot(smknet, weight_edges = TRUE, weight_nodes = TRUE)
+# plot(smknet, weight_edges = TRUE, weight_nodes = TRUE)
 
 ## ----smoking_network_plot, echo=FALSE, fig.width=8, fig.height=6, out.width="100%"----------------
 plot(smknet, weight_edges = TRUE, weight_nodes = TRUE) + ggplot2::theme(plot.margin = ggplot2::unit(c(1, 1, 1, 6), "lines"))
@@ -51,12 +51,20 @@ summary(normal(scale = 100))
 summary(half_normal(scale = 5))
 
 
-## -------------------------------------------------------------------------------------------------
+## ----eval=!params$run_tests-----------------------------------------------------------------------
+# smkfit <- nma(smknet,
+#               trt_effects = "random",
+#               prior_intercept = normal(scale = 100),
+#               prior_trt = normal(scale = 100),
+#               prior_het = normal(scale = 5))
+
+## ----eval=params$run_tests, echo=FALSE------------------------------------------------------------
 smkfit <- nma(smknet, 
               trt_effects = "random",
               prior_intercept = normal(scale = 100),
               prior_trt = normal(scale = 100),
-              prior_het = normal(scale = 5))
+              prior_het = normal(scale = 5),
+              iter = 4000)
 
 
 ## -------------------------------------------------------------------------------------------------
@@ -64,8 +72,8 @@ smkfit
 
 
 ## ----eval=FALSE-----------------------------------------------------------------------------------
-## # Not run
-## print(smkfit, pars = c("d", "tau", "mu", "delta"))
+# # Not run
+# print(smkfit, pars = c("d", "tau", "mu", "delta"))
 
 
 ## ----smoking_pp_plot, fig.width=8, fig.height=6, out.width="100%"---------------------------------
@@ -88,13 +96,23 @@ plot(dic_consistency)
 smoking[smoking$r == 0, ]
 
 
-## -------------------------------------------------------------------------------------------------
+## ----eval=!params$run_tests-----------------------------------------------------------------------
+# smkfit_ume <- nma(smknet,
+#                   consistency = "ume",
+#                   trt_effects = "random",
+#                   prior_intercept = normal(scale = 100),
+#                   prior_trt = normal(scale = 100),
+#                   prior_het = normal(scale = 5))
+# smkfit_ume
+
+## ----eval=params$run_tests, echo=FALSE------------------------------------------------------------
 smkfit_ume <- nma(smknet, 
                   consistency = "ume",
                   trt_effects = "random",
                   prior_intercept = normal(scale = 100),
                   prior_trt = normal(scale = 100),
-                  prior_het = normal(scale = 5))
+                  prior_het = normal(scale = 5),
+                  iter = 4000)
 smkfit_ume
 
 
@@ -141,6 +159,50 @@ plot(smk_rankprobs)
 ## ----smoking_cumrankprobs-------------------------------------------------------------------------
 (smk_cumrankprobs <- posterior_rank_probs(smkfit, lower_better = FALSE, cumulative = TRUE))
 plot(smk_cumrankprobs)
+
+
+## ----eval=!params$run_tests-----------------------------------------------------------------------
+# blfit_sim <- baseline_synthesis(smknet,
+#                                 trt_effects = "random",
+#                                 prior_trt = normal(scale = 100),
+#                                 prior_het = normal(scale = 5),
+#                                 prior_intercept = normal(scale = 100),
+#                                 prior_intercept_sd = half_normal(2.5))
+
+## ----eval=params$run_tests, echo=FALSE------------------------------------------------------------
+blfit_sim <- baseline_synthesis(smknet,
+                                trt_effects = "random",
+                                prior_trt = normal(scale = 100),
+                                prior_het = normal(scale = 5),
+                                prior_intercept = normal(scale = 100),
+                                prior_intercept_sd = half_normal(2.5),
+                                iter = 10000)
+
+## -------------------------------------------------------------------------------------------------
+blfit_sim
+
+
+## ----eval=!params$run_tests-----------------------------------------------------------------------
+# pbonet <- set_agd_arm(subset(smoking, trtc == "No intervention"),
+#                       studyn, trtc, r = r, n = n,
+#                       allow_single_arm = TRUE)
+# blfit_sep <- baseline_synthesis(pbonet,
+#                                 prior_trt = normal(scale = 100),
+#                                 prior_intercept = normal(scale = 100),
+#                                 prior_intercept_sd = half_normal(2.5))
+
+## ----eval=params$run_tests, echo=FALSE------------------------------------------------------------
+pbonet <- set_agd_arm(subset(smoking, trtc == "No intervention"),
+                      studyn, trtc, r = r, n = n,
+                      allow_single_arm = TRUE)
+blfit_sep <- baseline_synthesis(pbonet,
+                                prior_trt = normal(scale = 100),
+                                prior_intercept = normal(scale = 100),
+                                prior_intercept_sd = half_normal(2.5),
+                                iter = 10000)
+
+## -------------------------------------------------------------------------------------------------
+blfit_sep
 
 
 ## ----smoking_tests, include=FALSE, eval=params$run_tests------------------------------------------
@@ -363,6 +425,85 @@ test_that("Robust to custom options(contrasts) settings", {
   expect_equal(smkfit_ume_SAS_summary,
                as_tibble(summary(smkfit_ume))[, c("parameter", "mean", "sd")],
                tolerance = tol)
+})
+
+# Baseline synthesis
+test_that("TSD5 smoking cessation - simultaneous modelling", {
+  tol <- 0.05
+
+  s_mean <- as.data.frame(summary(blfit_sim, pars = "baseline_mean"))
+  expect_equal(s_mean$mean, -2.49, tolerance = tol)
+  expect_equal(s_mean$sd, 0.13, tolerance = tol)
+  expect_equal(s_mean$`2.5%`, -2.75, tolerance = tol)
+  expect_equal(s_mean$`97.5%`, -2.25, tolerance = tol)
+
+  s_sd <- as.data.frame(summary(blfit_sim, pars = "baseline_sd"))
+  expect_equal(s_sd$`50%`, 0.45, tolerance = tol)
+  expect_equal(s_sd$sd, 0.11, tolerance = tol)
+  expect_equal(s_sd$`2.5%`, 0.29, tolerance = tol)
+  expect_equal(s_sd$`97.5%`, 0.71, tolerance = tol)
+
+  s_new <- as.data.frame(summary(blfit_sim, pars = "baseline_new"))
+  expect_equal(s_new$mean, -2.49, tolerance = tol)
+  expect_equal(s_new$sd, 0.49, tolerance = tol)
+  expect_equal(s_new$`2.5%`, -3.48, tolerance = tol)
+  expect_equal(s_new$`97.5%`, -1.52, tolerance = tol)
+})
+
+test_that("TSD5 smoking cessation - simultaneous modelling, baseline_trt", {
+  smknet <- set_agd_arm(smoking, studyn, trtc, r = r, n = n,
+                        trt_ref = "Individual counselling")
+  fit <- baseline_synthesis(smknet,
+                            baseline_trt = "No intervention",
+                            trt_effects = "random",
+                            prior_intercept = normal(scale = 100),
+                            prior_trt = normal(scale = 100),
+                            prior_het = normal(scale = 5),
+                            prior_intercept_sd = half_normal(2.5),
+                            iter = 10000)
+
+
+  tol <- 0.05
+
+  s_mean <- as.data.frame(summary(fit, pars = "baseline_mean"))
+  expect_equal(s_mean$mean, -2.49, tolerance = tol)
+  expect_equal(s_mean$sd, 0.13, tolerance = tol)
+  expect_equal(s_mean$`2.5%`, -2.75, tolerance = tol)
+  expect_equal(s_mean$`97.5%`, -2.25, tolerance = tol)
+
+  s_sd <- as.data.frame(summary(fit, pars = "baseline_sd"))
+  expect_equal(s_sd$`50%`, 0.45, tolerance = tol)
+  expect_equal(s_sd$sd, 0.11, tolerance = tol)
+  expect_equal(s_sd$`2.5%`, 0.29, tolerance = tol)
+  expect_equal(s_sd$`97.5%`, 0.71, tolerance = tol)
+
+  s_new <- as.data.frame(summary(fit, pars = "baseline_new"))
+  expect_equal(s_new$mean, -2.49, tolerance = tol)
+  expect_equal(s_new$sd, 0.49, tolerance = tol)
+  expect_equal(s_new$`2.5%`, -3.48, tolerance = tol)
+  expect_equal(s_new$`97.5%`, -1.52, tolerance = tol)
+})
+
+test_that("TSD5 smoking cessation - separate modelling", {
+  tol <- 0.05
+
+  s_mean <- as.data.frame(summary(blfit_sep, pars = "baseline_mean"))
+  expect_equal(s_mean$mean, -2.59, tolerance = tol)
+  expect_equal(s_mean$sd, 0.16, tolerance = tol)
+  expect_equal(s_mean$`2.5%`, -2.94, tolerance = tol)
+  expect_equal(s_mean$`97.5%`, -2.30, tolerance = tol)
+
+  s_sd <- as.data.frame(summary(blfit_sep, pars = "baseline_sd"))
+  expect_equal(s_sd$`50%`, 0.54, tolerance = tol)
+  expect_equal(s_sd$sd, 0.16, tolerance = tol)
+  expect_equal(s_sd$`2.5%`, 0.32, tolerance = tol)
+  expect_equal(s_sd$`97.5%`, 0.93, tolerance = tol)
+
+  s_new <- as.data.frame(summary(blfit_sep, pars = "baseline_new"))
+  expect_equal(s_new$mean, -2.59, tolerance = tol)
+  expect_equal(s_new$sd, 0.60, tolerance = tol)
+  expect_equal(s_new$`2.5%`, -3.82, tolerance = tol)
+  expect_equal(s_new$`97.5%`, -1.41, tolerance = tol)
 })
 
 

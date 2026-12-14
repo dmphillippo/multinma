@@ -268,105 +268,38 @@ test_that("correct posterior - normal likelihood, connected", {
   expect_equal(cfit$baseline_studies, factor(c("S1", "S2", "S3", "S4")))
 })
 
-test_that("TSD5 smoking cessation - simultaneous modelling", {
-  smknet <- set_agd_arm(smoking, studyn, trtc, r = r, n = n,
-                        trt_ref = "No intervention")
-  fit <- baseline_synthesis(smknet,
-                            trt_effects = "random",
-                            prior_intercept = normal(scale = 100),
-                            prior_trt = normal(scale = 100),
-                            prior_het = normal(scale = 5),
-                            prior_intercept_sd = half_normal(2.5),
-                            iter = 10000)
+test_that("con() prior_baseline fits Student t to baseline_new", {
+  fit <- suppressWarnings(baseline_synthesis(disc_net_3))
+  rc <- con("random", c("S2", "S3"), prior_baseline = fit)
+
+  bp <- rc$prior_baseline
+  expect_s3_class(bp, "nma_prior")
+  expect_equal(bp$dist, "Student t")
+
+  expect_equal(rc$baseline_trt, levels(disc_net_3$treatments)[1])
+
+  draws <- as.vector(as.array(fit, pars = "baseline_new"))
+  tf <- suppressWarnings(MASS::fitdistr(draws, "t"))
+  expect_equal(bp$location, tf$estimate[["m"]])
+  expect_equal(bp$scale, tf$estimate[["s"]])
+  expect_equal(bp$df, tf$estimate[["df"]])
 
 
-  tol <- 0.05
+  expect_message(con("random", c("S2", "S3"), prior_baseline = fit),
+                 glue::glue('Posterior predictive distribution `baseline_new` approximated by a Student t distribution: location = {tf$est[["m"]]}, scale = {tf$est[["s"]]}, df = {tf$est[["df"]]}.'))
 
-  s_mean <- as.data.frame(summary(fit, pars = "baseline_mean"))
-  expect_equal(s_mean$mean, -2.49, tolerance = tol)
-  expect_equal(s_mean$sd, 0.13, tolerance = tol)
-  expect_equal(s_mean$`2.5%`, -2.75, tolerance = tol)
-  expect_equal(s_mean$`97.5%`, -2.25, tolerance = tol)
 
-  s_sd <- as.data.frame(summary(fit, pars = "baseline_sd"))
-  expect_equal(s_sd$`50%`, 0.45, tolerance = tol)
-  expect_equal(s_sd$sd, 0.11, tolerance = tol)
-  expect_equal(s_sd$`2.5%`, 0.29, tolerance = tol)
-  expect_equal(s_sd$`97.5%`, 0.71, tolerance = tol)
+  fit2 <- suppressWarnings(baseline_synthesis(disc_net_3, baseline_trt = "D"))
+  rc2 <- con("random", c("S1", "S3"), prior_baseline = fit2)
 
-  s_new <- as.data.frame(summary(fit, pars = "baseline_new"))
-  expect_equal(s_new$mean, -2.49, tolerance = tol)
-  expect_equal(s_new$sd, 0.49, tolerance = tol)
-  expect_equal(s_new$`2.5%`, -3.48, tolerance = tol)
-  expect_equal(s_new$`97.5%`, -1.52, tolerance = tol)
+  bp2 <- rc2$prior_baseline
+  expect_s3_class(bp2, "nma_prior")
+  expect_equal(bp2$dist, "Student t")
+
+  expect_equal(rc2$baseline_trt, "D")
 })
 
-
-test_that("TSD5 smoking cessation - simultaneous modelling, baseline_trt", {
-  smknet <- set_agd_arm(smoking, studyn, trtc, r = r, n = n,
-                        trt_ref = "Individual counselling")
-  fit <- baseline_synthesis(smknet,
-                            baseline_trt = "No intervention",
-                            trt_effects = "random",
-                            prior_intercept = normal(scale = 100),
-                            prior_trt = normal(scale = 100),
-                            prior_het = normal(scale = 5),
-                            prior_intercept_sd = half_normal(2.5),
-                            iter = 10000)
-
-
-  tol <- 0.05
-
-  s_mean <- as.data.frame(summary(fit, pars = "baseline_mean"))
-  expect_equal(s_mean$mean, -2.49, tolerance = tol)
-  expect_equal(s_mean$sd, 0.13, tolerance = tol)
-  expect_equal(s_mean$`2.5%`, -2.75, tolerance = tol)
-  expect_equal(s_mean$`97.5%`, -2.25, tolerance = tol)
-
-  s_sd <- as.data.frame(summary(fit, pars = "baseline_sd"))
-  expect_equal(s_sd$`50%`, 0.45, tolerance = tol)
-  expect_equal(s_sd$sd, 0.11, tolerance = tol)
-  expect_equal(s_sd$`2.5%`, 0.29, tolerance = tol)
-  expect_equal(s_sd$`97.5%`, 0.71, tolerance = tol)
-
-  s_new <- as.data.frame(summary(fit, pars = "baseline_new"))
-  expect_equal(s_new$mean, -2.49, tolerance = tol)
-  expect_equal(s_new$sd, 0.49, tolerance = tol)
-  expect_equal(s_new$`2.5%`, -3.48, tolerance = tol)
-  expect_equal(s_new$`97.5%`, -1.52, tolerance = tol)
-})
-
-
-test_that("TSD5 smoking cessation - separate modelling", {
-  smknet <- set_agd_arm(smoking %>% filter(trtc == "No intervention"),
-                        studyn, trtc, r = r, n = n,
-                        allow_single_arm = TRUE)
-  fit <- baseline_synthesis(smknet,
-                            trt_effects = "random", ## should disable RE model when all single-arm
-                            prior_intercept = normal(scale = 100),
-                            prior_trt = normal(scale = 100),
-                            prior_het = normal(scale = 5),
-                            prior_intercept_sd = half_normal(2.5),
-                            iter = 10000)
-
-
-  tol <- 0.05
-
-  s_mean <- as.data.frame(summary(fit, pars = "baseline_mean"))
-  expect_equal(s_mean$mean, -2.59, tolerance = tol)
-  expect_equal(s_mean$sd, 0.16, tolerance = tol)
-  expect_equal(s_mean$`2.5%`, -2.94, tolerance = tol)
-  expect_equal(s_mean$`97.5%`, -2.30, tolerance = tol)
-
-  s_sd <- as.data.frame(summary(fit, pars = "baseline_sd"))
-  expect_equal(s_sd$`50%`, 0.54, tolerance = tol)
-  expect_equal(s_sd$sd, 0.16, tolerance = tol)
-  expect_equal(s_sd$`2.5%`, 0.32, tolerance = tol)
-  expect_equal(s_sd$`97.5%`, 0.93, tolerance = tol)
-
-  s_new <- as.data.frame(summary(fit, pars = "baseline_new"))
-  expect_equal(s_new$mean, -2.59, tolerance = tol)
-  expect_equal(s_new$sd, 0.60, tolerance = tol)
-  expect_equal(s_new$`2.5%`, -3.82, tolerance = tol)
-  expect_equal(s_new$`97.5%`, -1.41, tolerance = tol)
+test_that("con() prior_baseline error when there are no posterior draws", {
+  fit <- suppressWarnings(baseline_synthesis(disc_net, test_grad = TRUE))
+  expect_error(con("random", c("S2", "S3"), prior_baseline = fit), "No samples")
 })

@@ -18,7 +18,7 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 [![CRAN status](https://www.r-pkg.org/badges/version/multinma)](https://CRAN.R-project.org/package=multinma)
 [![R-universe](https://dmphillippo.r-universe.dev/badges/multinma)](https://dmphillippo.r-universe.dev)
-[![R-CMD-check](https://github.com/dmphillippo/multinma/workflows/R-CMD-check/badge.svg)](https://github.com/dmphillippo/multinma/actions)
+[![R-CMD-check](https://github.com/dmphillippo/multinma/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/dmphillippo/multinma/actions)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3904454.svg)](https://doi.org/10.5281/zenodo.3904454)
 <!-- badges: end -->
 
@@ -61,6 +61,8 @@ Multilevel network meta-regression is set out in the following methods papers:
 
 > Phillippo, D. M. et al. (2026). "Multilevel network meta-regression for general likelihoods: synthesis of individual and aggregate data with applications to survival analysis". _Journal of the Royal Statistical Society: Series A (Statistics in Society)_, 189(3):1856-1875. doi: [10.1093/jrsssa/qnaf169](https://doi.org/10.1093/jrsssa/qnaf169).
 
+> Perren, S. J. et al. (2026). "Bridging disconnected networks and single-arm studies with multilevel network meta-regression (ML-NMR-B)". _arXiv_:2612.04089 [stat.ME] doi: [10.48550/arXiv.2612.04089](https://doi.org/10.48550/arXiv.2612.04089).
+
 ## Citing multinma
 The `multinma` package can be cited as follows:
 
@@ -73,5 +75,9 @@ When fitting ML-NMR models, please cite the methods paper:
 For ML-NMR models with time-to-event outcomes, please cite:
 
 > Phillippo, D. M. et al. (2026). "Multilevel network meta-regression for general likelihoods: synthesis of individual and aggregate data with applications to survival analysis". _Journal of the Royal Statistical Society: Series A (Statistics in Society)_, 189(3):1856-1875. doi: [10.1093/jrsssa/qnaf169](https://doi.org/10.1093/jrsssa/qnaf169).
+
+For ML-NMR with bridging (ML-NMR-B) of disconnected networks and single-arm studies, please cite:
+
+> Perren, S. J. et al. (2026). "Bridging disconnected networks and single-arm studies with multilevel network meta-regression (ML-NMR-B)". _arXiv_:2612.04089 [stat.ME] doi: [10.48550/arXiv.2612.04089](https://doi.org/10.48550/arXiv.2612.04089).
 
 ## References

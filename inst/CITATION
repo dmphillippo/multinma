@@ -28,3 +28,32 @@ bibentry(bibtype = "Article",
          number = 3,
          pages = "1189-1210",
          header = "When fitting ML-NMR models with IPD and AgD, please cite the methods paper:")
+
+bibentry(bibtype = "Article",
+         title = "Multilevel network meta-regression for general likelihoods: synthesis of individual and aggregate data with applications to survival analysis",
+         author = c(
+           person(c("David", "M."), "Phillippo"),
+           person("Sofia", "Dias"),
+           person(c("A.", "E."), "Ades"),
+           person(c("Nicky", "J."), "Welton")
+         ),
+         year = "2026",
+         doi = "10.1093/jrsssa/qnaf169",
+         journal = "Journal of the Royal Statistical Society: Series A (Statistics in Society)",
+         volume = 189,
+         number = 3,
+         pages = "1856-1875",
+         header = "For ML-NMR models with time-to-event outcomes, please cite:")
+
+bibentry(bibtype = "Misc",
+         title = "Bridging disconnected networks and single-arm studies with multilevel network meta-regression (ML-NMR-B)",
+         author = c(
+           person(c("Samuel", "J."), "Perren"),
+           person(c("Hugo", "Pedder")),
+           person(c("Nicky", "J."), "Welton"),
+           person(c("David", "M."), "Phillippo")
+         ),
+         year = "2026",
+         doi = "10.48550/arXiv.2612.04089",
+         eprint = "arXiv:2612.04089 [stat.ME]",
+         header = "For ML-NMR with bridging (ML-NMR-B) of disconnected networks and single-arm studies, please cite:")

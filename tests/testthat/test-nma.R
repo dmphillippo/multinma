@@ -591,12 +591,12 @@ test_that("con() argument checks", {
   expect_error(nma(disc_net, connect_baseline = con(type = "random",
                                                    studies = c("FIXTURE", "FEATURE"),
                                                    prior_baseline = letters)),
-               "`prior_baseline` must be a prior distribution, see ?priors", fixed = TRUE)
+               "`prior_baseline` must be a fitted baseline_synthesis() object or an nma_prior distribution.", fixed = TRUE)
 
   expect_error(nma(disc_net, connect_baseline = con(type = "random",
                                                    studies = c("FIXTURE", "FEATURE"),
                                                    prior_baseline = list(normal(0, 1)))),
-               "`prior_baseline` must be a prior distribution, see ?priors", fixed = TRUE)
+               "`prior_baseline` must be a fitted baseline_synthesis() object or an nma_prior distribution.", fixed = TRUE)
 
   expect_error(nma(disc_net, connect_baseline = con(type = "random",
                                                     studies = c("FIXTURE", "FEATURE"),

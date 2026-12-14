@@ -48,3 +48,37 @@ The prior distribution on the mean \eqn{m} is specified by the
 \code{prior_intercept} argument, and the prior for \eqn{\tau_\mu} by
 \code{prior_intercept_sd}.
 }
+\examples{
+## Smoking cessation baseline synthesis
+# Set up network of smoking cessation data
+head(smoking)
+
+smk_net <- set_agd_arm(smoking,
+                       study = studyn,
+                       trt = trtc,
+                       r = r,
+                       n = n,
+                       trt_ref = "No intervention")
+
+# Print details
+smk_net
+
+\donttest{
+# Fit baseline synthesis model on network reference treatment (placebo)
+baseline_synthesis(smknet,
+                   trt_effects = "random",
+                   prior_trt = normal(scale = 100),
+                   prior_het = normal(scale = 5),
+                   prior_intercept = normal(scale = 100),
+                   prior_intercept_sd = half_normal(2.5))
+
+# Change the treatment on which the baseline random effect is placed with baseline_trt
+baseline_synthesis(smknet,
+                   trt_effects = "random",
+                   baseline_trt = "Individual counselling",
+                   prior_trt = normal(scale = 100),
+                   prior_het = normal(scale = 5),
+                   prior_intercept = normal(scale = 100),
+                   prior_intercept_sd = half_normal(2.5))
+}
+}

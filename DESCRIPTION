@@ -1,6 +1,6 @@
 Package: multinma
 Title: Bayesian Network Meta-Analysis of Individual and Aggregate Data
-Version: 0.9.1.9004
+Version: 0.9.1.9006
 Authors@R: 
     c(person(given = c("David", "M."),
            family = "Phillippo",
@@ -12,6 +12,11 @@ Authors@R:
             role = "ctb",
             email = "samuel.perren@bristol.ac.uk",
             comment = c(ORCID = "0009-0005-1921-6957")),
+    person(given = "Maciej",
+           family = "Nasinski",
+           role = "ctb",
+           email = "nasinski.maciej@gmail.com",
+           comment = c(ORCID = "0000-0001-5236-8040")),
     person(given = "Niels",
             family = "Dunnewind",
             role = "ctb",
@@ -78,7 +83,8 @@ Suggests:
     pkgdown,
     splines2 (>= 0.5.0),
     flexsurv,
-    rstpm2
+    rstpm2,
+    MASS
 RdMacros: Rdpack
 URL: https://dmphillippo.github.io/multinma/, https://github.com/dmphillippo/multinma
 BugReports: https://github.com/dmphillippo/multinma/issues
