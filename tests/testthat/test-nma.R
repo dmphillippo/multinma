@@ -1002,32 +1002,54 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
 
   dat %>% with( table(trt,y) )
 
-  fit_ful <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat)
-  fit_1 <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat[   1:1000,])
-  fit_2 <- ordinal::clm(formula = y ~ trt + X2     , link = "logit", data = dat[1001:2000,])
-  # fit_2 <- ordinal::clm(formula = y ~ trt + X1+X2     , link = "logit", data = dat[1001:2000,])
+  # fit_ful <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat)
+  # fit_1 <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat[   1:1000,])
+  # fit_2 <- ordinal::clm(formula = y ~ trt + X2     , link = "logit", data = dat[1001:2000,])
 
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
-
-  est_ful <- coef(fit_ful)
+  est_ful <- c(`1|2` = -1.05229458353231, `2|3` = -0.107868131281823, `3|4` = 0.908286181697688,
+               trtB = 0.193691597287454, X1 = 0.296143577325516, X2 = -0.385529685840355)
   intercept_loc <- grepl("\\|", names(est_ful))
   est_ful[intercept_loc] <- -1 * est_ful[intercept_loc]
 
-  est_1 <- coef(fit_1)
+  est_1 <- c(`1|2` = -1.11670073379525, `2|3` = -0.125787174693268, `3|4` = 0.891800458029676,
+             trtB = 0.09942300574764, X1 = 0.401945463830184, X2 = -0.320081257721331)
   intercept_loc <- grepl("\\|", names(est_1))
   est_1[intercept_loc] <- -1 * est_1[intercept_loc]
 
-  est_2 <- coef(fit_2);
+  est_2 <- c(`1|2` = -0.994371817008288, `2|3` = -0.0999601668431268, `3|4` = 0.912356216559257,
+             trtB = 0.288071607406101, X2 = -0.419383528361256)
   intercept_loc <- grepl("\\|", names(est_2))
   est_2[intercept_loc] <- -1 * est_2[intercept_loc]
 
-  se_1 <- summary(fit_1)$coefficients[, "Std. Error"]
-  se_2 <- summary(fit_2)$coefficients[, "Std. Error"]
+  se_1 <- c(`1|2` = 0.0912341895893125, `2|3` = 0.0832635737285083, `3|4` = 0.0881799065188611,
+            trtB = 0.115079358346868, X1 = 0.0602901190396432, X2 = 0.0604832553214363)
+  se_2 <- c(`1|2` = 0.0919678176681448, `2|3` = 0.0858295338351933, `3|4` = 0.0908486067164735,
+            trtB = 0.114674694503476, X2 = 0.0590491964468008)
 
-  V_1 <- vcov(fit_1)
-  V_2 <- vcov(fit_2)
+  V_1 <- structure(c(0.00832367735001862, 0.00563954679791973, 0.0045957026072658,
+                     0.00596830978409845, -0.000310307625039308, 0.000472447066786631,
+                     0.00563954679791973, 0.00693282271004274, 0.00549226974959055,
+                     0.00601141491590757, 6.11936492834394e-05, 0.000170186038037943,
+                     0.0045957026072658, 0.00549226974959055, 0.00777569591367509,
+                     0.00616437415820627, 0.000438482977403262, -0.000168971786392973,
+                     0.00596830978409845, 0.00601141491590757, 0.00616437415820627,
+                     0.0132432587175268, 9.94344176361003e-05, 0.000320372556674244,
+                     -0.000310307625039308, 6.11936492834394e-05, 0.000438482977403262,
+                     9.94344176361003e-05, 0.00363489845381434, -0.000405763996434309,
+                     0.000472447066786631, 0.000170186038037943, -0.000168971786392973,
+                     0.000320372556674244, -0.000405763996434309, 0.00365822417427806
+  ), dim = c(6L, 6L), dimnames = list(c("1|2", "2|3", "3|4", "trtB",
+                                        "X1", "X2"), c("1|2", "2|3", "3|4", "trtB", "X1", "X2")))
+  V_2 <- structure(c(0.00845807948664113, 0.00612365262430343, 0.00509879608270073,
+                     0.00622114183897505, 0.000537168267543548, 0.00612365262430343,
+                     0.0073667088783666, 0.00596860070147842, 0.00644565439460334,
+                     0.000229195285961527, 0.00509879608270073, 0.00596860070147842,
+                     0.00825346934232448, 0.00677784743589353, -0.000240881955804244,
+                     0.00622114183897505, 0.00644565439460334, 0.00677784743589353,
+                     0.0131502855594656, 5.41684941806882e-05, 0.000537168267543548,
+                     0.000229195285961527, -0.000240881955804244, 5.41684941806882e-05,
+                     0.00348680760101288), dim = c(5L, 5L), dimnames = list(c("1|2",
+                                                                              "2|3", "3|4", "trtB", "X2"), c("1|2", "2|3", "3|4", "trtB", "X2")))
 
   reg_data <- reg_coef_ord %>%
     dplyr::mutate(estimate = c(NA,est_1,NA,est_2),
@@ -1081,10 +1103,6 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
   fit_ful <- lm( y ~ trt + X1 + X2 , data = dat)
   fit_1 <- lm( y ~ trt + X1 + X2, data = dat[1:1000,])
   fit_2 <- lm( y ~ trt + X2 , data = dat[1001:2000,])
-
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
 
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
@@ -1141,10 +1159,6 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
   fit_1 <- glm( y ~ trt + X1 + X2, family = binomial, data = dat[1:1000,])
   fit_2 <- glm( y ~ trt + X2, family = binomial, data = dat[1001:2000,])
 
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
-
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
   est_2 <- coef(fit_2)
@@ -1199,10 +1213,6 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
   fit_ful <- glm( y ~ trt + X1 + X2, family = binomial , data = dat)
   fit_1 <- glm( y ~ trt + X1 + X2, family = binomial, data = dat[1:1000,])
   fit_2 <- glm( y ~ trt + X2, family = binomial, data = dat[1001:2000,])
-
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
 
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
@@ -1259,10 +1269,6 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
   fit_ful <- glm( y ~ trt + X1 + X2, family = poisson(link = "log") , data = dat)
   fit_1 <- glm( y ~ trt + X1+X2, family = poisson(link = "log"), data = dat[1:1000,])
   fit_2 <- glm( y ~ trt + X2, family = poisson(link = "log"), data = dat[1001:2000,])
-
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
 
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
@@ -1322,10 +1328,6 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
   fit_1 <- survival::survreg(survival::Surv(eventtime, status) ~ trt + X1 + X2, dist = "weibull", data = dat[1:1000,])
   fit_2 <- survival::survreg(survival::Surv(eventtime, status) ~ trt + X2, dist = "weibull", data = dat[1001:2000,])
 
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
-
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
   est_2 <- coef(fit_2)
@@ -1384,10 +1386,6 @@ test_that("AgD_Reg - fit AgD-reg netwrok only", {
   fit_ful <- survival::coxph(survival::Surv(eventtime, status) ~ trt + X1 + X2, data = dat)
   fit_1 <- survival::coxph(survival::Surv(eventtime, status) ~ trt + X1 + X2, data = dat[1:1000,])
   fit_2 <- survival::coxph(survival::Surv(eventtime, status) ~ trt + X2, data = dat[1001:2000,])
-
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
 
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
@@ -1525,32 +1523,54 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
 
   dat %>% with( table(trt,y) )
 
-  fit_ful <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat)
-  fit_1 <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat[   1:1000,])
-  fit_2 <- ordinal::clm(formula = y ~ trt + X2     , link = "logit", data = dat[1001:2000,])
-  # fit_2 <- ordinal::clm(formula = y ~ trt + X1+X2     , link = "logit", data = dat[1001:2000,])
+  # fit_ful <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat)
+  # fit_1 <- ordinal::clm(formula = y ~ trt + X1 + X2, link = "logit", data = dat[   1:1000,])
+  # fit_2 <- ordinal::clm(formula = y ~ trt + X2     , link = "logit", data = dat[1001:2000,])
 
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
-
-  est_ful <- coef(fit_ful)
+  est_ful <- c(`1|2` = -0.985259514905525, `2|3` = 0.0355692624491168, `3|4` = 0.968886979844731,
+               trtB = 0.393305370418429, X1 = 0.349212045941664, X2 = -0.350388069340188)
   intercept_loc <- grepl("\\|", names(est_ful))
   est_ful[intercept_loc] <- -1 * est_ful[intercept_loc]
 
-  est_1 <- coef(fit_1)
+  est_1 <- c(`1|2` = -1.01228580182228, `2|3` = -0.0576990018051041, `3|4` = 0.948812602141335,
+             trtB = 0.16994576497728, X1 = 0.326063820704047, X2 = -0.338326616401918)
   intercept_loc <- grepl("\\|", names(est_1))
   est_1[intercept_loc] <- -1 * est_1[intercept_loc]
 
-  est_2 <- coef(fit_2);
+  est_2 <- c(`1|2` = -0.986300360753065, `2|3` = 0.0487208775931115, `3|4` = 0.912342370381758,
+             trtB = 0.532718347675045, X2 = -0.344063240884315)
   intercept_loc <- grepl("\\|", names(est_2))
   est_2[intercept_loc] <- -1 * est_2[intercept_loc]
 
-  se_1 <- summary(fit_1)$coefficients[, "Std. Error"]
-  se_2 <- summary(fit_2)$coefficients[, "Std. Error"]
+  se_1 <- c(`1|2` = 0.0904757244881004, `2|3` = 0.0844539518188331, `3|4` = 0.0897726841245857,
+            trtB = 0.114483271238202, X1 = 0.0592822116386026, X2 = 0.0586918517052642)
+  se_2 <- c(`1|2` = 0.093331437629286, `2|3` = 0.0869154740677952, `3|4` = 0.0916613241862725,
+            trtB = 0.115531146372113, X2 = 0.0585127698544596)
 
-  V_1 <- vcov(fit_1)
-  V_2 <- vcov(fit_2)
+  V_1 <- structure(c(0.00818585672164666, 0.00578840773702163, 0.00477754512677636,
+                     0.00602800050196435, -0.000352677836606146, 0.000394149639216018,
+                     0.00578840773702163, 0.00713246997781778, 0.00573676318635053,
+                     0.0062295206622698, -6.52776389108926e-05, 0.000101079372216506,
+                     0.00477754512677636, 0.00573676318635053, 0.00805913481493265,
+                     0.00639771423202647, 0.000297869586128034, -0.000260864275950505,
+                     0.00602800050196435, 0.0062295206622698, 0.00639771423202647,
+                     0.0131064193933998, 1.89673047549142e-05, 0.000136321096922618,
+                     -0.000352677836606146, -6.52776389108926e-05, 0.000297869586128034,
+                     1.89673047549142e-05, 0.00351438061676407, -0.000430218793251831,
+                     0.000394149639216018, 0.000101079372216506, -0.000260864275950505,
+                     0.000136321096922618, -0.000430218793251831, 0.00344473345659272
+  ), dim = c(6L, 6L), dimnames = list(c("1|2", "2|3", "3|4", "trtB",
+                                        "X1", "X2"), c("1|2", "2|3", "3|4", "trtB", "X1", "X2")))
+  V_2 <- structure(c(0.0087107572499493, 0.00602446378322673, 0.00525299845760982,
+                     0.00617118869495913, 0.000123547972824468, 0.00602446378322673,
+                     0.00755429963242959, 0.00641329009560243, 0.0067051980549384,
+                     -0.000210980486857535, 0.00525299845760982, 0.00641329009560243,
+                     0.00840179835158094, 0.0071763000181158, -0.000514785444353765,
+                     0.00617118869495913, 0.0067051980549384, 0.0071763000181158,
+                     0.0133474457820546, -0.000431515439333048, 0.000123547972824468,
+                     -0.000210980486857535, -0.000514785444353765, -0.000431515439333048,
+                     0.00342374423604095), dim = c(5L, 5L), dimnames = list(c("1|2",
+                                                                              "2|3", "3|4", "trtB", "X2"), c("1|2", "2|3", "3|4", "trtB", "X2")))
 
   reg_data <- reg_coef_ord %>%
     dplyr::mutate(estimate = c(NA,est_1,NA,est_2),
@@ -1617,10 +1637,6 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
   fit_1 <- lm( y ~ trt + X1 + X2, data = dat[1:1000,])
   fit_2 <- lm( y ~ trt + X2 , data = dat[1001:2000,])
 
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
-
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
   est_2 <- coef(fit_2)
@@ -1685,10 +1701,6 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
   fit_1 <- glm( y ~ trt + X1 + X2, family = binomial, data = dat[1:1000,])
   fit_2 <- glm( y ~ trt + X2, family = binomial, data = dat[1001:2000,])
 
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
-
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
   est_2 <- coef(fit_2)
@@ -1750,10 +1762,6 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
   fit_ful <- glm( y ~ trt + X1 + X2, family = binomial , data = dat)
   fit_1 <- glm( y ~ trt + X1 + X2, family = binomial, data = dat[1:1000,])
   fit_2 <- glm( y ~ trt + X2, family = binomial, data = dat[1001:2000,])
-
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
 
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
@@ -1818,10 +1826,6 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
   fit_ful <- glm( y ~ trt + X1 + X2, family = poisson(link = "log") , data = dat)
   fit_1 <- glm( y ~ trt + X1+X2, family = poisson(link = "log"), data = dat[1:1000,])
   fit_2 <- glm( y ~ trt + X2, family = poisson(link = "log"), data = dat[1001:2000,])
-
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
 
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
@@ -1892,10 +1896,6 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
   fit_1 <- survival::survreg(survival::Surv(eventtime, status) ~ trt + X1 + X2, dist = "weibull", data = dat[1:1000,])
   fit_2 <- survival::survreg(survival::Surv(eventtime, status) ~ trt + X2, dist = "weibull", data = dat[1001:2000,])
 
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
-
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
   est_2 <- coef(fit_2)
@@ -1962,10 +1962,6 @@ test_that("AgD_Reg - fit AgD-reg & IPD network", {
   fit_ful <- survival::coxph(survival::Surv(eventtime, status) ~ trt + X1 + X2, data = dat)
   fit_1 <- survival::coxph(survival::Surv(eventtime, status) ~ trt + X1 + X2, data = dat[1:1000,])
   fit_2 <- survival::coxph(survival::Surv(eventtime, status) ~ trt + X2, data = dat[1001:2000,])
-
-  summary(fit_ful)
-  summary(fit_1)
-  summary(fit_2)
 
   est_ful <- coef(fit_ful)
   est_1 <- coef(fit_1)
