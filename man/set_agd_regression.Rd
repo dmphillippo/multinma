@@ -143,6 +143,12 @@ This reconstruction of the covariance matrix is currently available for all like
 }
 }
 
+\section{Preparing ordinal regression coefficients}{
+
+The package uses upper-tail parameterisation for the ordinal likelihood.
+When the reported coefficient estimates are from lower-tail models (e.g., \code{ordinal::clm()}), reverse the sign of all reported thresholds (intercepts) only.
+}
+
 \examples{
 # Simulate data
 set.seed(123)

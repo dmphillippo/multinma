@@ -1099,6 +1099,10 @@ set_agd_surv <- function(data,
 #'    This reconstruction of the covariance matrix is currently available for all likelihoods except "lognormal", "loglogistic", "gamma", and "gengamma".
 #'  }
 #'
+#' @section Preparing ordinal regression coefficients:
+#'  The package uses upper-tail parameterisation for the ordinal likelihood.
+#'  When the reported coefficient estimates are from lower-tail models (e.g., `ordinal::clm()`), reverse the sign of all reported thresholds (intercepts) only.
+#'
 #' @seealso [set_ipd()] for individual patient data, [set_agd_arm()] and
 #'   [set_agd_contrast()] for arm- and contrast-based aggregate data, and
 #'   [combine_network()] for combining several data sources in one network.
