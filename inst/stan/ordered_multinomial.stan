@@ -36,9 +36,8 @@ transformed data {
 #include /include/transformed_data_common.stan
 
   // -- AgD model (regression coefficients) --
-  vector [ no_agd_regression               ? ni_agd_regression:0] eta_red;
-  vector [ no_agd_regression               ? ni_agd_regression:0] mu_red;
-  vector [(no_agd_regression && link != 1) ? ni_agd_regression:0] agd_regression_OVB_w; // non-canonical link function weights
+  vector [no_agd_regression ? ni_agd_regression:0] eta_red;
+  vector [no_agd_regression ? ni_agd_regression:0] mu_red_1st_cat;
   array[no_agd_regression ? ns_agd_regression : 0] matrix[agd_regression_max_ncoef_inc, agd_regression_max_ncoef_omt] agd_regression_OVB_mat_omt; // (XI' XI)^{-1}XI' XO
   array[no_agd_regression ? ns_agd_regression : 0] matrix[agd_regression_max_ncoef_inc, agd_regression_max_nrow     ] agd_regression_OVB_mat_hat; // (XI' XI)^{-1} XI'
 
@@ -75,24 +74,19 @@ transformed data {
         eta_red[(c_x+1):(c_x+agd_regression_nx[i])] =
           X_agd_regression_int[(c_x+1):(c_x+agd_regression_nx[i]) ,XI_col_vec[(c_i+1):(c_i+agd_regression_ncoef_inc[i])]] *
           agd_regression_est[(c_c+1):(c_c+agd_regression_ncoef[i])][tmp_idx[1:tmp_idx_n]];
-          // agd_regression_est[(c_c+1):(c_c+agd_regression_ncoef[i])];
 
         if (link == 1){ // logit link
-          mu_red[(c_x+1):(c_x+agd_regression_nx[i])]  =  1 - inv_logit(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]);
+          mu_red_1st_cat[(c_x+1):(c_x+agd_regression_nx[i])]  =
+            inv_logit(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]);
 
         }else if (link == 2){ // probit link
-          mu_red[(c_x+1):(c_x+agd_regression_nx[i])]  =  1 - Phi(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]);
-
-          agd_regression_OVB_w[(c_x+1):(c_x+agd_regression_nx[i])] =
-            (exp(-0.5 * square(eta_red[(c_x+1):(c_x+agd_regression_nx[i])])) / sqrt(2 * pi())) ./  // std_normal_lpdf() is not vectorised
-            (mu_red[(c_x+1):(c_x+agd_regression_nx[i])].*(1-mu_red[(c_x+1):(c_x+agd_regression_nx[i])]));
+          mu_red_1st_cat[(c_x+1):(c_x+agd_regression_nx[i])]  =
+            Phi(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]);
 
         }else if (link == 3){ // cloglog link
-          mu_red[(c_x+1):(c_x+agd_regression_nx[i])]  =  1 - inv_cloglog(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]);
+          mu_red_1st_cat[(c_x+1):(c_x+agd_regression_nx[i])]  =
+            inv_cloglog(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]);
 
-          agd_regression_OVB_w[(c_x+1):(c_x+agd_regression_nx[i])] =
-            exp(mu_red[(c_x+1):(c_x+agd_regression_nx[i])]) ./
-            mu_red[(c_x+1):(c_x+agd_regression_nx[i])];
         }
       }
 
@@ -348,9 +342,10 @@ transformed parameters {
 
   // -- AgD model (regression coefficients) --
   vector [no_agd_regression ? ni_agd_regression:0] eta_ful;
-  vector [no_agd_regression ? ni_agd_regression:0] mu_ful;
   vector [no_agd_regression ? ni_agd_regression:0] lp_err; // linear predictor mismatch
-  vector [no_agd_regression ? ni_agd_regression:0] mu_err; // mu mismatch
+  vector [no_agd_regression ? ni_agd_regression:0] mu_red;
+  matrix [no_agd_regression ? ni_agd_regression : 0, ncat - 1] mu_err;
+  matrix [(no_agd_regression && link != 1) ? ni_agd_regression:0, ncat - 1] agd_regression_OVB_w; // non-canonical link function weights
 
   if (nc_agd_regression) {
 
@@ -379,42 +374,63 @@ transformed parameters {
 
           if (link == 1){ // logit link
 
-            mu_ful[(c_x+1):(c_x+agd_regression_nx[i])] =
-              1 - inv_logit(eta_ful[(c_x+1):(c_x+agd_regression_nx[i])]) ;
+            for (k in 1:(ncat - 1)){
 
-            mu_err[(c_x+1):(c_x+agd_regression_nx[i])] =
-              mu_red[ (c_x+1):(c_x+agd_regression_nx[i])] -
-              mu_ful[ (c_x+1):(c_x+agd_regression_nx[i])];
+              mu_red[(c_x+1):(c_x+agd_regression_nx[i])] =
+                inv_logit(eta_red[(c_x+1):(c_x+agd_regression_nx[i])] - cc[k]);
 
+              mu_err[(c_x+1):(c_x+agd_regression_nx[i]), k] =
+                mu_red[(c_x+1):(c_x+agd_regression_nx[i])] -
+                inv_logit(eta_ful[(c_x+1):(c_x+agd_regression_nx[i])] - cc[k]);
+            }
+
+            // Use the first category
             lp_err[(c_x+1):(c_x+agd_regression_nx[i])] =
               eta_red[(c_x+1):(c_x+agd_regression_nx[i])] -
-              logit(mu_red[(c_x+1):(c_x+agd_regression_nx[i])] - mu_err[(c_x+1):(c_x+agd_regression_nx[i])]);
+              logit(mu_red_1st_cat[(c_x+1):(c_x+agd_regression_nx[i])] - mu_err[(c_x+1):(c_x+agd_regression_nx[i]), 1]);
 
           }else if (link == 2){ // probit link
 
-            mu_ful[(c_x+1):(c_x+agd_regression_nx[i])] =
-              1 - Phi(eta_ful[(c_x+1):(c_x+agd_regression_nx[i])]) ;
+            for (k in 1:(ncat - 1)){
 
-            mu_err[(c_x+1):(c_x+agd_regression_nx[i])] =
-              mu_red[ (c_x+1):(c_x+agd_regression_nx[i])] -
-              mu_ful[ (c_x+1):(c_x+agd_regression_nx[i])];
+              mu_red[(c_x+1):(c_x+agd_regression_nx[i])] =
+                Phi(eta_red[(c_x+1):(c_x+agd_regression_nx[i])] - cc[k]);
 
+              mu_err[(c_x+1):(c_x+agd_regression_nx[i]), k] =
+                mu_red[(c_x+1):(c_x+agd_regression_nx[i])] -
+                Phi(eta_ful[(c_x+1):(c_x+agd_regression_nx[i])] - cc[k]);
+
+              agd_regression_OVB_w[(c_x+1):(c_x+agd_regression_nx[i]), k] =
+                (exp(-0.5 * square(eta_red[(c_x+1):(c_x+agd_regression_nx[i])])) / sqrt(2 * pi())) ./  // std_normal_lpdf() is not vectorised
+                (mu_red[(c_x+1):(c_x+agd_regression_nx[i])].*(1-mu_red[(c_x+1):(c_x+agd_regression_nx[i])]));
+            }
+
+            // Use the first category
             lp_err[(c_x+1):(c_x+agd_regression_nx[i])] =
               eta_red[(c_x+1):(c_x+agd_regression_nx[i])] -
-              inv_Phi(mu_red[(c_x+1):(c_x+agd_regression_nx[i])] - mu_err[(c_x+1):(c_x+agd_regression_nx[i])]);
+              inv_Phi(mu_red_1st_cat[(c_x+1):(c_x+agd_regression_nx[i])] - mu_err[(c_x+1):(c_x+agd_regression_nx[i]), 1]);
 
           }else if (link == 3){ // cloglog link
 
-            mu_ful[(c_x+1):(c_x+agd_regression_nx[i])] =
-              1 - inv_cloglog(eta_ful[(c_x+1):(c_x+agd_regression_nx[i])]) ;
+            for (k in 1:(ncat - 1)){
 
-            mu_err[(c_x+1):(c_x+agd_regression_nx[i])] =
-              mu_red[ (c_x+1):(c_x+agd_regression_nx[i])] -
-              mu_ful[ (c_x+1):(c_x+agd_regression_nx[i])];
+              mu_red[(c_x+1):(c_x+agd_regression_nx[i])] =
+                inv_cloglog(eta_red[(c_x+1):(c_x+agd_regression_nx[i])] - cc[k]) ;
 
+              mu_err[(c_x+1):(c_x+agd_regression_nx[i]), k] =
+                mu_red[ (c_x+1):(c_x+agd_regression_nx[i])] -
+                inv_cloglog(eta_ful[(c_x+1):(c_x+agd_regression_nx[i])] - cc[k]) ;
+
+              agd_regression_OVB_w[(c_x+1):(c_x+agd_regression_nx[i]), k] =
+                exp(eta_red[(c_x+1):(c_x+agd_regression_nx[i])]) ./
+                mu_red[(c_x+1):(c_x+agd_regression_nx[i])];
+            }
+
+            // Use the first category
             lp_err[(c_x+1):(c_x+agd_regression_nx[i])] =
               eta_red[(c_x+1):(c_x+agd_regression_nx[i])] -
-              log(-log1m(mu_red[(c_x+1):(c_x+agd_regression_nx[i])] - mu_err[(c_x+1):(c_x+agd_regression_nx[i])]));
+              log(-log1m(mu_red_1st_cat[(c_x+1):(c_x+agd_regression_nx[i])] - mu_err[(c_x+1):(c_x+agd_regression_nx[i]), 1]));
+
           }
 
           eta_agd_regression[(c_c+1):(c_c+agd_regression_ncoef[i])] =
@@ -424,10 +440,10 @@ transformed parameters {
             allbeta[XO_col_vec[(c_o+1):(c_o+agd_regression_ncoef_omt[i])]] +
             block(agd_regression_OVB_mat_hat[i]  , 1, 1,agd_regression_ncoef_inc[i] ,agd_regression_nx[i] ) *
             lp_err[(c_x+1):(c_x+agd_regression_nx[i])]
-          )[agd_regression_est_map_cc[(c_c+1):(c_c+agd_regression_ncoef[i])]] + X_agd_regression_cc[(c_c+1):(c_c+agd_regression_ncoef[i]), ] * cc;
+          )[agd_regression_est_map_cc[(c_c+1):(c_c+agd_regression_ncoef[i])]] - X_agd_regression_cc[(c_c+1):(c_c+agd_regression_ncoef[i]), ] * cc;
 
         } else {
-          eta_agd_regression[ (c_c+1):(c_c+agd_regression_ncoef[i]) ] = X_agd_regression_no_QR[(c_c+1):(c_c+agd_regression_ncoef[i]), ] * allbeta +
+          eta_agd_regression[ (c_c+1):(c_c+agd_regression_ncoef[i]) ] = X_agd_regression_no_QR[(c_c+1):(c_c+agd_regression_ncoef[i]), ] * allbeta -
                                                                         X_agd_regression_cc[(c_c+1):(c_c+agd_regression_ncoef[i]), ] * cc;
 
           // Add class effects contribution to the linear predictor
@@ -446,7 +462,7 @@ transformed parameters {
         c_x += agd_regression_nx[i];
       }
     }else{
-      eta_agd_regression = X_agd_regression * beta_tilde + X_agd_regression_cc * cc ;
+      eta_agd_regression = X_agd_regression * beta_tilde - X_agd_regression_cc * cc ;
 
       // Add class effects contribution to the linear predictor
       if (class_effects) {
@@ -490,17 +506,18 @@ model {
 
           if (link == 1){ // logit link (canonical link function)
 
-          (
-            ((X_agd_regression_int[(c_x+1):(c_x+agd_regression_nx[i]) , XI_col_vec[(c_i+1):(c_i+agd_regression_ncoef_inc[i])]])' *
-            mu_err[(c_x+1):(c_x+agd_regression_nx[i])]) / agd_regression_nx[i]
-            ) ~ normal( 0 , 0.01) ;
+            for (k in 1:(ncat - 1)){
+              (((X_agd_regression_int[(c_x+1):(c_x+agd_regression_nx[i]) , XI_col_vec[(c_i+1):(c_i+agd_regression_ncoef_inc[i])]])' *
+              mu_err[(c_x+1):(c_x+agd_regression_nx[i]), k]) / agd_regression_nx[i]) ~ normal( 0 , 0.01) ;
+            }
 
           } else { // (non-canonical link function)
 
-            (
-              ((X_agd_regression_int[(c_x+1):(c_x+agd_regression_nx[i]) , XI_col_vec[(c_i+1):(c_i+agd_regression_ncoef_inc[i])]])' *
-              (mu_err[(c_x+1):(c_x+agd_regression_nx[i])] .* agd_regression_OVB_w[(c_x+1):(c_x+agd_regression_nx[i])])) / agd_regression_nx[i]
+            for (k in 1:(ncat - 1)){
+              (((X_agd_regression_int[(c_x+1):(c_x+agd_regression_nx[i]) , XI_col_vec[(c_i+1):(c_i+agd_regression_ncoef_inc[i])]])' *
+                (mu_err[(c_x+1):(c_x+agd_regression_nx[i]), k] .* agd_regression_OVB_w[(c_x+1):(c_x+agd_regression_nx[i]), k])) / agd_regression_nx[i]
               ) ~ normal( 0 , 0.01) ;
+            }
 
           }
       }
