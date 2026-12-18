@@ -225,50 +225,50 @@ pso_fit
 #> 
 #>                                         mean se_mean   sd     2.5%      25%
 #> beta[durnpso]                           0.04    0.00 0.06    -0.08     0.00
-#> beta[prevsys]                          -0.14    0.00 0.16    -0.46    -0.24
-#> beta[bsa]                              -0.06    0.01 0.43    -0.94    -0.35
+#> beta[prevsys]                          -0.14    0.00 0.16    -0.44    -0.24
+#> beta[bsa]                              -0.07    0.01 0.44    -0.96    -0.36
 #> beta[weight]                            0.04    0.00 0.03    -0.02     0.02
-#> beta[psa]                              -0.08    0.00 0.17    -0.42    -0.19
-#> beta[durnpso:.trtclassTNFa blocker]    -0.03    0.00 0.07    -0.18    -0.08
-#> beta[durnpso:.trtclassIL blocker]      -0.01    0.00 0.07    -0.15    -0.05
-#> beta[prevsys:.trtclassTNFa blocker]     0.19    0.00 0.19    -0.20     0.06
-#> beta[prevsys:.trtclassIL blocker]       0.06    0.00 0.18    -0.28    -0.06
-#> beta[bsa:.trtclassTNFa blocker]         0.05    0.01 0.51    -0.90    -0.30
-#> beta[bsa:.trtclassIL blocker]           0.29    0.01 0.46    -0.60    -0.03
+#> beta[psa]                              -0.08    0.00 0.17    -0.41    -0.19
+#> beta[durnpso:.trtclassTNFa blocker]    -0.03    0.00 0.07    -0.17    -0.08
+#> beta[durnpso:.trtclassIL blocker]      -0.01    0.00 0.07    -0.14    -0.06
+#> beta[prevsys:.trtclassTNFa blocker]     0.19    0.00 0.19    -0.18     0.07
+#> beta[prevsys:.trtclassIL blocker]       0.07    0.00 0.18    -0.29    -0.06
+#> beta[bsa:.trtclassTNFa blocker]         0.05    0.01 0.51    -0.93    -0.30
+#> beta[bsa:.trtclassIL blocker]           0.30    0.01 0.48    -0.62    -0.04
 #> beta[weight:.trtclassTNFa blocker]     -0.17    0.00 0.04    -0.24    -0.19
 #> beta[weight:.trtclassIL blocker]       -0.10    0.00 0.03    -0.16    -0.12
-#> beta[psa:.trtclassTNFa blocker]        -0.06    0.00 0.21    -0.45    -0.20
+#> beta[psa:.trtclassTNFa blocker]        -0.05    0.00 0.21    -0.45    -0.20
 #> beta[psa:.trtclassIL blocker]           0.01    0.00 0.19    -0.35    -0.12
 #> d[ETN]                                  1.55    0.00 0.08     1.40     1.50
-#> d[IXE_Q2W]                              2.96    0.00 0.09     2.78     2.90
+#> d[IXE_Q2W]                              2.95    0.00 0.09     2.79     2.89
 #> d[IXE_Q4W]                              2.54    0.00 0.08     2.38     2.49
-#> d[SEC_150]                              2.15    0.00 0.12     1.92     2.07
+#> d[SEC_150]                              2.14    0.00 0.12     1.92     2.07
 #> d[SEC_300]                              2.45    0.00 0.12     2.22     2.37
-#> lp__                                -1576.45    0.09 3.54 -1584.25 -1578.66
+#> lp__                                -1576.36    0.09 3.42 -1584.07 -1578.45
 #>                                          50%      75%    97.5% n_eff Rhat
-#> beta[durnpso]                           0.04     0.08     0.16  6375    1
-#> beta[prevsys]                          -0.13    -0.03     0.18  6657    1
-#> beta[bsa]                              -0.05     0.23     0.75  5154    1
-#> beta[weight]                            0.04     0.06     0.10  6454    1
-#> beta[psa]                              -0.08     0.04     0.25  7408    1
-#> beta[durnpso:.trtclassTNFa blocker]    -0.03     0.02     0.12  6510    1
-#> beta[durnpso:.trtclassIL blocker]      -0.01     0.03     0.12  6869    1
-#> beta[prevsys:.trtclassTNFa blocker]     0.19     0.32     0.56  7233    1
-#> beta[prevsys:.trtclassIL blocker]       0.06     0.18     0.41  7621    1
-#> beta[bsa:.trtclassTNFa blocker]         0.03     0.37     1.09  5499    1
-#> beta[bsa:.trtclassIL blocker]           0.28     0.60     1.22  6589    1
-#> beta[weight:.trtclassTNFa blocker]     -0.17    -0.14    -0.10  6843    1
-#> beta[weight:.trtclassIL blocker]       -0.10    -0.08    -0.03  7938    1
-#> beta[psa:.trtclassTNFa blocker]        -0.06     0.08     0.35  7056    1
-#> beta[psa:.trtclassIL blocker]           0.01     0.14     0.39  8636    1
-#> d[ETN]                                  1.55     1.61     1.71  3965    1
-#> d[IXE_Q2W]                              2.95     3.01     3.12  5299    1
-#> d[IXE_Q4W]                              2.54     2.60     2.70  5456    1
-#> d[SEC_150]                              2.15     2.23     2.37  4911    1
-#> d[SEC_300]                              2.45     2.53     2.69  5080    1
-#> lp__                                -1576.16 -1573.90 -1570.37  1619    1
+#> beta[durnpso]                           0.04     0.08     0.16  5369    1
+#> beta[prevsys]                          -0.14    -0.03     0.19  5623    1
+#> beta[bsa]                              -0.07     0.23     0.77  5435    1
+#> beta[weight]                            0.04     0.06     0.10  5584    1
+#> beta[psa]                              -0.08     0.04     0.25  6130    1
+#> beta[durnpso:.trtclassTNFa blocker]    -0.03     0.02     0.11  6104    1
+#> beta[durnpso:.trtclassIL blocker]      -0.01     0.03     0.12  6628    1
+#> beta[prevsys:.trtclassTNFa blocker]     0.19     0.31     0.55  6186    1
+#> beta[prevsys:.trtclassIL blocker]       0.07     0.18     0.41  6579    1
+#> beta[bsa:.trtclassTNFa blocker]         0.06     0.39     1.07  5694    1
+#> beta[bsa:.trtclassIL blocker]           0.28     0.63     1.25  7019    1
+#> beta[weight:.trtclassTNFa blocker]     -0.17    -0.14    -0.10  6101    1
+#> beta[weight:.trtclassIL blocker]       -0.10    -0.08    -0.04  6527    1
+#> beta[psa:.trtclassTNFa blocker]        -0.06     0.09     0.36  5963    1
+#> beta[psa:.trtclassIL blocker]           0.01     0.13     0.37  7303    1
+#> d[ETN]                                  1.55     1.60     1.71  4422    1
+#> d[IXE_Q2W]                              2.95     3.01     3.12  5488    1
+#> d[IXE_Q4W]                              2.54     2.60     2.70  5691    1
+#> d[SEC_150]                              2.14     2.22     2.37  4504    1
+#> d[SEC_300]                              2.45     2.53     2.68  5116    1
+#> lp__                                -1576.08 -1573.90 -1570.56  1516    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:56:40 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 15:49:33 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

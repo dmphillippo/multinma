@@ -59,9 +59,9 @@ if (!exists("smk_fit_RE")) example("example_smk_re", run.donttest = TRUE)
 #>                pD: 27
 #>               DIC: 294.2
 (smk_dic_RE <- dic(smk_fit_RE))   # substantially better fit
-#> Residual deviance: 54.5 (on 50 data points)
+#> Residual deviance: 54.3 (on 50 data points)
 #>                pD: 44
-#>               DIC: 98.5
+#>               DIC: 98.3
 
 # Plot residual deviance contributions under RE model
 plot(smk_dic_RE)
@@ -76,13 +76,13 @@ if (!exists("smk_fit_RE_UME")) example("example_smk_ume", run.donttest = TRUE)
 # \donttest{
 # Compare DIC
 smk_dic_RE
-#> Residual deviance: 54.5 (on 50 data points)
+#> Residual deviance: 54.3 (on 50 data points)
 #>                pD: 44
-#>               DIC: 98.5
+#>               DIC: 98.3
 (smk_dic_RE_UME <- dic(smk_fit_RE_UME))  # no difference in fit
-#> Residual deviance: 53.2 (on 50 data points)
-#>                pD: 44.5
-#>               DIC: 97.6
+#> Residual deviance: 53.7 (on 50 data points)
+#>                pD: 45.1
+#>               DIC: 98.8
 
 # Compare residual deviance contributions
 plot(smk_dic_RE, smk_dic_RE_UME, show_uncertainty = FALSE)

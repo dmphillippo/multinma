@@ -202,15 +202,15 @@ method:</p>
 <span><span class="co">#&gt; post-warmup draws per chain=1000, total post-warmup draws=4000.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                   mean se_mean   sd      2.5%       25%       50%       75%     97.5% n_eff</span></span>
-<span><span class="co">#&gt; d[Acc t-PA]      -0.18    0.00 0.04     -0.26     -0.20     -0.18     -0.15     -0.09  2973</span></span>
-<span><span class="co">#&gt; d[ASPAC]          0.02    0.00 0.04     -0.06     -0.01      0.02      0.04      0.09  5057</span></span>
-<span><span class="co">#&gt; d[PTCA]          -0.47    0.00 0.10     -0.67     -0.54     -0.47     -0.41     -0.28  4343</span></span>
-<span><span class="co">#&gt; d[r-PA]          -0.12    0.00 0.06     -0.24     -0.16     -0.12     -0.08      0.00  3952</span></span>
-<span><span class="co">#&gt; d[SK + t-PA]     -0.05    0.00 0.05     -0.14     -0.08     -0.05     -0.02      0.04  5021</span></span>
-<span><span class="co">#&gt; d[t-PA]           0.00    0.00 0.03     -0.06     -0.02      0.00      0.02      0.06  4563</span></span>
-<span><span class="co">#&gt; d[TNK]           -0.17    0.00 0.08     -0.32     -0.22     -0.17     -0.12     -0.02  3848</span></span>
-<span><span class="co">#&gt; d[UK]            -0.20    0.00 0.22     -0.63     -0.35     -0.20     -0.06      0.23  4419</span></span>
-<span><span class="co">#&gt; lp__         -43042.60    0.14 5.38 -43053.79 -43046.08 -43042.37 -43038.80 -43032.85  1568</span></span>
+<span><span class="co">#&gt; d[Acc t-PA]      -0.18    0.00 0.04     -0.27     -0.21     -0.18     -0.15     -0.09  2800</span></span>
+<span><span class="co">#&gt; d[ASPAC]          0.02    0.00 0.04     -0.06     -0.01      0.01      0.04      0.09  6240</span></span>
+<span><span class="co">#&gt; d[PTCA]          -0.48    0.00 0.10     -0.67     -0.54     -0.48     -0.41     -0.28  4577</span></span>
+<span><span class="co">#&gt; d[r-PA]          -0.12    0.00 0.06     -0.25     -0.16     -0.12     -0.08     -0.01  3602</span></span>
+<span><span class="co">#&gt; d[SK + t-PA]     -0.05    0.00 0.05     -0.14     -0.08     -0.05     -0.02      0.04  5683</span></span>
+<span><span class="co">#&gt; d[t-PA]           0.00    0.00 0.03     -0.06     -0.02      0.00      0.02      0.06  4984</span></span>
+<span><span class="co">#&gt; d[TNK]           -0.17    0.00 0.08     -0.32     -0.22     -0.17     -0.12     -0.02  4037</span></span>
+<span><span class="co">#&gt; d[UK]            -0.21    0.00 0.22     -0.63     -0.37     -0.21     -0.06      0.23  4786</span></span>
+<span><span class="co">#&gt; lp__         -43042.89    0.13 5.32 -43053.75 -43046.38 -43042.60 -43039.14 -43033.25  1693</span></span>
 <span><span class="co">#&gt;              Rhat</span></span>
 <span><span class="co">#&gt; d[Acc t-PA]     1</span></span>
 <span><span class="co">#&gt; d[ASPAC]        1</span></span>
@@ -222,7 +222,7 @@ method:</p>
 <span><span class="co">#&gt; d[UK]           1</span></span>
 <span><span class="co">#&gt; lp__            1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:29:55 2026.</span></span>
+<span><span class="co">#&gt; Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:26:37 2026.</span></span>
 <span><span class="co">#&gt; For each parameter, n_eff is a crude measure of effective sample size,</span></span>
 <span><span class="co">#&gt; and Rhat is the potential scale reduction factor on split chains (at </span></span>
 <span><span class="co">#&gt; convergence, Rhat=1).</span></span></code></pre></div>
@@ -239,9 +239,9 @@ the <code><a href="../reference/plot_prior_posterior.html">plot_prior_posterior(
 <p>Model fit can be checked using the <code><a href="../reference/dic.html">dic()</a></code> function</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">dic_consistency</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dic.html">dic</a></span><span class="op">(</span><span class="va">thrombo_fit</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Residual deviance: 105.4<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 58.2</span></span>
-<span><span class="co">#&gt;               DIC: 163.5</span></span></code></pre></div>
+<span><span class="co">#&gt; Residual deviance: 105.9<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 58.8</span></span>
+<span><span class="co">#&gt;               DIC: 164.7</span></span></code></pre></div>
 <p>and the residual deviance contributions examined with the
 corresponding <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
@@ -285,54 +285,54 @@ assess the consistency assumption. Again, we use the function
 <span><span class="co">#&gt; post-warmup draws per chain=1000, total post-warmup draws=4000.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;                            mean se_mean   sd      2.5%       25%       50%       75%     97.5%</span></span>
-<span><span class="co">#&gt; d[Acc t-PA vs. SK]        -0.16    0.00 0.05     -0.25     -0.19     -0.16     -0.12     -0.07</span></span>
+<span><span class="co">#&gt; d[Acc t-PA vs. SK]        -0.16    0.00 0.05     -0.26     -0.19     -0.16     -0.12     -0.06</span></span>
 <span><span class="co">#&gt; d[ASPAC vs. SK]            0.01    0.00 0.04     -0.07     -0.02      0.01      0.03      0.08</span></span>
-<span><span class="co">#&gt; d[PTCA vs. SK]            -0.67    0.00 0.18     -1.03     -0.79     -0.67     -0.54     -0.31</span></span>
-<span><span class="co">#&gt; d[r-PA vs. SK]            -0.06    0.00 0.09     -0.24     -0.12     -0.06      0.00      0.11</span></span>
-<span><span class="co">#&gt; d[SK + t-PA vs. SK]       -0.04    0.00 0.05     -0.14     -0.08     -0.04     -0.01      0.05</span></span>
+<span><span class="co">#&gt; d[PTCA vs. SK]            -0.66    0.00 0.19     -1.04     -0.79     -0.66     -0.54     -0.31</span></span>
+<span><span class="co">#&gt; d[r-PA vs. SK]            -0.06    0.00 0.09     -0.23     -0.12     -0.06      0.00      0.11</span></span>
+<span><span class="co">#&gt; d[SK + t-PA vs. SK]       -0.04    0.00 0.05     -0.13     -0.08     -0.04     -0.01      0.05</span></span>
 <span><span class="co">#&gt; d[t-PA vs. SK]             0.00    0.00 0.03     -0.06     -0.02      0.00      0.02      0.06</span></span>
-<span><span class="co">#&gt; d[UK vs. SK]              -0.36    0.01 0.52     -1.42     -0.70     -0.36     -0.01      0.64</span></span>
-<span><span class="co">#&gt; d[ASPAC vs. Acc t-PA]      1.41    0.01 0.42      0.63      1.12      1.39      1.68      2.27</span></span>
-<span><span class="co">#&gt; d[PTCA vs. Acc t-PA]      -0.21    0.00 0.12     -0.45     -0.29     -0.21     -0.14      0.01</span></span>
-<span><span class="co">#&gt; d[r-PA vs. Acc t-PA]       0.02    0.00 0.07     -0.11     -0.03      0.02      0.06      0.15</span></span>
-<span><span class="co">#&gt; d[TNK vs. Acc t-PA]        0.00    0.00 0.07     -0.13     -0.04      0.00      0.05      0.13</span></span>
-<span><span class="co">#&gt; d[UK vs. Acc t-PA]         0.14    0.01 0.36     -0.55     -0.11      0.13      0.38      0.88</span></span>
-<span><span class="co">#&gt; d[t-PA vs. ASPAC]          0.29    0.01 0.35     -0.40      0.04      0.29      0.52      0.98</span></span>
-<span><span class="co">#&gt; d[t-PA vs. PTCA]           0.53    0.01 0.41     -0.27      0.25      0.53      0.81      1.35</span></span>
-<span><span class="co">#&gt; d[UK vs. t-PA]            -0.30    0.00 0.35     -0.99     -0.53     -0.29     -0.06      0.37</span></span>
-<span><span class="co">#&gt; lp__                  -43039.87    0.14 5.66 -43051.88 -43043.51 -43039.50 -43035.91 -43029.67</span></span>
+<span><span class="co">#&gt; d[UK vs. SK]              -0.38    0.01 0.52     -1.41     -0.73     -0.38     -0.02      0.63</span></span>
+<span><span class="co">#&gt; d[ASPAC vs. Acc t-PA]      1.40    0.01 0.41      0.64      1.12      1.39      1.67      2.26</span></span>
+<span><span class="co">#&gt; d[PTCA vs. Acc t-PA]      -0.22    0.00 0.12     -0.45     -0.30     -0.22     -0.14      0.02</span></span>
+<span><span class="co">#&gt; d[r-PA vs. Acc t-PA]       0.02    0.00 0.07     -0.11     -0.02      0.02      0.06      0.15</span></span>
+<span><span class="co">#&gt; d[TNK vs. Acc t-PA]        0.00    0.00 0.06     -0.12     -0.04      0.00      0.05      0.13</span></span>
+<span><span class="co">#&gt; d[UK vs. Acc t-PA]         0.14    0.01 0.36     -0.55     -0.09      0.14      0.38      0.86</span></span>
+<span><span class="co">#&gt; d[t-PA vs. ASPAC]          0.30    0.01 0.36     -0.40      0.06      0.30      0.53      1.01</span></span>
+<span><span class="co">#&gt; d[t-PA vs. PTCA]           0.54    0.01 0.42     -0.28      0.26      0.53      0.81      1.41</span></span>
+<span><span class="co">#&gt; d[UK vs. t-PA]            -0.30    0.00 0.34     -0.97     -0.53     -0.30     -0.07      0.36</span></span>
+<span><span class="co">#&gt; lp__                  -43039.79    0.16 5.87 -43052.42 -43043.50 -43039.44 -43035.58 -43029.47</span></span>
 <span><span class="co">#&gt;                       n_eff Rhat</span></span>
-<span><span class="co">#&gt; d[Acc t-PA vs. SK]     5646    1</span></span>
-<span><span class="co">#&gt; d[ASPAC vs. SK]        5116    1</span></span>
-<span><span class="co">#&gt; d[PTCA vs. SK]         4621    1</span></span>
-<span><span class="co">#&gt; d[r-PA vs. SK]         4796    1</span></span>
-<span><span class="co">#&gt; d[SK + t-PA vs. SK]    4964    1</span></span>
-<span><span class="co">#&gt; d[t-PA vs. SK]         4982    1</span></span>
-<span><span class="co">#&gt; d[UK vs. SK]           4956    1</span></span>
-<span><span class="co">#&gt; d[ASPAC vs. Acc t-PA]  3438    1</span></span>
-<span><span class="co">#&gt; d[PTCA vs. Acc t-PA]   4924    1</span></span>
-<span><span class="co">#&gt; d[r-PA vs. Acc t-PA]   5423    1</span></span>
-<span><span class="co">#&gt; d[TNK vs. Acc t-PA]    5493    1</span></span>
-<span><span class="co">#&gt; d[UK vs. Acc t-PA]     4331    1</span></span>
-<span><span class="co">#&gt; d[t-PA vs. ASPAC]      3748    1</span></span>
-<span><span class="co">#&gt; d[t-PA vs. PTCA]       3862    1</span></span>
-<span><span class="co">#&gt; d[UK vs. t-PA]         5175    1</span></span>
-<span><span class="co">#&gt; lp__                   1711    1</span></span>
+<span><span class="co">#&gt; d[Acc t-PA vs. SK]     6019    1</span></span>
+<span><span class="co">#&gt; d[ASPAC vs. SK]        5280    1</span></span>
+<span><span class="co">#&gt; d[PTCA vs. SK]         5673    1</span></span>
+<span><span class="co">#&gt; d[r-PA vs. SK]         6231    1</span></span>
+<span><span class="co">#&gt; d[SK + t-PA vs. SK]    4918    1</span></span>
+<span><span class="co">#&gt; d[t-PA vs. SK]         4661    1</span></span>
+<span><span class="co">#&gt; d[UK vs. SK]           6069    1</span></span>
+<span><span class="co">#&gt; d[ASPAC vs. Acc t-PA]  3852    1</span></span>
+<span><span class="co">#&gt; d[PTCA vs. Acc t-PA]   4883    1</span></span>
+<span><span class="co">#&gt; d[r-PA vs. Acc t-PA]   5910    1</span></span>
+<span><span class="co">#&gt; d[TNK vs. Acc t-PA]    6662    1</span></span>
+<span><span class="co">#&gt; d[UK vs. Acc t-PA]     4880    1</span></span>
+<span><span class="co">#&gt; d[t-PA vs. ASPAC]      4060    1</span></span>
+<span><span class="co">#&gt; d[t-PA vs. PTCA]       3867    1</span></span>
+<span><span class="co">#&gt; d[UK vs. t-PA]         5254    1</span></span>
+<span><span class="co">#&gt; lp__                   1405    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:30:04 2026.</span></span>
+<span><span class="co">#&gt; Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:26:49 2026.</span></span>
 <span><span class="co">#&gt; For each parameter, n_eff is a crude measure of effective sample size,</span></span>
 <span><span class="co">#&gt; and Rhat is the potential scale reduction factor on split chains (at </span></span>
 <span><span class="co">#&gt; convergence, Rhat=1).</span></span></code></pre></div>
 <p>Comparing the model fit statistics</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dic_consistency</span></span>
-<span><span class="co">#&gt; Residual deviance: 105.4<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 58.2</span></span>
-<span><span class="co">#&gt;               DIC: 163.5</span></span>
+<span><span class="co">#&gt; Residual deviance: 105.9<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 58.8</span></span>
+<span><span class="co">#&gt;               DIC: 164.7</span></span>
 <span><span class="op">(</span><span class="va">dic_ume</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dic.html">dic</a></span><span class="op">(</span><span class="va">thrombo_fit_ume</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Residual deviance: 99.9<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 66.2</span></span>
-<span><span class="co">#&gt;               DIC: 166.1</span></span></code></pre></div>
+<span><span class="co">#&gt; Residual deviance: 99.7<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 66</span></span>
+<span><span class="co">#&gt;               DIC: 165.7</span></span></code></pre></div>
 <p>Whilst the UME model fits the data better, having a lower residual
 deviance, the additional parameters in the UME model mean that the DIC
 is very similar between both models. However, it is also important to
@@ -416,198 +416,198 @@ under the consistency model would also be displayed.)</p>
 <span><span class="co">#&gt; <span style="color: #555555;">----------------------------------------------------</span> <span style="font-weight: bold;">Node-split Acc t-PA vs. SK</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net -0.18 0.04 -0.27 -0.21 -0.18 -0.15 -0.09     2460     2738 1.00</span></span>
-<span><span class="co">#&gt; d_dir -0.16 0.05 -0.25 -0.19 -0.16 -0.12 -0.07     4057     3623 1.00</span></span>
-<span><span class="co">#&gt; d_ind -0.25 0.09 -0.43 -0.31 -0.25 -0.18 -0.06      614      917 1.01</span></span>
-<span><span class="co">#&gt; omega  0.09 0.11 -0.12  0.02  0.09  0.16  0.30      644     1237 1.01</span></span>
+<span><span class="co">#&gt; d_net -0.18 0.04 -0.26 -0.21 -0.18 -0.15 -0.09     2899     3104    1</span></span>
+<span><span class="co">#&gt; d_dir -0.16 0.05 -0.25 -0.19 -0.16 -0.13 -0.07     3538     3569    1</span></span>
+<span><span class="co">#&gt; d_ind -0.25 0.09 -0.43 -0.31 -0.25 -0.18 -0.07      732     1314    1</span></span>
+<span><span class="co">#&gt; omega  0.09 0.10 -0.12  0.02  0.09  0.16  0.30      820     1574    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 106.1<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.6</span></span>
-<span><span class="co">#&gt;               DIC: 165.7</span></span>
+<span><span class="co">#&gt; Residual deviance: 106<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 59.5</span></span>
+<span><span class="co">#&gt;               DIC: 165.5</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Bayesian p-value: 0.4</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">-------------------------------------------------------</span> <span style="font-weight: bold;">Node-split ASPAC vs. SK</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net  0.02 0.04 -0.06 -0.01  0.02  0.04  0.09     5475     3555    1</span></span>
-<span><span class="co">#&gt; d_dir  0.01 0.04 -0.07 -0.02  0.01  0.03  0.08     4293     3136    1</span></span>
-<span><span class="co">#&gt; d_ind  0.43 0.25 -0.07  0.26  0.42  0.59  0.92     2439     2915    1</span></span>
-<span><span class="co">#&gt; omega -0.42 0.25 -0.92 -0.59 -0.42 -0.25  0.09     2552     2880    1</span></span>
+<span><span class="co">#&gt; d_net  0.02 0.04 -0.06 -0.01  0.02  0.04  0.08     4892     3241    1</span></span>
+<span><span class="co">#&gt; d_dir  0.01 0.04 -0.07 -0.02  0.01  0.03  0.08     4684     3247    1</span></span>
+<span><span class="co">#&gt; d_ind  0.42 0.25 -0.08  0.25  0.42  0.60  0.92     2264     2281    1</span></span>
+<span><span class="co">#&gt; omega -0.42 0.26 -0.92 -0.59 -0.42 -0.24  0.08     2318     2350    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 104.4<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.8</span></span>
-<span><span class="co">#&gt;               DIC: 164.2</span></span>
+<span><span class="co">#&gt; Residual deviance: 104.1<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 59.6</span></span>
+<span><span class="co">#&gt;               DIC: 163.7</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Bayesian p-value: 0.1</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">--------------------------------------------------------</span> <span style="font-weight: bold;">Node-split PTCA vs. SK</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net -0.48 0.10 -0.67 -0.54 -0.47 -0.41 -0.28     4070     3487    1</span></span>
-<span><span class="co">#&gt; d_dir -0.67 0.19 -1.04 -0.79 -0.67 -0.54 -0.29     5438     3640    1</span></span>
-<span><span class="co">#&gt; d_ind -0.40 0.12 -0.63 -0.48 -0.40 -0.32 -0.16     3398     3400    1</span></span>
-<span><span class="co">#&gt; omega -0.27 0.22 -0.71 -0.42 -0.28 -0.12  0.14     4674     3819    1</span></span>
+<span><span class="co">#&gt; d_net -0.47 0.10 -0.67 -0.54 -0.47 -0.40 -0.28     3910     3227    1</span></span>
+<span><span class="co">#&gt; d_dir -0.67 0.19 -1.03 -0.80 -0.67 -0.54 -0.30     5466     3338    1</span></span>
+<span><span class="co">#&gt; d_ind -0.39 0.12 -0.63 -0.47 -0.39 -0.31 -0.15     3093     3390    1</span></span>
+<span><span class="co">#&gt; omega -0.28 0.22 -0.71 -0.42 -0.28 -0.13  0.16     4185     3282    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 105.4<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.8</span></span>
-<span><span class="co">#&gt;               DIC: 165.2</span></span>
+<span><span class="co">#&gt; Residual deviance: 105.7<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 60</span></span>
+<span><span class="co">#&gt;               DIC: 165.6</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.21</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.23</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">--------------------------------------------------------</span> <span style="font-weight: bold;">Node-split r-PA vs. SK</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net -0.12 0.06 -0.24 -0.17 -0.12 -0.08  0.00     3152     2624    1</span></span>
-<span><span class="co">#&gt; d_dir -0.06 0.09 -0.23 -0.12 -0.06  0.00  0.12     5033     3259    1</span></span>
-<span><span class="co">#&gt; d_ind -0.18 0.08 -0.34 -0.23 -0.17 -0.12 -0.02     2090     2756    1</span></span>
-<span><span class="co">#&gt; omega  0.11 0.12 -0.12  0.03  0.11  0.20  0.35     2788     2954    1</span></span>
+<span><span class="co">#&gt; d_net -0.12 0.06 -0.24 -0.16 -0.12 -0.08 -0.01     3649     3259    1</span></span>
+<span><span class="co">#&gt; d_dir -0.06 0.09 -0.23 -0.12 -0.06  0.00  0.11     5905     3196    1</span></span>
+<span><span class="co">#&gt; d_ind -0.18 0.08 -0.33 -0.23 -0.18 -0.12 -0.02     2581     2877    1</span></span>
+<span><span class="co">#&gt; omega  0.12 0.12 -0.11  0.04  0.12  0.20  0.34     2990     2956    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 105.4<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.2</span></span>
-<span><span class="co">#&gt;               DIC: 164.6</span></span>
+<span><span class="co">#&gt; Residual deviance: 106.3<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 60</span></span>
+<span><span class="co">#&gt;               DIC: 166.4</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.35</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.32</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">--------------------------------------------------------</span> <span style="font-weight: bold;">Node-split t-PA vs. SK</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net  0.00 0.03 -0.06 -0.02  0.00  0.02  0.06     4756     3495    1</span></span>
-<span><span class="co">#&gt; d_dir  0.00 0.03 -0.06 -0.02  0.00  0.02  0.06     3699     3390    1</span></span>
-<span><span class="co">#&gt; d_ind  0.19 0.24 -0.26  0.03  0.19  0.35  0.65     1142     1613    1</span></span>
-<span><span class="co">#&gt; omega -0.19 0.24 -0.66 -0.35 -0.19 -0.04  0.26     1163     1723    1</span></span>
+<span><span class="co">#&gt; d_net  0.00 0.03 -0.06 -0.02  0.00  0.02  0.06     4550     3300    1</span></span>
+<span><span class="co">#&gt; d_dir  0.00 0.03 -0.06 -0.02  0.00  0.02  0.06     4000     3161    1</span></span>
+<span><span class="co">#&gt; d_ind  0.19 0.24 -0.27  0.03  0.19  0.35  0.66     1342     2401    1</span></span>
+<span><span class="co">#&gt; omega -0.19 0.24 -0.66 -0.35 -0.20 -0.03  0.27     1357     2377    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 106.2<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.7</span></span>
-<span><span class="co">#&gt;               DIC: 165.9</span></span>
+<span><span class="co">#&gt; Residual deviance: 106.5<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 60</span></span>
+<span><span class="co">#&gt;               DIC: 166.5</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.41</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.43</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">----------------------------------------------------------</span> <span style="font-weight: bold;">Node-split UK vs. SK</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net -0.20 0.22 -0.63 -0.35 -0.20 -0.06  0.22     4353     3464    1</span></span>
-<span><span class="co">#&gt; d_dir -0.38 0.52 -1.43 -0.73 -0.36 -0.03  0.61     5640     3286    1</span></span>
-<span><span class="co">#&gt; d_ind -0.17 0.25 -0.65 -0.34 -0.16  0.00  0.33     3601     3193    1</span></span>
-<span><span class="co">#&gt; omega -0.21 0.57 -1.37 -0.58 -0.20  0.18  0.89     4684     3294    1</span></span>
+<span><span class="co">#&gt; d_net -0.20 0.22 -0.63 -0.34 -0.20 -0.05  0.21     4148     2909    1</span></span>
+<span><span class="co">#&gt; d_dir -0.37 0.52 -1.39 -0.72 -0.37 -0.02  0.60     5506     3283    1</span></span>
+<span><span class="co">#&gt; d_ind -0.17 0.25 -0.67 -0.34 -0.17 -0.01  0.30     4012     3329    1</span></span>
+<span><span class="co">#&gt; omega -0.20 0.57 -1.31 -0.58 -0.20  0.17  0.92     5199     3758    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 107.1<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 60</span></span>
-<span><span class="co">#&gt;               DIC: 167</span></span>
+<span><span class="co">#&gt; Residual deviance: 106.9<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 59.8</span></span>
+<span><span class="co">#&gt;               DIC: 166.8</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.72</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.73</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">-------------------------------------------------</span> <span style="font-weight: bold;">Node-split ASPAC vs. Acc t-PA</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net 0.19 0.06 0.08 0.16 0.19 0.23  0.30     3215     3237    1</span></span>
-<span><span class="co">#&gt; d_dir 1.40 0.41 0.63 1.12 1.39 1.67  2.24     3774     3111    1</span></span>
-<span><span class="co">#&gt; d_ind 0.16 0.06 0.05 0.13 0.16 0.20  0.27     2992     3106    1</span></span>
-<span><span class="co">#&gt; omega 1.24 0.41 0.46 0.95 1.22 1.50  2.06     3683     3189    1</span></span>
+<span><span class="co">#&gt; d_net 0.19 0.05 0.09 0.16 0.19 0.23  0.30     3658     3210    1</span></span>
+<span><span class="co">#&gt; d_dir 1.40 0.41 0.64 1.12 1.38 1.68  2.27     4153     2791    1</span></span>
+<span><span class="co">#&gt; d_ind 0.17 0.06 0.06 0.13 0.17 0.20  0.27     3031     3125    1</span></span>
+<span><span class="co">#&gt; omega 1.24 0.42 0.46 0.95 1.22 1.52  2.10     3924     2983    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 96.2<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.2</span></span>
-<span><span class="co">#&gt;               DIC: 155.4</span></span>
+<span><span class="co">#&gt; Residual deviance: 96.8<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 59.7</span></span>
+<span><span class="co">#&gt;               DIC: 156.4</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Bayesian p-value: &lt;0.01</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">--------------------------------------------------</span> <span style="font-weight: bold;">Node-split PTCA vs. Acc t-PA</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net -0.30 0.10 -0.49 -0.36 -0.30 -0.23 -0.12     5615     3552    1</span></span>
-<span><span class="co">#&gt; d_dir -0.21 0.12 -0.45 -0.29 -0.21 -0.14  0.02     4203     3514    1</span></span>
-<span><span class="co">#&gt; d_ind -0.48 0.17 -0.82 -0.59 -0.47 -0.36 -0.15     3215     2953    1</span></span>
-<span><span class="co">#&gt; omega  0.26 0.21 -0.14  0.13  0.26  0.40  0.68     2989     3015    1</span></span>
+<span><span class="co">#&gt; d_net -0.30 0.10 -0.49 -0.36 -0.29 -0.23 -0.11     5066     3357    1</span></span>
+<span><span class="co">#&gt; d_dir -0.22 0.12 -0.45 -0.30 -0.22 -0.14  0.01     4358     3086    1</span></span>
+<span><span class="co">#&gt; d_ind -0.48 0.18 -0.82 -0.60 -0.48 -0.36 -0.13     3158     3249    1</span></span>
+<span><span class="co">#&gt; omega  0.26 0.22 -0.17  0.12  0.26  0.41  0.68     2931     2776    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 105.9<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 60.2</span></span>
-<span><span class="co">#&gt;               DIC: 166.1</span></span>
+<span><span class="co">#&gt; Residual deviance: 105.3<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 59.6</span></span>
+<span><span class="co">#&gt;               DIC: 164.9</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.21</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.23</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">--------------------------------------------------</span> <span style="font-weight: bold;">Node-split r-PA vs. Acc t-PA</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net  0.05 0.06 -0.06  0.02  0.05  0.09  0.16     5755     3098    1</span></span>
-<span><span class="co">#&gt; d_dir  0.02 0.06 -0.11 -0.03  0.02  0.06  0.14     4900     3802    1</span></span>
-<span><span class="co">#&gt; d_ind  0.14 0.10 -0.06  0.07  0.14  0.20  0.33     1560     2730    1</span></span>
-<span><span class="co">#&gt; omega -0.12 0.12 -0.35 -0.20 -0.12 -0.04  0.11     1588     2499    1</span></span>
+<span><span class="co">#&gt; d_net  0.05 0.06 -0.05  0.01  0.06  0.09  0.16     5566     3648    1</span></span>
+<span><span class="co">#&gt; d_dir  0.02 0.07 -0.11 -0.02  0.02  0.06  0.15     5149     3334    1</span></span>
+<span><span class="co">#&gt; d_ind  0.13 0.10 -0.06  0.07  0.13  0.20  0.32     1827     2507    1</span></span>
+<span><span class="co">#&gt; omega -0.11 0.12 -0.34 -0.19 -0.11 -0.03  0.12     1814     2204    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 106<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.7</span></span>
-<span><span class="co">#&gt;               DIC: 165.8</span></span>
+<span><span class="co">#&gt; Residual deviance: 105.9<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 59.6</span></span>
+<span><span class="co">#&gt;               DIC: 165.5</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.31</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.33</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">---------------------------------------------</span> <span style="font-weight: bold;">Node-split SK + t-PA vs. Acc t-PA</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net  0.13 0.05  0.03  0.09  0.13  0.17  0.24     5752     3437    1</span></span>
-<span><span class="co">#&gt; d_dir  0.13 0.05  0.02  0.09  0.13  0.16  0.23     2795     2817    1</span></span>
-<span><span class="co">#&gt; d_ind  0.63 0.71 -0.70  0.13  0.62  1.09  2.09     2323     2084    1</span></span>
-<span><span class="co">#&gt; omega -0.50 0.71 -1.97 -0.97 -0.48 -0.01  0.81     2335     1995    1</span></span>
+<span><span class="co">#&gt; d_net  0.13 0.05  0.02  0.09  0.13  0.16  0.24     5541     3437    1</span></span>
+<span><span class="co">#&gt; d_dir  0.13 0.05  0.02  0.09  0.13  0.16  0.23     3650     3298    1</span></span>
+<span><span class="co">#&gt; d_ind  0.63 0.70 -0.65  0.15  0.62  1.07  2.05     2580     2268    1</span></span>
+<span><span class="co">#&gt; omega -0.50 0.70 -1.92 -0.95 -0.49 -0.03  0.79     2581     2235    1</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Residual deviance: 106.8<span style="color: #555555;"> (on 102 data points)</span></span></span>
 <span><span class="co">#&gt;                pD: 60.1</span></span>
-<span><span class="co">#&gt;               DIC: 166.9</span></span>
+<span><span class="co">#&gt;               DIC: 167</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.49</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.48</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">----------------------------------------------------</span> <span style="font-weight: bold;">Node-split UK vs. Acc t-PA</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%  75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net -0.02 0.22 -0.45 -0.17 -0.03 0.12  0.41     4401     3350    1</span></span>
-<span><span class="co">#&gt; d_dir  0.14 0.36 -0.55 -0.10  0.14 0.38  0.87     4963     3335    1</span></span>
-<span><span class="co">#&gt; d_ind -0.13 0.28 -0.70 -0.32 -0.13 0.06  0.43     3928     3170    1</span></span>
-<span><span class="co">#&gt; omega  0.27 0.45 -0.59 -0.03  0.27 0.58  1.17     3453     3275    1</span></span>
+<span><span class="co">#&gt; d_net -0.02 0.22 -0.46 -0.16 -0.02 0.13  0.40     4256     3009    1</span></span>
+<span><span class="co">#&gt; d_dir  0.15 0.36 -0.53 -0.10  0.15 0.39  0.86     4501     3136    1</span></span>
+<span><span class="co">#&gt; d_ind -0.14 0.29 -0.70 -0.33 -0.14 0.05  0.44     3573     3424    1</span></span>
+<span><span class="co">#&gt; omega  0.29 0.46 -0.62 -0.03  0.29 0.60  1.21     3278     3147    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 106.8<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.9</span></span>
-<span><span class="co">#&gt;               DIC: 166.7</span></span>
+<span><span class="co">#&gt; Residual deviance: 106.5<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 59.6</span></span>
+<span><span class="co">#&gt;               DIC: 166.1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.55</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.53</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">-----------------------------------------------------</span> <span style="font-weight: bold;">Node-split t-PA vs. ASPAC</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net -0.01 0.04 -0.08 -0.04 -0.01  0.01  0.06     6386     3376    1</span></span>
-<span><span class="co">#&gt; d_dir -0.02 0.04 -0.10 -0.05 -0.02  0.00  0.05     4802     3542    1</span></span>
-<span><span class="co">#&gt; d_ind  0.03 0.06 -0.09 -0.01  0.03  0.07  0.15     3348     3117    1</span></span>
-<span><span class="co">#&gt; omega -0.05 0.06 -0.17 -0.09 -0.05 -0.01  0.07     3484     3398    1</span></span>
+<span><span class="co">#&gt; d_net -0.01 0.04 -0.09 -0.04 -0.01  0.01  0.06     6447     3305    1</span></span>
+<span><span class="co">#&gt; d_dir -0.02 0.04 -0.10 -0.05 -0.02  0.00  0.05     4847     3169    1</span></span>
+<span><span class="co">#&gt; d_ind  0.02 0.06 -0.10 -0.02  0.02  0.07  0.14     3528     3358    1</span></span>
+<span><span class="co">#&gt; omega -0.05 0.06 -0.16 -0.09 -0.05 -0.01  0.07     3380     2990    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 106.4<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.8</span></span>
-<span><span class="co">#&gt;               DIC: 166.2</span></span>
+<span><span class="co">#&gt; Residual deviance: 105.9<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 59.4</span></span>
+<span><span class="co">#&gt;               DIC: 165.4</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.42</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.43</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">------------------------------------------------------</span> <span style="font-weight: bold;">Node-split t-PA vs. PTCA</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;       mean   sd  2.5%   25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net 0.48 0.10  0.28  0.41 0.48 0.55  0.68     4157     3345    1</span></span>
-<span><span class="co">#&gt; d_dir 0.54 0.42 -0.27  0.25 0.53 0.80  1.39     4448     3537    1</span></span>
-<span><span class="co">#&gt; d_ind 0.48 0.11  0.27  0.40 0.48 0.55  0.69     3633     3498    1</span></span>
-<span><span class="co">#&gt; omega 0.06 0.43 -0.77 -0.24 0.05 0.34  0.95     3938     3353    1</span></span>
+<span><span class="co">#&gt; d_net 0.48 0.11  0.27  0.40 0.47 0.55  0.69     3920     3253    1</span></span>
+<span><span class="co">#&gt; d_dir 0.53 0.41 -0.27  0.26 0.52 0.80  1.35     4723     3520    1</span></span>
+<span><span class="co">#&gt; d_ind 0.48 0.11  0.27  0.40 0.47 0.55  0.69     3609     2928    1</span></span>
+<span><span class="co">#&gt; omega 0.05 0.43 -0.76 -0.22 0.04 0.33  0.88     4228     3440    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 106.7<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.6</span></span>
-<span><span class="co">#&gt;               DIC: 166.3</span></span>
+<span><span class="co">#&gt; Residual deviance: 106.3<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 59.1</span></span>
+<span><span class="co">#&gt;               DIC: 165.4</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.9</span></span>
+<span><span class="co">#&gt; Bayesian p-value: 0.93</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #555555;">--------------------------------------------------------</span> <span style="font-weight: bold;">Node-split UK vs. t-PA</span> <span style="color: #555555;">----</span> </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d_net -0.20 0.22 -0.63 -0.35 -0.20 -0.06  0.22     4284     3216    1</span></span>
-<span><span class="co">#&gt; d_dir -0.29 0.34 -0.97 -0.51 -0.28 -0.06  0.38     5315     3689    1</span></span>
-<span><span class="co">#&gt; d_ind -0.13 0.29 -0.69 -0.32 -0.13  0.06  0.44     4412     3520    1</span></span>
-<span><span class="co">#&gt; omega -0.15 0.44 -1.01 -0.45 -0.15  0.14  0.70     4505     3263    1</span></span>
+<span><span class="co">#&gt; d_net -0.20 0.21 -0.64 -0.34 -0.20 -0.05  0.22     4258     2773    1</span></span>
+<span><span class="co">#&gt; d_dir -0.30 0.34 -0.96 -0.53 -0.30 -0.06  0.37     5405     3159    1</span></span>
+<span><span class="co">#&gt; d_ind -0.14 0.29 -0.69 -0.33 -0.15  0.05  0.42     4195     3088    1</span></span>
+<span><span class="co">#&gt; omega -0.16 0.44 -1.03 -0.45 -0.16  0.14  0.68     4391     3476    1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Residual deviance: 106.9<span style="color: #555555;"> (on 102 data points)</span></span></span>
-<span><span class="co">#&gt;                pD: 59.8</span></span>
-<span><span class="co">#&gt;               DIC: 166.6</span></span>
+<span><span class="co">#&gt; Residual deviance: 107.2<span style="color: #555555;"> (on 102 data points)</span></span></span>
+<span><span class="co">#&gt;                pD: 60.1</span></span>
+<span><span class="co">#&gt;               DIC: 167.2</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Bayesian p-value: 0.73</span></span></code></pre></div>
+<span><span class="co">#&gt; Bayesian p-value: 0.72</span></span></code></pre></div>
 <p>Node-splitting the ASPAC vs. Acc t-PA comparison results the lowest
 DIC, and this is lower than the consistency model. The posterior
 distribution for the inconsistency factor <span class="math inline">\omega</span> for this comparison lies far from 0
@@ -645,42 +645,42 @@ produced using the <code><a href="../reference/relative_effects.html">relative_e
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">thrombo_releff</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/relative_effects.html">relative_effects</a></span><span class="op">(</span><span class="va">thrombo_fit</span>, all_contrasts <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                            mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; d[Acc t-PA vs. SK]        -0.18 0.04 -0.26 -0.20 -0.18 -0.15 -0.09     2995     2900    1</span></span>
-<span><span class="co">#&gt; d[ASPAC vs. SK]            0.02 0.04 -0.06 -0.01  0.02  0.04  0.09     5116     3384    1</span></span>
-<span><span class="co">#&gt; d[PTCA vs. SK]            -0.47 0.10 -0.67 -0.54 -0.47 -0.41 -0.28     4368     3328    1</span></span>
-<span><span class="co">#&gt; d[r-PA vs. SK]            -0.12 0.06 -0.24 -0.16 -0.12 -0.08  0.00     3965     3271    1</span></span>
-<span><span class="co">#&gt; d[SK + t-PA vs. SK]       -0.05 0.05 -0.14 -0.08 -0.05 -0.02  0.04     5099     3138    1</span></span>
-<span><span class="co">#&gt; d[t-PA vs. SK]             0.00 0.03 -0.06 -0.02  0.00  0.02  0.06     4593     3070    1</span></span>
-<span><span class="co">#&gt; d[TNK vs. SK]             -0.17 0.08 -0.32 -0.22 -0.17 -0.12 -0.02     3823     2966    1</span></span>
-<span><span class="co">#&gt; d[UK vs. SK]              -0.20 0.22 -0.63 -0.35 -0.20 -0.06  0.23     4450     3291    1</span></span>
-<span><span class="co">#&gt; d[ASPAC vs. Acc t-PA]      0.19 0.06  0.08  0.15  0.19  0.23  0.30     3405     3621    1</span></span>
-<span><span class="co">#&gt; d[PTCA vs. Acc t-PA]      -0.30 0.10 -0.49 -0.36 -0.30 -0.23 -0.11     5676     3148    1</span></span>
-<span><span class="co">#&gt; d[r-PA vs. Acc t-PA]       0.05 0.05 -0.05  0.02  0.05  0.09  0.16     6527     3722    1</span></span>
-<span><span class="co">#&gt; d[SK + t-PA vs. Acc t-PA]  0.13 0.05  0.02  0.09  0.13  0.16  0.24     5653     3189    1</span></span>
-<span><span class="co">#&gt; d[t-PA vs. Acc t-PA]       0.18 0.05  0.08  0.14  0.18  0.21  0.28     3331     3008    1</span></span>
-<span><span class="co">#&gt; d[TNK vs. Acc t-PA]        0.01 0.06 -0.12 -0.04  0.01  0.05  0.13     6041     3510    1</span></span>
-<span><span class="co">#&gt; d[UK vs. Acc t-PA]        -0.03 0.22 -0.46 -0.17 -0.03  0.12  0.40     4531     3070    1</span></span>
-<span><span class="co">#&gt; d[PTCA vs. ASPAC]         -0.49 0.11 -0.70 -0.56 -0.49 -0.42 -0.28     4483     3511    1</span></span>
-<span><span class="co">#&gt; d[r-PA vs. ASPAC]         -0.14 0.07 -0.27 -0.19 -0.14 -0.09  0.00     4226     3299    1</span></span>
-<span><span class="co">#&gt; d[SK + t-PA vs. ASPAC]    -0.07 0.06 -0.18 -0.11 -0.07 -0.03  0.05     5484     2968    1</span></span>
-<span><span class="co">#&gt; d[t-PA vs. ASPAC]         -0.01 0.04 -0.09 -0.04 -0.01  0.01  0.06     7125     3507    1</span></span>
-<span><span class="co">#&gt; d[TNK vs. ASPAC]          -0.19 0.08 -0.35 -0.24 -0.19 -0.13 -0.01     4034     2641    1</span></span>
-<span><span class="co">#&gt; d[UK vs. ASPAC]           -0.22 0.22 -0.65 -0.36 -0.22 -0.08  0.22     4481     3131    1</span></span>
-<span><span class="co">#&gt; d[r-PA vs. PTCA]           0.35 0.11  0.14  0.28  0.35  0.42  0.56     5717     3254    1</span></span>
-<span><span class="co">#&gt; d[SK + t-PA vs. PTCA]      0.43 0.11  0.21  0.35  0.42  0.50  0.64     5186     3280    1</span></span>
-<span><span class="co">#&gt; d[t-PA vs. PTCA]           0.48 0.10  0.28  0.41  0.48  0.55  0.68     4337     3548    1</span></span>
-<span><span class="co">#&gt; d[TNK vs. PTCA]            0.30 0.12  0.07  0.22  0.30  0.38  0.54     6700     3374    1</span></span>
-<span><span class="co">#&gt; d[UK vs. PTCA]             0.27 0.24 -0.20  0.11  0.27  0.43  0.75     4607     3234    1</span></span>
-<span><span class="co">#&gt; d[SK + t-PA vs. r-PA]      0.07 0.07 -0.07  0.03  0.07  0.12  0.21     6283     3241    1</span></span>
-<span><span class="co">#&gt; d[t-PA vs. r-PA]           0.13 0.07  0.00  0.08  0.13  0.17  0.25     4089     3421    1</span></span>
-<span><span class="co">#&gt; d[TNK vs. r-PA]           -0.05 0.08 -0.21 -0.10 -0.05  0.01  0.12     7697     2974    1</span></span>
-<span><span class="co">#&gt; d[UK vs. r-PA]            -0.08 0.22 -0.51 -0.23 -0.08  0.07  0.37     4770     2997    1</span></span>
-<span><span class="co">#&gt; d[t-PA vs. SK + t-PA]      0.05 0.06 -0.06  0.01  0.05  0.09  0.16     5379     2970    1</span></span>
-<span><span class="co">#&gt; d[TNK vs. SK + t-PA]      -0.12 0.09 -0.28 -0.18 -0.12 -0.06  0.04     5851     2980    1</span></span>
-<span><span class="co">#&gt; d[UK vs. SK + t-PA]       -0.15 0.22 -0.59 -0.30 -0.15 -0.01  0.28     4795     3457    1</span></span>
-<span><span class="co">#&gt; d[TNK vs. t-PA]           -0.17 0.08 -0.33 -0.23 -0.17 -0.12 -0.01     3955     2930    1</span></span>
-<span><span class="co">#&gt; d[UK vs. t-PA]            -0.21 0.22 -0.63 -0.35 -0.20 -0.06  0.22     4583     3375    1</span></span>
-<span><span class="co">#&gt; d[UK vs. TNK]             -0.03 0.23 -0.48 -0.19 -0.03  0.13  0.42     4640     3181    1</span></span>
+<span><span class="co">#&gt; d[Acc t-PA vs. SK]        -0.18 0.04 -0.27 -0.21 -0.18 -0.15 -0.09     2846     2853    1</span></span>
+<span><span class="co">#&gt; d[ASPAC vs. SK]            0.02 0.04 -0.06 -0.01  0.01  0.04  0.09     6126     3870    1</span></span>
+<span><span class="co">#&gt; d[PTCA vs. SK]            -0.48 0.10 -0.67 -0.54 -0.48 -0.41 -0.28     4600     3269    1</span></span>
+<span><span class="co">#&gt; d[r-PA vs. SK]            -0.12 0.06 -0.25 -0.16 -0.12 -0.08 -0.01     3628     3046    1</span></span>
+<span><span class="co">#&gt; d[SK + t-PA vs. SK]       -0.05 0.05 -0.14 -0.08 -0.05 -0.02  0.04     5779     3620    1</span></span>
+<span><span class="co">#&gt; d[t-PA vs. SK]             0.00 0.03 -0.06 -0.02  0.00  0.02  0.06     4831     3513    1</span></span>
+<span><span class="co">#&gt; d[TNK vs. SK]             -0.17 0.08 -0.32 -0.22 -0.17 -0.12 -0.02     4079     2896    1</span></span>
+<span><span class="co">#&gt; d[UK vs. SK]              -0.21 0.22 -0.63 -0.37 -0.21 -0.06  0.23     4819     3582    1</span></span>
+<span><span class="co">#&gt; d[ASPAC vs. Acc t-PA]      0.19 0.06  0.08  0.16  0.19  0.23  0.30     3854     3439    1</span></span>
+<span><span class="co">#&gt; d[PTCA vs. Acc t-PA]      -0.30 0.10 -0.49 -0.36 -0.30 -0.23 -0.11     6336     2927    1</span></span>
+<span><span class="co">#&gt; d[r-PA vs. Acc t-PA]       0.05 0.06 -0.06  0.02  0.05  0.09  0.16     5644     3427    1</span></span>
+<span><span class="co">#&gt; d[SK + t-PA vs. Acc t-PA]  0.13 0.05  0.02  0.09  0.13  0.16  0.23     5462     3586    1</span></span>
+<span><span class="co">#&gt; d[t-PA vs. Acc t-PA]       0.18 0.05  0.08  0.15  0.18  0.21  0.28     3512     3267    1</span></span>
+<span><span class="co">#&gt; d[TNK vs. Acc t-PA]        0.01 0.06 -0.12 -0.04  0.01  0.05  0.13     5843     3434    1</span></span>
+<span><span class="co">#&gt; d[UK vs. Acc t-PA]        -0.03 0.22 -0.46 -0.19 -0.03  0.12  0.41     5031     3585    1</span></span>
+<span><span class="co">#&gt; d[PTCA vs. ASPAC]         -0.49 0.11 -0.70 -0.56 -0.49 -0.42 -0.29     4883     3237    1</span></span>
+<span><span class="co">#&gt; d[r-PA vs. ASPAC]         -0.14 0.07 -0.28 -0.19 -0.14 -0.09  0.00     4426     3470    1</span></span>
+<span><span class="co">#&gt; d[SK + t-PA vs. ASPAC]    -0.06 0.06 -0.18 -0.10 -0.06 -0.03  0.05     6589     3529    1</span></span>
+<span><span class="co">#&gt; d[t-PA vs. ASPAC]         -0.01 0.04 -0.09 -0.04 -0.01  0.01  0.06     6371     3238    1</span></span>
+<span><span class="co">#&gt; d[TNK vs. ASPAC]          -0.19 0.08 -0.35 -0.24 -0.19 -0.13 -0.03     4604     3036    1</span></span>
+<span><span class="co">#&gt; d[UK vs. ASPAC]           -0.22 0.22 -0.64 -0.38 -0.22 -0.07  0.22     4840     3796    1</span></span>
+<span><span class="co">#&gt; d[r-PA vs. PTCA]           0.35 0.11  0.14  0.28  0.35  0.43  0.57     6208     2895    1</span></span>
+<span><span class="co">#&gt; d[SK + t-PA vs. PTCA]      0.43 0.10  0.23  0.35  0.43  0.49  0.63     5842     3288    1</span></span>
+<span><span class="co">#&gt; d[t-PA vs. PTCA]           0.48 0.10  0.27  0.41  0.48  0.55  0.68     4719     3374    1</span></span>
+<span><span class="co">#&gt; d[TNK vs. PTCA]            0.30 0.12  0.08  0.22  0.30  0.38  0.54     5949     3307    1</span></span>
+<span><span class="co">#&gt; d[UK vs. PTCA]             0.27 0.24 -0.20  0.10  0.27  0.44  0.73     5336     3800    1</span></span>
+<span><span class="co">#&gt; d[SK + t-PA vs. r-PA]      0.07 0.07 -0.07  0.03  0.07  0.12  0.21     6176     2963    1</span></span>
+<span><span class="co">#&gt; d[t-PA vs. r-PA]           0.13 0.07 -0.01  0.08  0.12  0.17  0.26     3962     2490    1</span></span>
+<span><span class="co">#&gt; d[TNK vs. r-PA]           -0.05 0.08 -0.21 -0.10 -0.05  0.01  0.12     7811     3100    1</span></span>
+<span><span class="co">#&gt; d[UK vs. r-PA]            -0.08 0.23 -0.52 -0.24 -0.09  0.08  0.38     4978     3548    1</span></span>
+<span><span class="co">#&gt; d[t-PA vs. SK + t-PA]      0.05 0.05 -0.06  0.01  0.05  0.09  0.16     5792     3262    1</span></span>
+<span><span class="co">#&gt; d[TNK vs. SK + t-PA]      -0.12 0.08 -0.28 -0.18 -0.12 -0.07  0.04     5897     3293    1</span></span>
+<span><span class="co">#&gt; d[UK vs. SK + t-PA]       -0.16 0.23 -0.59 -0.32 -0.16  0.00  0.29     5039     3717    1</span></span>
+<span><span class="co">#&gt; d[TNK vs. t-PA]           -0.17 0.08 -0.33 -0.23 -0.17 -0.12 -0.01     4215     3130    1</span></span>
+<span><span class="co">#&gt; d[UK vs. t-PA]            -0.21 0.22 -0.63 -0.37 -0.21 -0.06  0.22     4842     3738    1</span></span>
+<span><span class="co">#&gt; d[UK vs. TNK]             -0.04 0.23 -0.48 -0.19 -0.04  0.12  0.41     5037     3418    1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">thrombo_releff</span>, ref_line <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
 <p><img src="example_thrombolytics_files/figure-html/thrombo_releff-1.png" class="r-plt" alt="" width="700" style="display: block; margin: auto;"></p>
 <p>Treatment rankings, rank probabilities, and cumulative rank
@@ -688,53 +688,53 @@ probabilities.</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">thrombo_ranks</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/posterior_ranks.html">posterior_ranks</a></span><span class="op">(</span><span class="va">thrombo_fit</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                 mean   sd 2.5% 25% 50% 75% 97.5% Bulk_ESS Tail_ESS Rhat</span></span>
-<span><span class="co">#&gt; rank[SK]        7.43 0.97    6   7   7   8     9     3409       NA    1</span></span>
-<span><span class="co">#&gt; rank[Acc t-PA]  3.18 0.80    2   3   3   4     5     4583     3645    1</span></span>
-<span><span class="co">#&gt; rank[ASPAC]     8.00 1.12    5   7   8   9     9     4783       NA    1</span></span>
-<span><span class="co">#&gt; rank[PTCA]      1.13 0.36    1   1   1   1     2     3716     3402    1</span></span>
-<span><span class="co">#&gt; rank[r-PA]      4.42 1.17    2   4   4   5     7     5097     3496    1</span></span>
-<span><span class="co">#&gt; rank[SK + t-PA] 5.97 1.24    4   5   6   6     9     4587       NA    1</span></span>
-<span><span class="co">#&gt; rank[t-PA]      7.50 1.08    5   7   8   8     9     4732       NA    1</span></span>
-<span><span class="co">#&gt; rank[TNK]       3.50 1.30    2   3   3   4     6     5187     3128    1</span></span>
-<span><span class="co">#&gt; rank[UK]        3.87 2.65    1   2   3   5     9     4422       NA    1</span></span>
+<span><span class="co">#&gt; rank[SK]        7.47 0.97    6   7   7   8     9     3992       NA    1</span></span>
+<span><span class="co">#&gt; rank[Acc t-PA]  3.18 0.81    2   3   3   4     5     4300     2680    1</span></span>
+<span><span class="co">#&gt; rank[ASPAC]     7.95 1.13    5   7   8   9     9     4826       NA    1</span></span>
+<span><span class="co">#&gt; rank[PTCA]      1.14 0.36    1   1   1   1     2     4165     4040    1</span></span>
+<span><span class="co">#&gt; rank[r-PA]      4.40 1.18    2   4   4   5     7     4832     3497    1</span></span>
+<span><span class="co">#&gt; rank[SK + t-PA] 5.98 1.20    4   5   6   6     9     4960       NA    1</span></span>
+<span><span class="co">#&gt; rank[t-PA]      7.50 1.10    5   7   8   8     9     4613       NA    1</span></span>
+<span><span class="co">#&gt; rank[TNK]       3.49 1.24    2   3   3   4     6     5829     3463    1</span></span>
+<span><span class="co">#&gt; rank[UK]        3.88 2.70    1   2   2   5     9     4866       NA    1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">thrombo_ranks</span><span class="op">)</span></span></code></pre></div>
 <p><img src="example_thrombolytics_files/figure-html/thrombo_ranks-1.png" class="r-plt" alt="" width="700" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">thrombo_rankprobs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/posterior_ranks.html">posterior_rank_probs</a></span><span class="op">(</span><span class="va">thrombo_fit</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              p_rank[1] p_rank[2] p_rank[3] p_rank[4] p_rank[5] p_rank[6] p_rank[7] p_rank[8]</span></span>
-<span><span class="co">#&gt; d[SK]             0.00      0.00      0.00      0.00      0.02      0.13      0.38      0.32</span></span>
-<span><span class="co">#&gt; d[Acc t-PA]       0.00      0.20      0.46      0.30      0.04      0.00      0.00      0.00</span></span>
-<span><span class="co">#&gt; d[ASPAC]          0.00      0.00      0.00      0.00      0.03      0.09      0.18      0.25</span></span>
-<span><span class="co">#&gt; d[PTCA]           0.87      0.13      0.00      0.00      0.00      0.00      0.00      0.00</span></span>
-<span><span class="co">#&gt; d[r-PA]           0.00      0.06      0.13      0.31      0.38      0.09      0.01      0.01</span></span>
-<span><span class="co">#&gt; d[SK + t-PA]      0.00      0.00      0.01      0.06      0.26      0.45      0.10      0.06</span></span>
-<span><span class="co">#&gt; d[t-PA]           0.00      0.00      0.00      0.00      0.03      0.15      0.30      0.33</span></span>
-<span><span class="co">#&gt; d[TNK]            0.00      0.24      0.32      0.23      0.15      0.03      0.01      0.01</span></span>
-<span><span class="co">#&gt; d[UK]             0.12      0.38      0.07      0.09      0.10      0.06      0.02      0.02</span></span>
+<span><span class="co">#&gt; d[SK]             0.00      0.00      0.00      0.00      0.01      0.14      0.37      0.31</span></span>
+<span><span class="co">#&gt; d[Acc t-PA]       0.00      0.21      0.45      0.29      0.04      0.00      0.00      0.00</span></span>
+<span><span class="co">#&gt; d[ASPAC]          0.00      0.00      0.00      0.00      0.02      0.10      0.19      0.27</span></span>
+<span><span class="co">#&gt; d[PTCA]           0.86      0.13      0.00      0.00      0.00      0.00      0.00      0.00</span></span>
+<span><span class="co">#&gt; d[r-PA]           0.00      0.06      0.14      0.31      0.38      0.09      0.01      0.01</span></span>
+<span><span class="co">#&gt; d[SK + t-PA]      0.00      0.00      0.01      0.06      0.26      0.45      0.10      0.07</span></span>
+<span><span class="co">#&gt; d[t-PA]           0.00      0.00      0.00      0.00      0.03      0.15      0.30      0.31</span></span>
+<span><span class="co">#&gt; d[TNK]            0.00      0.23      0.32      0.25      0.15      0.03      0.01      0.01</span></span>
+<span><span class="co">#&gt; d[UK]             0.13      0.37      0.07      0.08      0.10      0.05      0.02      0.03</span></span>
 <span><span class="co">#&gt;              p_rank[9]</span></span>
-<span><span class="co">#&gt; d[SK]             0.14</span></span>
+<span><span class="co">#&gt; d[SK]             0.16</span></span>
 <span><span class="co">#&gt; d[Acc t-PA]       0.00</span></span>
-<span><span class="co">#&gt; d[ASPAC]          0.45</span></span>
+<span><span class="co">#&gt; d[ASPAC]          0.42</span></span>
 <span><span class="co">#&gt; d[PTCA]           0.00</span></span>
 <span><span class="co">#&gt; d[r-PA]           0.01</span></span>
-<span><span class="co">#&gt; d[SK + t-PA]      0.06</span></span>
-<span><span class="co">#&gt; d[t-PA]           0.20</span></span>
-<span><span class="co">#&gt; d[TNK]            0.01</span></span>
-<span><span class="co">#&gt; d[UK]             0.14</span></span>
+<span><span class="co">#&gt; d[SK + t-PA]      0.05</span></span>
+<span><span class="co">#&gt; d[t-PA]           0.21</span></span>
+<span><span class="co">#&gt; d[TNK]            0.00</span></span>
+<span><span class="co">#&gt; d[UK]             0.15</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">thrombo_rankprobs</span><span class="op">)</span></span></code></pre></div>
 <p><img src="example_thrombolytics_files/figure-html/thrombo_rankprobs-1.png" class="r-plt" alt="" width="700" style="display: block; margin: auto;"></p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">thrombo_cumrankprobs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/posterior_ranks.html">posterior_rank_probs</a></span><span class="op">(</span><span class="va">thrombo_fit</span>, cumulative <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              p_rank[1] p_rank[2] p_rank[3] p_rank[4] p_rank[5] p_rank[6] p_rank[7] p_rank[8]</span></span>
-<span><span class="co">#&gt; d[SK]             0.00      0.00      0.00      0.00      0.02      0.15      0.54      0.86</span></span>
-<span><span class="co">#&gt; d[Acc t-PA]       0.00      0.20      0.66      0.96      1.00      1.00      1.00      1.00</span></span>
-<span><span class="co">#&gt; d[ASPAC]          0.00      0.00      0.00      0.00      0.03      0.12      0.30      0.55</span></span>
-<span><span class="co">#&gt; d[PTCA]           0.87      1.00      1.00      1.00      1.00      1.00      1.00      1.00</span></span>
-<span><span class="co">#&gt; d[r-PA]           0.00      0.06      0.19      0.50      0.88      0.97      0.98      0.99</span></span>
-<span><span class="co">#&gt; d[SK + t-PA]      0.00      0.00      0.02      0.08      0.33      0.78      0.88      0.94</span></span>
-<span><span class="co">#&gt; d[t-PA]           0.00      0.00      0.00      0.00      0.03      0.18      0.48      0.80</span></span>
-<span><span class="co">#&gt; d[TNK]            0.00      0.24      0.56      0.79      0.94      0.98      0.99      0.99</span></span>
-<span><span class="co">#&gt; d[UK]             0.12      0.50      0.57      0.66      0.76      0.82      0.84      0.86</span></span>
+<span><span class="co">#&gt; d[SK]             0.00      0.00      0.00      0.00      0.01      0.15      0.53      0.84</span></span>
+<span><span class="co">#&gt; d[Acc t-PA]       0.00      0.21      0.66      0.95      1.00      1.00      1.00      1.00</span></span>
+<span><span class="co">#&gt; d[ASPAC]          0.00      0.00      0.00      0.00      0.03      0.12      0.31      0.58</span></span>
+<span><span class="co">#&gt; d[PTCA]           0.86      1.00      1.00      1.00      1.00      1.00      1.00      1.00</span></span>
+<span><span class="co">#&gt; d[r-PA]           0.00      0.06      0.20      0.51      0.88      0.97      0.98      0.99</span></span>
+<span><span class="co">#&gt; d[SK + t-PA]      0.00      0.00      0.01      0.07      0.33      0.78      0.88      0.95</span></span>
+<span><span class="co">#&gt; d[t-PA]           0.00      0.00      0.00      0.00      0.04      0.18      0.48      0.79</span></span>
+<span><span class="co">#&gt; d[TNK]            0.00      0.23      0.55      0.80      0.95      0.98      0.99      1.00</span></span>
+<span><span class="co">#&gt; d[UK]             0.13      0.51      0.58      0.66      0.76      0.81      0.83      0.85</span></span>
 <span><span class="co">#&gt;              p_rank[9]</span></span>
 <span><span class="co">#&gt; d[SK]                1</span></span>
 <span><span class="co">#&gt; d[Acc t-PA]          1</span></span>

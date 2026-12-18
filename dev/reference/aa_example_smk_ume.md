@@ -71,34 +71,34 @@ smk_fit_RE_UME
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                                                     mean se_mean   sd     2.5%
-#> d[Group counselling vs. No intervention]            1.14    0.01 0.79    -0.36
-#> d[Individual counselling vs. No intervention]       0.91    0.01 0.29     0.37
-#> d[Self-help vs. No intervention]                    0.32    0.01 0.59    -0.85
-#> d[Individual counselling vs. Group counselling]    -0.29    0.01 0.63    -1.53
-#> d[Self-help vs. Group counselling]                 -0.63    0.01 0.73    -2.02
-#> d[Self-help vs. Individual counselling]             0.16    0.02 1.09    -1.98
-#> lp__                                            -5765.02    0.21 6.35 -5778.02
-#> tau                                                 0.94    0.01 0.23     0.59
+#> d[Group counselling vs. No intervention]            1.14    0.02 0.82    -0.34
+#> d[Individual counselling vs. No intervention]       0.90    0.01 0.28     0.38
+#> d[Self-help vs. No intervention]                    0.34    0.01 0.60    -0.83
+#> d[Individual counselling vs. Group counselling]    -0.29    0.01 0.62    -1.51
+#> d[Self-help vs. Group counselling]                 -0.62    0.01 0.73    -2.10
+#> d[Self-help vs. Individual counselling]             0.16    0.02 1.06    -1.88
+#> lp__                                            -5765.23    0.23 6.61 -5778.44
+#> tau                                                 0.95    0.01 0.24     0.59
 #>                                                      25%      50%      75%
-#> d[Group counselling vs. No intervention]            0.62     1.12     1.64
-#> d[Individual counselling vs. No intervention]       0.71     0.90     1.08
-#> d[Self-help vs. No intervention]                   -0.04     0.33     0.69
-#> d[Individual counselling vs. Group counselling]    -0.70    -0.30     0.11
-#> d[Self-help vs. Group counselling]                 -1.11    -0.62    -0.17
-#> d[Self-help vs. Individual counselling]            -0.54     0.16     0.85
-#> lp__                                            -5768.97 -5764.85 -5760.64
-#> tau                                                 0.78     0.90     1.07
+#> d[Group counselling vs. No intervention]            0.59     1.11     1.64
+#> d[Individual counselling vs. No intervention]       0.72     0.89     1.08
+#> d[Self-help vs. No intervention]                   -0.04     0.34     0.71
+#> d[Individual counselling vs. Group counselling]    -0.70    -0.28     0.12
+#> d[Self-help vs. Group counselling]                 -1.08    -0.61    -0.15
+#> d[Self-help vs. Individual counselling]            -0.52     0.17     0.85
+#> lp__                                            -5769.65 -5764.96 -5760.57
+#> tau                                                 0.77     0.91     1.08
 #>                                                    97.5% n_eff Rhat
-#> d[Group counselling vs. No intervention]            2.82  2927    1
-#> d[Individual counselling vs. No intervention]       1.52  1069    1
-#> d[Self-help vs. No intervention]                    1.51  1960    1
-#> d[Individual counselling vs. Group counselling]     0.96  2639    1
-#> d[Self-help vs. Group counselling]                  0.81  2534    1
-#> d[Self-help vs. Individual counselling]             2.30  2811    1
-#> lp__                                            -5753.14   938    1
-#> tau                                                 1.48   910    1
+#> d[Group counselling vs. No intervention]            2.87  2390 1.00
+#> d[Individual counselling vs. No intervention]       1.49  1142 1.00
+#> d[Self-help vs. No intervention]                    1.52  2263 1.00
+#> d[Individual counselling vs. Group counselling]     0.91  2161 1.00
+#> d[Self-help vs. Group counselling]                  0.79  2506 1.00
+#> d[Self-help vs. Individual counselling]             2.20  3573 1.00
+#> lp__                                            -5753.13   852 1.01
+#> tau                                                 1.51   954 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:39:22 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 15:39:30 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

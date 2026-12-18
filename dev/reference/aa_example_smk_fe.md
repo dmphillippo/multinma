@@ -68,17 +68,17 @@ smk_fit_FE
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                               mean se_mean   sd     2.5%      25%      50%
-#> d[Group counselling]          0.84    0.00 0.17     0.48     0.72     0.83
-#> d[Individual counselling]     0.76    0.00 0.06     0.65     0.72     0.76
-#> d[Self-help]                  0.22    0.00 0.13    -0.02     0.14     0.22
-#> lp__                      -5859.37    0.09 3.75 -5867.61 -5861.68 -5859.08
+#> d[Group counselling]          0.84    0.00 0.18     0.49     0.72     0.84
+#> d[Individual counselling]     0.77    0.00 0.06     0.65     0.73     0.77
+#> d[Self-help]                  0.22    0.00 0.13    -0.02     0.14     0.23
+#> lp__                      -5859.35    0.09 3.71 -5867.34 -5861.60 -5859.03
 #>                                75%    97.5% n_eff Rhat
-#> d[Group counselling]          0.95     1.17  2090    1
-#> d[Individual counselling]     0.80     0.88  1741    1
-#> d[Self-help]                  0.30     0.47  2065    1
-#> lp__                      -5856.66 -5853.25  1573    1
+#> d[Group counselling]          0.96     1.18  2222    1
+#> d[Individual counselling]     0.81     0.88  1819    1
+#> d[Self-help]                  0.31     0.47  2751    1
+#> lp__                      -5856.73 -5853.20  1855    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 10:38:16 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 15:38:43 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

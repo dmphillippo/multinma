@@ -97,266 +97,266 @@ marginal_effects(smk_fit_RE, mtype = "difference")
 #> ---------------------------------------------------------------------- Study: 1 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[1: Group counselling]      0.11 0.06  0.01 0.06 0.10 0.14  0.27     2051
-#> marg[1: Individual counselling] 0.07 0.03  0.02 0.05 0.06 0.09  0.15     1439
-#> marg[1: Self-help]              0.04 0.04 -0.01 0.02 0.03 0.06  0.14     2076
+#> marg[1: Group counselling]      0.11 0.06  0.01 0.06 0.09 0.14  0.26     2374
+#> marg[1: Individual counselling] 0.07 0.03  0.02 0.05 0.07 0.09  0.15     2003
+#> marg[1: Self-help]              0.04 0.04 -0.02 0.01 0.03 0.06  0.14     2316
 #>                                 Tail_ESS Rhat
-#> marg[1: Group counselling]          2383    1
-#> marg[1: Individual counselling]     2343    1
-#> marg[1: Self-help]                  2677    1
+#> marg[1: Group counselling]          2750    1
+#> marg[1: Individual counselling]     2777    1
+#> marg[1: Self-help]                  2601    1
 #> 
 #> ---------------------------------------------------------------------- Study: 2 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[2: Group counselling]      0.12 0.08  0.02 0.06 0.11 0.16  0.32     2782
-#> marg[2: Individual counselling] 0.08 0.05  0.02 0.05 0.07 0.11  0.20     2744
-#> marg[2: Self-help]              0.04 0.05 -0.02 0.02 0.04 0.06  0.16     2420
+#> marg[2: Group counselling]      0.12 0.08  0.02 0.06 0.10 0.16  0.32     3422
+#> marg[2: Individual counselling] 0.09 0.05  0.02 0.05 0.07 0.11  0.21     3215
+#> marg[2: Self-help]              0.04 0.05 -0.02 0.01 0.03 0.06  0.17     2770
 #>                                 Tail_ESS Rhat
-#> marg[2: Group counselling]          2691    1
-#> marg[2: Individual counselling]     2397    1
-#> marg[2: Self-help]                  2675    1
+#> marg[2: Group counselling]          3133    1
+#> marg[2: Individual counselling]     2927    1
+#> marg[2: Self-help]                  2801    1
 #> 
 #> ---------------------------------------------------------------------- Study: 3 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[3: Group counselling]      0.16 0.08  0.03 0.10 0.15 0.21  0.36     1930
-#> marg[3: Individual counselling] 0.11 0.04  0.04 0.08 0.11 0.13  0.20     1259
-#> marg[3: Self-help]              0.06 0.06 -0.02 0.03 0.06 0.09  0.20     1980
+#> marg[3: Group counselling]      0.16 0.09  0.03 0.10 0.15 0.21  0.36     2290
+#> marg[3: Individual counselling] 0.11 0.04  0.04 0.08 0.11 0.14  0.20     1552
+#> marg[3: Self-help]              0.06 0.06 -0.02 0.02 0.06 0.09  0.20     2165
 #>                                 Tail_ESS Rhat
-#> marg[3: Group counselling]          2220    1
-#> marg[3: Individual counselling]     2100    1
-#> marg[3: Self-help]                  2316    1
+#> marg[3: Group counselling]          2653    1
+#> marg[3: Individual counselling]     2236    1
+#> marg[3: Self-help]                  2450    1
 #> 
 #> ---------------------------------------------------------------------- Study: 4 ---- 
 #> 
 #>                                 mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[4: Group counselling]      0.04 0.03 0.00 0.02 0.03 0.05  0.13     2689
-#> marg[4: Individual counselling] 0.02 0.02 0.01 0.01 0.02 0.03  0.06     2501
-#> marg[4: Self-help]              0.01 0.02 0.00 0.00 0.01 0.02  0.06     2299
+#> marg[4: Group counselling]      0.04 0.04 0.00 0.02 0.03 0.05  0.14     3172
+#> marg[4: Individual counselling] 0.03 0.02 0.01 0.01 0.02 0.03  0.07     3448
+#> marg[4: Self-help]              0.01 0.02 0.00 0.00 0.01 0.02  0.06     2625
 #>                                 Tail_ESS Rhat
-#> marg[4: Group counselling]          2966    1
-#> marg[4: Individual counselling]     2646    1
-#> marg[4: Self-help]                  2639    1
+#> marg[4: Group counselling]          2930    1
+#> marg[4: Individual counselling]     3127    1
+#> marg[4: Self-help]                  2702    1
 #> 
 #> ---------------------------------------------------------------------- Study: 5 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[5: Group counselling]      0.16 0.08  0.03 0.10 0.15 0.21  0.36     1925
-#> marg[5: Individual counselling] 0.11 0.04  0.04 0.08 0.11 0.13  0.20     1275
-#> marg[5: Self-help]              0.06 0.06 -0.02 0.03 0.06 0.09  0.20     1998
+#> marg[5: Group counselling]      0.16 0.09  0.03 0.10 0.15 0.21  0.36     2270
+#> marg[5: Individual counselling] 0.11 0.04  0.04 0.08 0.11 0.14  0.20     1549
+#> marg[5: Self-help]              0.06 0.06 -0.02 0.02 0.05 0.09  0.20     2175
 #>                                 Tail_ESS Rhat
-#> marg[5: Group counselling]          2273    1
-#> marg[5: Individual counselling]     2097    1
-#> marg[5: Self-help]                  2146    1
+#> marg[5: Group counselling]          2715    1
+#> marg[5: Individual counselling]     2268    1
+#> marg[5: Self-help]                  2535    1
 #> 
 #> ---------------------------------------------------------------------- Study: 6 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[6: Group counselling]      0.07 0.06  0.01 0.03 0.06 0.10  0.22     2861
-#> marg[6: Individual counselling] 0.05 0.03  0.01 0.02 0.04 0.06  0.12     2867
-#> marg[6: Self-help]              0.03 0.03 -0.01 0.01 0.02 0.04  0.10     2333
+#> marg[6: Group counselling]      0.07 0.05  0.01 0.03 0.06 0.10  0.21     3272
+#> marg[6: Individual counselling] 0.05 0.03  0.01 0.02 0.04 0.06  0.12     2960
+#> marg[6: Self-help]              0.03 0.03 -0.01 0.01 0.02 0.04  0.10     2539
 #>                                 Tail_ESS Rhat
-#> marg[6: Group counselling]          2963    1
-#> marg[6: Individual counselling]     2809    1
-#> marg[6: Self-help]                  2634    1
+#> marg[6: Group counselling]          2834    1
+#> marg[6: Individual counselling]     2191    1
+#> marg[6: Self-help]                  2916    1
 #> 
 #> ---------------------------------------------------------------------- Study: 7 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[7: Group counselling]      0.09 0.06  0.01 0.05 0.08 0.12  0.24     2284
-#> marg[7: Individual counselling] 0.06 0.03  0.02 0.04 0.06 0.07  0.13     1639
-#> marg[7: Self-help]              0.03 0.03 -0.01 0.01 0.03 0.05  0.12     2144
+#> marg[7: Group counselling]      0.09 0.06  0.01 0.05 0.08 0.12  0.23     2926
+#> marg[7: Individual counselling] 0.06 0.03  0.02 0.04 0.06 0.08  0.13     2544
+#> marg[7: Self-help]              0.03 0.03 -0.01 0.01 0.03 0.05  0.11     2441
 #>                                 Tail_ESS Rhat
-#> marg[7: Group counselling]          2719    1
-#> marg[7: Individual counselling]     2091    1
-#> marg[7: Self-help]                  2690    1
+#> marg[7: Group counselling]          2968    1
+#> marg[7: Individual counselling]     2813    1
+#> marg[7: Self-help]                  2705    1
 #> 
 #> ---------------------------------------------------------------------- Study: 8 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[8: Group counselling]      0.12 0.08  0.01 0.06 0.10 0.16  0.31     2597
-#> marg[8: Individual counselling] 0.08 0.04  0.02 0.05 0.07 0.10  0.17     1897
-#> marg[8: Self-help]              0.05 0.04 -0.01 0.02 0.04 0.07  0.16     2175
+#> marg[8: Group counselling]      0.12 0.08  0.01 0.06 0.10 0.16  0.31     2936
+#> marg[8: Individual counselling] 0.08 0.04  0.02 0.05 0.07 0.10  0.17     2682
+#> marg[8: Self-help]              0.04 0.04 -0.02 0.01 0.04 0.06  0.16     2522
 #>                                 Tail_ESS Rhat
-#> marg[8: Group counselling]          2592    1
-#> marg[8: Individual counselling]     2453    1
-#> marg[8: Self-help]                  2853    1
+#> marg[8: Group counselling]          2348    1
+#> marg[8: Individual counselling]     2608    1
+#> marg[8: Self-help]                  2913    1
 #> 
 #> ---------------------------------------------------------------------- Study: 9 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[9: Group counselling]      0.19 0.10  0.03 0.12 0.18 0.25  0.41     2101
-#> marg[9: Individual counselling] 0.13 0.05  0.05 0.09 0.13 0.16  0.25     1540
-#> marg[9: Self-help]              0.08 0.07 -0.02 0.03 0.07 0.11  0.25     2082
+#> marg[9: Group counselling]      0.19 0.10  0.03 0.12 0.18 0.25  0.41     2462
+#> marg[9: Individual counselling] 0.13 0.05  0.05 0.10 0.13 0.17  0.25     1995
+#> marg[9: Self-help]              0.08 0.07 -0.03 0.03 0.07 0.12  0.25     2355
 #>                                 Tail_ESS Rhat
-#> marg[9: Group counselling]          2584    1
-#> marg[9: Individual counselling]     2092    1
-#> marg[9: Self-help]                  2584    1
+#> marg[9: Group counselling]          2640    1
+#> marg[9: Individual counselling]     2423    1
+#> marg[9: Self-help]                  2759    1
 #> 
 #> --------------------------------------------------------------------- Study: 10 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[10: Group counselling]      0.17 0.09  0.03 0.11 0.16 0.22  0.38     1925
-#> marg[10: Individual counselling] 0.12 0.04  0.04 0.09 0.11 0.14  0.20     1243
-#> marg[10: Self-help]              0.07 0.06 -0.02 0.03 0.06 0.10  0.21     1960
+#> marg[10: Group counselling]      0.17 0.09  0.03 0.11 0.16 0.22  0.37     2249
+#> marg[10: Individual counselling] 0.12 0.04  0.05 0.09 0.11 0.14  0.21     1541
+#> marg[10: Self-help]              0.07 0.06 -0.03 0.02 0.06 0.10  0.21     2121
 #>                                  Tail_ESS Rhat
-#> marg[10: Group counselling]          2076    1
-#> marg[10: Individual counselling]     2196    1
-#> marg[10: Self-help]                  2249    1
+#> marg[10: Group counselling]          2612    1
+#> marg[10: Individual counselling]     2071    1
+#> marg[10: Self-help]                  2362    1
 #> 
 #> --------------------------------------------------------------------- Study: 11 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[11: Group counselling]      0.05 0.04  0.01 0.03 0.05 0.07  0.15     2080
-#> marg[11: Individual counselling] 0.03 0.02  0.01 0.02 0.03 0.04  0.07     1552
-#> marg[11: Self-help]              0.02 0.02 -0.01 0.01 0.02 0.03  0.06     1974
+#> marg[11: Group counselling]      0.05 0.04  0.01 0.03 0.05 0.07  0.14     2390
+#> marg[11: Individual counselling] 0.03 0.02  0.01 0.02 0.03 0.04  0.07     1954
+#> marg[11: Self-help]              0.02 0.02 -0.01 0.01 0.02 0.03  0.07     2125
 #>                                  Tail_ESS Rhat
-#> marg[11: Group counselling]          2511    1
-#> marg[11: Individual counselling]     2240    1
-#> marg[11: Self-help]                  2250    1
+#> marg[11: Group counselling]          2659    1
+#> marg[11: Individual counselling]     2666    1
+#> marg[11: Self-help]                  2291    1
 #> 
 #> --------------------------------------------------------------------- Study: 12 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[12: Group counselling]      0.16 0.08  0.02 0.10 0.15 0.20  0.35     1900
-#> marg[12: Individual counselling] 0.11 0.04  0.04 0.08 0.10 0.13  0.19     1206
-#> marg[12: Self-help]              0.06 0.05 -0.02 0.02 0.05 0.09  0.20     1975
+#> marg[12: Group counselling]      0.16 0.08  0.02 0.10 0.15 0.21  0.35     2249
+#> marg[12: Individual counselling] 0.11 0.04  0.04 0.08 0.10 0.13  0.20     1524
+#> marg[12: Self-help]              0.06 0.05 -0.02 0.02 0.05 0.09  0.19     2155
 #>                                  Tail_ESS Rhat
-#> marg[12: Group counselling]          2416    1
-#> marg[12: Individual counselling]     1894    1
-#> marg[12: Self-help]                  2276    1
+#> marg[12: Group counselling]          2705    1
+#> marg[12: Individual counselling]     2113    1
+#> marg[12: Self-help]                  2587    1
 #> 
 #> --------------------------------------------------------------------- Study: 13 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[13: Group counselling]      0.12 0.08  0.02 0.06 0.10 0.16  0.31     2265
-#> marg[13: Individual counselling] 0.08 0.04  0.02 0.05 0.07 0.10  0.17     1898
-#> marg[13: Self-help]              0.05 0.04 -0.01 0.02 0.04 0.07  0.16     2149
+#> marg[13: Group counselling]      0.12 0.08  0.02 0.06 0.10 0.16  0.31     2482
+#> marg[13: Individual counselling] 0.08 0.04  0.02 0.05 0.07 0.10  0.17     1951
+#> marg[13: Self-help]              0.04 0.05 -0.02 0.01 0.04 0.07  0.16     2205
 #>                                  Tail_ESS Rhat
-#> marg[13: Group counselling]          2461    1
-#> marg[13: Individual counselling]     2127    1
-#> marg[13: Self-help]                  2858    1
+#> marg[13: Group counselling]          3023    1
+#> marg[13: Individual counselling]     2719    1
+#> marg[13: Self-help]                  2661    1
 #> 
 #> --------------------------------------------------------------------- Study: 14 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[14: Group counselling]      0.14 0.08  0.02 0.08 0.13 0.18  0.32     1961
-#> marg[14: Individual counselling] 0.09 0.04  0.03 0.07 0.09 0.11  0.18     1356
-#> marg[14: Self-help]              0.05 0.05 -0.02 0.02 0.05 0.08  0.18     1995
+#> marg[14: Group counselling]      0.14 0.08  0.02 0.08 0.13 0.18  0.32     2301
+#> marg[14: Individual counselling] 0.09 0.04  0.03 0.07 0.09 0.12  0.18     1691
+#> marg[14: Self-help]              0.05 0.05 -0.02 0.02 0.04 0.08  0.17     2159
 #>                                  Tail_ESS Rhat
-#> marg[14: Group counselling]          2248    1
-#> marg[14: Individual counselling]     1914    1
-#> marg[14: Self-help]                  2418    1
+#> marg[14: Group counselling]          2769    1
+#> marg[14: Individual counselling]     2284    1
+#> marg[14: Self-help]                  2491    1
 #> 
 #> --------------------------------------------------------------------- Study: 15 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[15: Group counselling]      0.12 0.07  0.01 0.06 0.10 0.16  0.29     2739
-#> marg[15: Individual counselling] 0.08 0.05  0.01 0.05 0.07 0.11  0.19     2000
-#> marg[15: Self-help]              0.05 0.05 -0.02 0.01 0.03 0.07  0.17     2381
+#> marg[15: Group counselling]      0.11 0.07  0.01 0.06 0.10 0.15  0.28     3074
+#> marg[15: Individual counselling] 0.08 0.05  0.01 0.05 0.07 0.11  0.19     2765
+#> marg[15: Self-help]              0.04 0.05 -0.02 0.01 0.03 0.07  0.16     2577
 #>                                  Tail_ESS Rhat
-#> marg[15: Group counselling]          2831    1
-#> marg[15: Individual counselling]     2613    1
-#> marg[15: Self-help]                  2711    1
+#> marg[15: Group counselling]          2166    1
+#> marg[15: Individual counselling]     2381    1
+#> marg[15: Self-help]                  2797    1
 #> 
 #> --------------------------------------------------------------------- Study: 16 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[16: Group counselling]      0.12 0.07  0.02 0.07 0.11 0.16  0.30     2135
-#> marg[16: Individual counselling] 0.08 0.04  0.02 0.05 0.07 0.10  0.17     1622
-#> marg[16: Self-help]              0.05 0.04 -0.01 0.02 0.04 0.06  0.15     2017
+#> marg[16: Group counselling]      0.12 0.07  0.02 0.07 0.11 0.16  0.30     2548
+#> marg[16: Individual counselling] 0.08 0.04  0.03 0.06 0.08 0.10  0.17     1992
+#> marg[16: Self-help]              0.04 0.04 -0.02 0.02 0.04 0.06  0.15     2255
 #>                                  Tail_ESS Rhat
-#> marg[16: Group counselling]          2594    1
-#> marg[16: Individual counselling]     2400    1
-#> marg[16: Self-help]                  2332    1
+#> marg[16: Group counselling]          2892    1
+#> marg[16: Individual counselling]     2776    1
+#> marg[16: Self-help]                  2213    1
 #> 
 #> --------------------------------------------------------------------- Study: 17 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[17: Group counselling]      0.14 0.08  0.02 0.09 0.13 0.18  0.32     1887
-#> marg[17: Individual counselling] 0.09 0.04  0.03 0.07 0.09 0.11  0.17     1183
-#> marg[17: Self-help]              0.06 0.05 -0.02 0.02 0.05 0.08  0.18     1976
+#> marg[17: Group counselling]      0.14 0.08  0.02 0.09 0.13 0.19  0.32     2233
+#> marg[17: Individual counselling] 0.10 0.04  0.04 0.07 0.09 0.12  0.17     1515
+#> marg[17: Self-help]              0.05 0.05 -0.02 0.02 0.05 0.08  0.17     2139
 #>                                  Tail_ESS Rhat
-#> marg[17: Group counselling]          2341    1
-#> marg[17: Individual counselling]     2046    1
-#> marg[17: Self-help]                  2302    1
+#> marg[17: Group counselling]          2675    1
+#> marg[17: Individual counselling]     2139    1
+#> marg[17: Self-help]                  2549    1
 #> 
 #> --------------------------------------------------------------------- Study: 18 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[18: Group counselling]      0.13 0.07  0.02 0.07 0.11 0.17  0.31     2057
-#> marg[18: Individual counselling] 0.08 0.03  0.03 0.06 0.08 0.10  0.16     1346
-#> marg[18: Self-help]              0.05 0.05 -0.01 0.02 0.04 0.07  0.16     2036
+#> marg[18: Group counselling]      0.13 0.07  0.02 0.07 0.11 0.17  0.31     2389
+#> marg[18: Individual counselling] 0.08 0.03  0.03 0.06 0.08 0.10  0.16     1764
+#> marg[18: Self-help]              0.05 0.05 -0.02 0.02 0.04 0.07  0.17     2233
 #>                                  Tail_ESS Rhat
-#> marg[18: Group counselling]          2358    1
-#> marg[18: Individual counselling]     2255    1
-#> marg[18: Self-help]                  2235    1
+#> marg[18: Group counselling]          2907    1
+#> marg[18: Individual counselling]     2516    1
+#> marg[18: Self-help]                  2706    1
 #> 
 #> --------------------------------------------------------------------- Study: 19 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[19: Group counselling]      0.19 0.09  0.03 0.12 0.18 0.24  0.40     1902
-#> marg[19: Individual counselling] 0.13 0.05  0.05 0.10 0.13 0.16  0.23     1209
-#> marg[19: Self-help]              0.08 0.06 -0.03 0.03 0.07 0.11  0.23     1961
+#> marg[19: Group counselling]      0.19 0.09  0.03 0.12 0.18 0.24  0.39     2288
+#> marg[19: Individual counselling] 0.13 0.05  0.05 0.10 0.13 0.16  0.23     1572
+#> marg[19: Self-help]              0.07 0.07 -0.03 0.03 0.07 0.11  0.23     2179
 #>                                  Tail_ESS Rhat
-#> marg[19: Group counselling]          2218    1
-#> marg[19: Individual counselling]     2033    1
-#> marg[19: Self-help]                  2179    1
+#> marg[19: Group counselling]          2693    1
+#> marg[19: Individual counselling]     2332    1
+#> marg[19: Self-help]                  2578    1
 #> 
 #> --------------------------------------------------------------------- Study: 20 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[20: Group counselling]      0.11 0.06  0.01 0.06 0.10 0.14  0.26     1920
-#> marg[20: Individual counselling] 0.07 0.03  0.02 0.05 0.07 0.08  0.13     1209
-#> marg[20: Self-help]              0.04 0.04 -0.01 0.01 0.03 0.06  0.13     1973
+#> marg[20: Group counselling]      0.11 0.06  0.02 0.06 0.10 0.14  0.25     2262
+#> marg[20: Individual counselling] 0.07 0.03  0.03 0.05 0.07 0.08  0.13     1541
+#> marg[20: Self-help]              0.04 0.04 -0.01 0.01 0.03 0.06  0.13     2163
 #>                                  Tail_ESS Rhat
-#> marg[20: Group counselling]          2195    1
-#> marg[20: Individual counselling]     1952    1
-#> marg[20: Self-help]                  2330    1
+#> marg[20: Group counselling]          2837    1
+#> marg[20: Individual counselling]     2341    1
+#> marg[20: Self-help]                  2561    1
 #> 
 #> --------------------------------------------------------------------- Study: 21 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[21: Group counselling]      0.23 0.10  0.04 0.16 0.22 0.29  0.43     2293
-#> marg[21: Individual counselling] 0.17 0.06  0.05 0.13 0.17 0.21  0.28     1681
-#> marg[21: Self-help]              0.10 0.08 -0.05 0.04 0.09 0.14  0.27     2269
+#> marg[21: Group counselling]      0.22 0.10  0.04 0.15 0.22 0.29  0.42     2706
+#> marg[21: Individual counselling] 0.17 0.06  0.06 0.13 0.17 0.21  0.29     2306
+#> marg[21: Self-help]              0.09 0.08 -0.06 0.04 0.09 0.14  0.27     2499
 #>                                  Tail_ESS Rhat
-#> marg[21: Group counselling]          2616    1
-#> marg[21: Individual counselling]     2260    1
-#> marg[21: Self-help]                  2749    1
+#> marg[21: Group counselling]          2921    1
+#> marg[21: Individual counselling]     2833    1
+#> marg[21: Self-help]                  2844    1
 #> 
 #> --------------------------------------------------------------------- Study: 22 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[22: Group counselling]      0.13 0.08  0.02 0.07 0.12 0.18  0.33     2946
-#> marg[22: Individual counselling] 0.09 0.06  0.02 0.05 0.08 0.13  0.23     2331
-#> marg[22: Self-help]              0.05 0.05 -0.02 0.02 0.04 0.07  0.17     2545
+#> marg[22: Group counselling]      0.13 0.08  0.02 0.07 0.12 0.18  0.33     3447
+#> marg[22: Individual counselling] 0.10 0.06  0.02 0.06 0.09 0.13  0.23     3510
+#> marg[22: Self-help]              0.05 0.05 -0.03 0.02 0.04 0.07  0.18     2801
 #>                                  Tail_ESS Rhat
-#> marg[22: Group counselling]          2743    1
-#> marg[22: Individual counselling]     2186    1
-#> marg[22: Self-help]                  2916    1
+#> marg[22: Group counselling]          2835    1
+#> marg[22: Individual counselling]     3012    1
+#> marg[22: Self-help]                  2633    1
 #> 
 #> --------------------------------------------------------------------- Study: 23 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[23: Group counselling]      0.14 0.09  0.02 0.08 0.13 0.19  0.36     2677
-#> marg[23: Individual counselling] 0.10 0.06  0.02 0.06 0.09 0.13  0.23     2605
-#> marg[23: Self-help]              0.06 0.06 -0.02 0.02 0.04 0.08  0.21     2183
+#> marg[23: Group counselling]      0.14 0.09  0.02 0.08 0.13 0.19  0.35     3602
+#> marg[23: Individual counselling] 0.10 0.06  0.02 0.06 0.09 0.14  0.23     3332
+#> marg[23: Self-help]              0.06 0.06 -0.03 0.02 0.04 0.08  0.21     2611
 #>                                  Tail_ESS Rhat
-#> marg[23: Group counselling]          2183    1
-#> marg[23: Individual counselling]     2608    1
-#> marg[23: Self-help]                  2482    1
+#> marg[23: Group counselling]          2604    1
+#> marg[23: Individual counselling]     2686    1
+#> marg[23: Self-help]                  2552    1
 #> 
 #> --------------------------------------------------------------------- Study: 24 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[24: Group counselling]      0.11 0.08  0.01 0.05 0.09 0.14  0.30     3094
-#> marg[24: Individual counselling] 0.07 0.05  0.01 0.04 0.06 0.10  0.19     2744
-#> marg[24: Self-help]              0.04 0.05 -0.01 0.01 0.03 0.06  0.17     2470
+#> marg[24: Group counselling]      0.11 0.08  0.01 0.05 0.09 0.14  0.30     3608
+#> marg[24: Individual counselling] 0.07 0.05  0.01 0.04 0.06 0.10  0.20     3240
+#> marg[24: Self-help]              0.04 0.05 -0.02 0.01 0.03 0.06  0.17     2810
 #>                                  Tail_ESS Rhat
-#> marg[24: Group counselling]          2425    1
-#> marg[24: Individual counselling]     2804    1
-#> marg[24: Self-help]                  2839    1
+#> marg[24: Group counselling]          2649    1
+#> marg[24: Individual counselling]     2578    1
+#> marg[24: Self-help]                  2889    1
 #> 
 
 # Since there are no covariates in the model, the marginal and conditional
@@ -365,276 +365,276 @@ marginal_effects(smk_fit_RE, mtype = "link")
 #> ---------------------------------------------------------------------- Study: 1 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[1: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[1: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[1: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[1: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[1: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[1: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                 Tail_ESS Rhat
-#> marg[1: Group counselling]          2195    1
-#> marg[1: Individual counselling]     2093    1
-#> marg[1: Self-help]                  2198    1
+#> marg[1: Group counselling]          2677    1
+#> marg[1: Individual counselling]     2133    1
+#> marg[1: Self-help]                  2525    1
 #> 
 #> ---------------------------------------------------------------------- Study: 2 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[2: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[2: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[2: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[2: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[2: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[2: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                 Tail_ESS Rhat
-#> marg[2: Group counselling]          2195    1
-#> marg[2: Individual counselling]     2093    1
-#> marg[2: Self-help]                  2198    1
+#> marg[2: Group counselling]          2677    1
+#> marg[2: Individual counselling]     2133    1
+#> marg[2: Self-help]                  2525    1
 #> 
 #> ---------------------------------------------------------------------- Study: 3 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[3: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[3: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[3: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[3: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[3: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[3: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                 Tail_ESS Rhat
-#> marg[3: Group counselling]          2195    1
-#> marg[3: Individual counselling]     2093    1
-#> marg[3: Self-help]                  2198    1
+#> marg[3: Group counselling]          2677    1
+#> marg[3: Individual counselling]     2133    1
+#> marg[3: Self-help]                  2525    1
 #> 
 #> ---------------------------------------------------------------------- Study: 4 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[4: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[4: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[4: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[4: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[4: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[4: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                 Tail_ESS Rhat
-#> marg[4: Group counselling]          2195    1
-#> marg[4: Individual counselling]     2093    1
-#> marg[4: Self-help]                  2198    1
+#> marg[4: Group counselling]          2677    1
+#> marg[4: Individual counselling]     2133    1
+#> marg[4: Self-help]                  2525    1
 #> 
 #> ---------------------------------------------------------------------- Study: 5 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[5: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[5: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[5: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[5: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[5: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[5: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                 Tail_ESS Rhat
-#> marg[5: Group counselling]          2195    1
-#> marg[5: Individual counselling]     2093    1
-#> marg[5: Self-help]                  2198    1
+#> marg[5: Group counselling]          2677    1
+#> marg[5: Individual counselling]     2133    1
+#> marg[5: Self-help]                  2525    1
 #> 
 #> ---------------------------------------------------------------------- Study: 6 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[6: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[6: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[6: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[6: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[6: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[6: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                 Tail_ESS Rhat
-#> marg[6: Group counselling]          2195    1
-#> marg[6: Individual counselling]     2093    1
-#> marg[6: Self-help]                  2198    1
+#> marg[6: Group counselling]          2677    1
+#> marg[6: Individual counselling]     2133    1
+#> marg[6: Self-help]                  2525    1
 #> 
 #> ---------------------------------------------------------------------- Study: 7 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[7: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[7: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[7: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[7: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[7: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[7: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                 Tail_ESS Rhat
-#> marg[7: Group counselling]          2195    1
-#> marg[7: Individual counselling]     2093    1
-#> marg[7: Self-help]                  2198    1
+#> marg[7: Group counselling]          2677    1
+#> marg[7: Individual counselling]     2133    1
+#> marg[7: Self-help]                  2525    1
 #> 
 #> ---------------------------------------------------------------------- Study: 8 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[8: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[8: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[8: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[8: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[8: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[8: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                 Tail_ESS Rhat
-#> marg[8: Group counselling]          2195    1
-#> marg[8: Individual counselling]     2093    1
-#> marg[8: Self-help]                  2198    1
+#> marg[8: Group counselling]          2677    1
+#> marg[8: Individual counselling]     2133    1
+#> marg[8: Self-help]                  2525    1
 #> 
 #> ---------------------------------------------------------------------- Study: 9 ---- 
 #> 
 #>                                 mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[9: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[9: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[9: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[9: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[9: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[9: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                 Tail_ESS Rhat
-#> marg[9: Group counselling]          2195    1
-#> marg[9: Individual counselling]     2093    1
-#> marg[9: Self-help]                  2198    1
+#> marg[9: Group counselling]          2677    1
+#> marg[9: Individual counselling]     2133    1
+#> marg[9: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 10 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[10: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[10: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[10: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[10: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[10: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[10: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[10: Group counselling]          2195    1
-#> marg[10: Individual counselling]     2093    1
-#> marg[10: Self-help]                  2198    1
+#> marg[10: Group counselling]          2677    1
+#> marg[10: Individual counselling]     2133    1
+#> marg[10: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 11 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[11: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[11: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[11: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[11: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[11: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[11: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[11: Group counselling]          2195    1
-#> marg[11: Individual counselling]     2093    1
-#> marg[11: Self-help]                  2198    1
+#> marg[11: Group counselling]          2677    1
+#> marg[11: Individual counselling]     2133    1
+#> marg[11: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 12 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[12: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[12: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[12: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[12: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[12: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[12: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[12: Group counselling]          2195    1
-#> marg[12: Individual counselling]     2093    1
-#> marg[12: Self-help]                  2198    1
+#> marg[12: Group counselling]          2677    1
+#> marg[12: Individual counselling]     2133    1
+#> marg[12: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 13 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[13: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[13: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[13: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[13: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[13: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[13: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[13: Group counselling]          2195    1
-#> marg[13: Individual counselling]     2093    1
-#> marg[13: Self-help]                  2198    1
+#> marg[13: Group counselling]          2677    1
+#> marg[13: Individual counselling]     2133    1
+#> marg[13: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 14 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[14: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[14: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[14: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[14: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[14: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[14: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[14: Group counselling]          2195    1
-#> marg[14: Individual counselling]     2093    1
-#> marg[14: Self-help]                  2198    1
+#> marg[14: Group counselling]          2677    1
+#> marg[14: Individual counselling]     2133    1
+#> marg[14: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 15 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[15: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[15: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[15: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[15: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[15: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[15: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[15: Group counselling]          2195    1
-#> marg[15: Individual counselling]     2093    1
-#> marg[15: Self-help]                  2198    1
+#> marg[15: Group counselling]          2677    1
+#> marg[15: Individual counselling]     2133    1
+#> marg[15: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 16 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[16: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[16: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[16: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[16: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[16: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[16: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[16: Group counselling]          2195    1
-#> marg[16: Individual counselling]     2093    1
-#> marg[16: Self-help]                  2198    1
+#> marg[16: Group counselling]          2677    1
+#> marg[16: Individual counselling]     2133    1
+#> marg[16: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 17 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[17: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[17: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[17: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[17: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[17: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[17: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[17: Group counselling]          2195    1
-#> marg[17: Individual counselling]     2093    1
-#> marg[17: Self-help]                  2198    1
+#> marg[17: Group counselling]          2677    1
+#> marg[17: Individual counselling]     2133    1
+#> marg[17: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 18 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[18: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[18: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[18: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[18: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[18: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[18: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[18: Group counselling]          2195    1
-#> marg[18: Individual counselling]     2093    1
-#> marg[18: Self-help]                  2198    1
+#> marg[18: Group counselling]          2677    1
+#> marg[18: Individual counselling]     2133    1
+#> marg[18: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 19 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[19: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[19: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[19: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[19: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[19: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[19: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[19: Group counselling]          2195    1
-#> marg[19: Individual counselling]     2093    1
-#> marg[19: Self-help]                  2198    1
+#> marg[19: Group counselling]          2677    1
+#> marg[19: Individual counselling]     2133    1
+#> marg[19: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 20 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[20: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[20: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[20: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[20: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[20: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[20: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[20: Group counselling]          2195    1
-#> marg[20: Individual counselling]     2093    1
-#> marg[20: Self-help]                  2198    1
+#> marg[20: Group counselling]          2677    1
+#> marg[20: Individual counselling]     2133    1
+#> marg[20: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 21 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[21: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[21: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[21: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[21: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[21: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[21: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[21: Group counselling]          2195    1
-#> marg[21: Individual counselling]     2093    1
-#> marg[21: Self-help]                  2198    1
+#> marg[21: Group counselling]          2677    1
+#> marg[21: Individual counselling]     2133    1
+#> marg[21: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 22 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[22: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[22: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[22: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[22: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[22: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[22: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[22: Group counselling]          2195    1
-#> marg[22: Individual counselling]     2093    1
-#> marg[22: Self-help]                  2198    1
+#> marg[22: Group counselling]          2677    1
+#> marg[22: Individual counselling]     2133    1
+#> marg[22: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 23 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[23: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[23: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[23: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[23: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[23: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[23: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[23: Group counselling]          2195    1
-#> marg[23: Individual counselling]     2093    1
-#> marg[23: Self-help]                  2198    1
+#> marg[23: Group counselling]          2677    1
+#> marg[23: Individual counselling]     2133    1
+#> marg[23: Self-help]                  2525    1
 #> 
 #> --------------------------------------------------------------------- Study: 24 ---- 
 #> 
 #>                                  mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[24: Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> marg[24: Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> marg[24: Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> marg[24: Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> marg[24: Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> marg[24: Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                                  Tail_ESS Rhat
-#> marg[24: Group counselling]          2195    1
-#> marg[24: Individual counselling]     2093    1
-#> marg[24: Self-help]                  2198    1
+#> marg[24: Group counselling]          2677    1
+#> marg[24: Individual counselling]     2133    1
+#> marg[24: Self-help]                  2525    1
 #> 
 relative_effects(smk_fit_RE)
 #>                           mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> d[Group counselling]      1.10 0.44  0.25 0.82 1.09 1.37  2.02     1888
-#> d[Individual counselling] 0.84 0.24  0.38 0.68 0.83 0.99  1.31     1184
-#> d[Self-help]              0.51 0.39 -0.24 0.25 0.50 0.75  1.34     1962
+#> d[Group counselling]      1.10 0.44  0.26 0.80 1.09 1.39  1.98     2237
+#> d[Individual counselling] 0.85 0.23  0.40 0.69 0.84 1.00  1.32     1500
+#> d[Self-help]              0.49 0.40 -0.29 0.23 0.49 0.75  1.33     2150
 #>                           Tail_ESS Rhat
-#> d[Group counselling]          2195    1
-#> d[Individual counselling]     2093    1
-#> d[Self-help]                  2198    1
+#> d[Group counselling]          2677    1
+#> d[Individual counselling]     2133    1
+#> d[Self-help]                  2525    1
 
 # Marginal risk differences in a population with 67 observed events out of
 # 566 individuals on No Intervention, corresponding to a Beta(67, 566 - 67)
@@ -644,13 +644,13 @@ relative_effects(smk_fit_RE)
                                baseline_type = "response",
                                mtype = "difference"))
 #>                              mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[Group counselling]      0.18 0.09  0.03 0.11 0.17 0.23  0.38     1893
-#> marg[Individual counselling] 0.12 0.04  0.04 0.09 0.12 0.15  0.22     1219
-#> marg[Self-help]              0.07 0.06 -0.02 0.03 0.06 0.10  0.22     1961
+#> marg[Group counselling]      0.18 0.09  0.03 0.11 0.17 0.23  0.38     2253
+#> marg[Individual counselling] 0.12 0.04  0.05 0.09 0.12 0.15  0.22     1578
+#> marg[Self-help]              0.07 0.06 -0.03 0.03 0.06 0.10  0.22     2162
 #>                              Tail_ESS Rhat
-#> marg[Group counselling]          2206    1
-#> marg[Individual counselling]     2157    1
-#> marg[Self-help]                  2169    1
+#> marg[Group counselling]          2620    1
+#> marg[Individual counselling]     2215    1
+#> marg[Self-help]                  2469    1
 plot(smk_rd_RE)
 
 # }
@@ -666,11 +666,11 @@ if (!exists("pso_fit")) example("example_pso_mlnmr", run.donttest = TRUE)
 #> ---------------------------------------------------------------- Study: FIXTURE ---- 
 #> 
 #>                        mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> marg[FIXTURE: ETN]     1.63 0.09 1.47 1.58 1.63 1.69  1.80     4985     3520
-#> marg[FIXTURE: IXE_Q2W] 2.98 0.09 2.81 2.92 2.99 3.05  3.16     5914     3397
-#> marg[FIXTURE: IXE_Q4W] 2.58 0.09 2.41 2.52 2.57 2.64  2.75     6153     3140
-#> marg[FIXTURE: SEC_150] 2.18 0.11 1.96 2.11 2.18 2.26  2.41     4736     3411
-#> marg[FIXTURE: SEC_300] 2.49 0.12 2.25 2.41 2.48 2.57  2.72     5447     3446
+#> marg[FIXTURE: ETN]     1.63 0.09 1.46 1.57 1.63 1.69  1.80     5656     3524
+#> marg[FIXTURE: IXE_Q2W] 2.98 0.09 2.80 2.92 2.98 3.05  3.17     6059     3225
+#> marg[FIXTURE: IXE_Q4W] 2.58 0.09 2.40 2.52 2.58 2.64  2.75     6089     3054
+#> marg[FIXTURE: SEC_150] 2.18 0.11 1.96 2.10 2.18 2.26  2.40     5583     3689
+#> marg[FIXTURE: SEC_300] 2.48 0.12 2.25 2.40 2.48 2.56  2.71     6025     3632
 #>                        Rhat
 #> marg[FIXTURE: ETN]        1
 #> marg[FIXTURE: IXE_Q2W]    1
@@ -681,11 +681,11 @@ if (!exists("pso_fit")) example("example_pso_mlnmr", run.donttest = TRUE)
 #> -------------------------------------------------------------- Study: UNCOVER-1 ---- 
 #> 
 #>                          mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> marg[UNCOVER-1: ETN]     1.48 0.08 1.33 1.43 1.48 1.54  1.65     5009     3661
-#> marg[UNCOVER-1: IXE_Q2W] 2.87 0.08 2.71 2.82 2.87 2.93  3.04     5669     2992
-#> marg[UNCOVER-1: IXE_Q4W] 2.46 0.08 2.31 2.41 2.46 2.52  2.62     6169     3338
-#> marg[UNCOVER-1: SEC_150] 2.07 0.12 1.85 2.00 2.08 2.15  2.30     5333     3439
-#> marg[UNCOVER-1: SEC_300] 2.37 0.12 2.14 2.29 2.38 2.46  2.61     6298     3597
+#> marg[UNCOVER-1: ETN]     1.48 0.08 1.33 1.43 1.48 1.54  1.64     5708     3566
+#> marg[UNCOVER-1: IXE_Q2W] 2.87 0.08 2.70 2.81 2.87 2.93  3.04     6109     3200
+#> marg[UNCOVER-1: IXE_Q4W] 2.46 0.08 2.32 2.41 2.46 2.52  2.62     5886     2982
+#> marg[UNCOVER-1: SEC_150] 2.07 0.12 1.84 1.99 2.07 2.15  2.30     5961     3490
+#> marg[UNCOVER-1: SEC_300] 2.37 0.12 2.13 2.29 2.37 2.46  2.62     6519     3328
 #>                          Rhat
 #> marg[UNCOVER-1: ETN]        1
 #> marg[UNCOVER-1: IXE_Q2W]    1
@@ -696,11 +696,11 @@ if (!exists("pso_fit")) example("example_pso_mlnmr", run.donttest = TRUE)
 #> -------------------------------------------------------------- Study: UNCOVER-2 ---- 
 #> 
 #>                          mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> marg[UNCOVER-2: ETN]     1.49 0.08 1.33 1.43 1.48 1.54  1.64     5221     3567
-#> marg[UNCOVER-2: IXE_Q2W] 2.87 0.08 2.71 2.82 2.87 2.93  3.04     5826     2883
-#> marg[UNCOVER-2: IXE_Q4W] 2.47 0.08 2.32 2.41 2.46 2.52  2.62     6339     3470
-#> marg[UNCOVER-2: SEC_150] 2.08 0.11 1.85 2.00 2.08 2.15  2.30     5436     3446
-#> marg[UNCOVER-2: SEC_300] 2.38 0.12 2.14 2.29 2.38 2.46  2.61     6572     3434
+#> marg[UNCOVER-2: ETN]     1.48 0.08 1.33 1.43 1.48 1.54  1.64     5907     3513
+#> marg[UNCOVER-2: IXE_Q2W] 2.87 0.08 2.71 2.82 2.87 2.93  3.04     6326     3517
+#> marg[UNCOVER-2: IXE_Q4W] 2.47 0.08 2.32 2.41 2.47 2.52  2.62     6295     3354
+#> marg[UNCOVER-2: SEC_150] 2.07 0.12 1.85 1.99 2.07 2.15  2.30     6156     3481
+#> marg[UNCOVER-2: SEC_300] 2.37 0.12 2.14 2.29 2.38 2.46  2.61     6796     3616
 #>                          Rhat
 #> marg[UNCOVER-2: ETN]        1
 #> marg[UNCOVER-2: IXE_Q2W]    1
@@ -711,11 +711,11 @@ if (!exists("pso_fit")) example("example_pso_mlnmr", run.donttest = TRUE)
 #> -------------------------------------------------------------- Study: UNCOVER-3 ---- 
 #> 
 #>                          mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> marg[UNCOVER-3: ETN]     1.50 0.08 1.35 1.45 1.50 1.55  1.66     5255     3653
-#> marg[UNCOVER-3: IXE_Q2W] 2.89 0.08 2.73 2.84 2.89 2.95  3.06     5985     2955
-#> marg[UNCOVER-3: IXE_Q4W] 2.48 0.08 2.34 2.43 2.48 2.54  2.64     6477     3174
-#> marg[UNCOVER-3: SEC_150] 2.09 0.11 1.88 2.02 2.09 2.17  2.32     5332     3330
-#> marg[UNCOVER-3: SEC_300] 2.40 0.12 2.17 2.31 2.39 2.48  2.63     6364     3380
+#> marg[UNCOVER-3: ETN]     1.50 0.08 1.35 1.45 1.50 1.55  1.66     5965     3475
+#> marg[UNCOVER-3: IXE_Q2W] 2.89 0.08 2.73 2.84 2.89 2.95  3.06     6298     3498
+#> marg[UNCOVER-3: IXE_Q4W] 2.48 0.08 2.33 2.43 2.48 2.54  2.64     6374     3070
+#> marg[UNCOVER-3: SEC_150] 2.09 0.11 1.87 2.01 2.09 2.17  2.32     6045     3416
+#> marg[UNCOVER-3: SEC_300] 2.39 0.12 2.16 2.31 2.39 2.47  2.63     6642     3756
 #>                          Rhat
 #> marg[UNCOVER-3: ETN]        1
 #> marg[UNCOVER-3: IXE_Q2W]    1
@@ -761,11 +761,11 @@ new_agd_int <- add_integration(new_agd_int,
 #> ------------------------------------------------------------------ Study: New 1 ---- 
 #> 
 #>                      mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> marg[New 1: ETN]     1.23 0.22 0.82 1.08 1.23 1.38  1.66     6236     3277    1
-#> marg[New 1: IXE_Q2W] 2.85 0.21 2.43 2.71 2.86 3.00  3.27     7537     3120    1
-#> marg[New 1: IXE_Q4W] 2.44 0.21 2.03 2.30 2.45 2.59  2.85     7817     3451    1
-#> marg[New 1: SEC_150] 2.05 0.22 1.62 1.90 2.05 2.20  2.49     7287     3454    1
-#> marg[New 1: SEC_300] 2.35 0.22 1.91 2.20 2.36 2.51  2.79     7358     3414    1
+#> marg[New 1: ETN]     1.24 0.22 0.79 1.09 1.24 1.39  1.67     6757     3076    1
+#> marg[New 1: IXE_Q2W] 2.85 0.21 2.44 2.71 2.85 3.00  3.26     7507     2981    1
+#> marg[New 1: IXE_Q4W] 2.44 0.21 2.02 2.31 2.45 2.59  2.85     7890     3154    1
+#> marg[New 1: SEC_150] 2.05 0.22 1.63 1.90 2.05 2.20  2.46     6978     2857    1
+#> marg[New 1: SEC_300] 2.35 0.21 1.93 2.21 2.35 2.50  2.76     6945     2871    1
 #> 
 plot(pso_marg_new)
 
@@ -788,55 +788,55 @@ marginal_effects(ndmm_fit, type = "survival", mtype = "difference",
 #>                                  .time  mean   sd  2.5%   25%   50%   75% 97.5%
 #> marg[Attal2012: Len vs. Pbo, 1]      5  0.19 0.02  0.16  0.18  0.19  0.20  0.22
 #> marg[Attal2012: Thal vs. Pbo, 1]     5  0.04 0.03 -0.02  0.02  0.04  0.06  0.10
-#> marg[Attal2012: Thal vs. Len, 1]     5 -0.15 0.03 -0.22 -0.17 -0.15 -0.13 -0.09
+#> marg[Attal2012: Thal vs. Len, 1]     5 -0.15 0.03 -0.21 -0.17 -0.15 -0.13 -0.09
 #>                                  Bulk_ESS Tail_ESS Rhat
-#> marg[Attal2012: Len vs. Pbo, 1]      5103     3114    1
-#> marg[Attal2012: Thal vs. Pbo, 1]     5528     2991    1
-#> marg[Attal2012: Thal vs. Len, 1]     5051     3211    1
+#> marg[Attal2012: Len vs. Pbo, 1]      5614     3220    1
+#> marg[Attal2012: Thal vs. Pbo, 1]     4872     3297    1
+#> marg[Attal2012: Thal vs. Len, 1]     5303     3254    1
 #> 
 #> ------------------------------------------------------------ Study: Jackson2019 ---- 
 #> 
 #>                                    .time  mean   sd  2.5%   25%   50%   75%
-#> marg[Jackson2019: Len vs. Pbo, 1]      5  0.19 0.02  0.16  0.18  0.20  0.21
+#> marg[Jackson2019: Len vs. Pbo, 1]      5  0.19 0.02  0.16  0.18  0.19  0.21
 #> marg[Jackson2019: Thal vs. Pbo, 1]     5  0.04 0.03 -0.02  0.02  0.04  0.06
-#> marg[Jackson2019: Thal vs. Len, 1]     5 -0.15 0.04 -0.22 -0.18 -0.16 -0.13
+#> marg[Jackson2019: Thal vs. Len, 1]     5 -0.15 0.03 -0.22 -0.18 -0.16 -0.13
 #>                                    97.5% Bulk_ESS Tail_ESS Rhat
-#> marg[Jackson2019: Len vs. Pbo, 1]   0.22     5212     3064    1
-#> marg[Jackson2019: Thal vs. Pbo, 1]  0.10     5538     2980    1
-#> marg[Jackson2019: Thal vs. Len, 1] -0.09     5092     3068    1
+#> marg[Jackson2019: Len vs. Pbo, 1]   0.23     5735     3014    1
+#> marg[Jackson2019: Thal vs. Pbo, 1]  0.10     4854     3316    1
+#> marg[Jackson2019: Thal vs. Len, 1] -0.09     5319     3165    1
 #> 
 #> ----------------------------------------------------------- Study: McCarthy2012 ---- 
 #> 
 #>                                     .time  mean   sd  2.5%   25%   50%   75%
-#> marg[McCarthy2012: Len vs. Pbo, 1]      5  0.19 0.02  0.16  0.18  0.20  0.21
+#> marg[McCarthy2012: Len vs. Pbo, 1]      5  0.19 0.02  0.16  0.18  0.19  0.21
 #> marg[McCarthy2012: Thal vs. Pbo, 1]     5  0.04 0.03 -0.02  0.02  0.04  0.06
-#> marg[McCarthy2012: Thal vs. Len, 1]     5 -0.15 0.04 -0.23 -0.18 -0.15 -0.13
+#> marg[McCarthy2012: Thal vs. Len, 1]     5 -0.15 0.03 -0.22 -0.18 -0.16 -0.13
 #>                                     97.5% Bulk_ESS Tail_ESS Rhat
-#> marg[McCarthy2012: Len vs. Pbo, 1]   0.22     5193     3139    1
-#> marg[McCarthy2012: Thal vs. Pbo, 1]  0.10     5539     3039    1
-#> marg[McCarthy2012: Thal vs. Len, 1] -0.09     5076     3056    1
+#> marg[McCarthy2012: Len vs. Pbo, 1]   0.23     5715     3064    1
+#> marg[McCarthy2012: Thal vs. Pbo, 1]  0.10     4850     3269    1
+#> marg[McCarthy2012: Thal vs. Len, 1] -0.08     5303     3198    1
 #> 
 #> ------------------------------------------------------------- Study: Morgan2012 ---- 
 #> 
 #>                                   .time  mean   sd  2.5%   25%   50%   75%
-#> marg[Morgan2012: Len vs. Pbo, 1]      5  0.19 0.02  0.16  0.18  0.19  0.21
+#> marg[Morgan2012: Len vs. Pbo, 1]      5  0.19 0.02  0.16  0.18  0.19  0.20
 #> marg[Morgan2012: Thal vs. Pbo, 1]     5  0.04 0.03 -0.02  0.02  0.04  0.06
-#> marg[Morgan2012: Thal vs. Len, 1]     5 -0.15 0.04 -0.23 -0.18 -0.15 -0.13
+#> marg[Morgan2012: Thal vs. Len, 1]     5 -0.15 0.03 -0.22 -0.18 -0.16 -0.13
 #>                                   97.5% Bulk_ESS Tail_ESS Rhat
-#> marg[Morgan2012: Len vs. Pbo, 1]   0.22     5177     2879    1
-#> marg[Morgan2012: Thal vs. Pbo, 1]  0.10     5550     3058    1
-#> marg[Morgan2012: Thal vs. Len, 1] -0.09     5084     3044    1
+#> marg[Morgan2012: Len vs. Pbo, 1]   0.23     5775     3040    1
+#> marg[Morgan2012: Thal vs. Pbo, 1]  0.10     4876     3269    1
+#> marg[Morgan2012: Thal vs. Len, 1] -0.09     5315     3142    1
 #> 
 #> ------------------------------------------------------------ Study: Palumbo2014 ---- 
 #> 
 #>                                    .time  mean   sd  2.5%   25%   50%   75%
 #> marg[Palumbo2014: Len vs. Pbo, 1]      5  0.19 0.02  0.16  0.18  0.19  0.20
 #> marg[Palumbo2014: Thal vs. Pbo, 1]     5  0.04 0.03 -0.02  0.02  0.04  0.06
-#> marg[Palumbo2014: Thal vs. Len, 1]     5 -0.15 0.03 -0.22 -0.17 -0.15 -0.13
+#> marg[Palumbo2014: Thal vs. Len, 1]     5 -0.15 0.03 -0.21 -0.17 -0.15 -0.13
 #>                                    97.5% Bulk_ESS Tail_ESS Rhat
-#> marg[Palumbo2014: Len vs. Pbo, 1]   0.22     5094     3164    1
-#> marg[Palumbo2014: Thal vs. Pbo, 1]  0.10     5497     3094    1
-#> marg[Palumbo2014: Thal vs. Len, 1] -0.09     5045     3255    1
+#> marg[Palumbo2014: Len vs. Pbo, 1]   0.22     5619     3423    1
+#> marg[Palumbo2014: Thal vs. Pbo, 1]  0.09     5030     3379    1
+#> marg[Palumbo2014: Thal vs. Len, 1] -0.08     5293     3416    1
 #> 
 
 # Marginal difference in RMST up to 5 years
@@ -844,47 +844,47 @@ marginal_effects(ndmm_fit, type = "rmst", mtype = "difference", times = 5)
 #> -------------------------------------------------------------- Study: Attal2012 ---- 
 #> 
 #>                          .time mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[Attal2012: Len, 1]      5 0.69 0.06  0.58 0.65 0.69 0.73  0.80     5175
-#> marg[Attal2012: Thal, 1]     5 0.15 0.12 -0.09 0.07 0.15 0.23  0.38     5560
+#> marg[Attal2012: Len, 1]      5 0.69 0.06  0.57 0.65 0.69 0.73  0.81     5627
+#> marg[Attal2012: Thal, 1]     5 0.15 0.11 -0.07 0.07 0.15 0.23  0.37     4927
 #>                          Tail_ESS Rhat
-#> marg[Attal2012: Len, 1]      2965    1
-#> marg[Attal2012: Thal, 1]     2957    1
+#> marg[Attal2012: Len, 1]      2857    1
+#> marg[Attal2012: Thal, 1]     3269    1
 #> 
 #> ------------------------------------------------------------ Study: Jackson2019 ---- 
 #> 
 #>                            .time mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[Jackson2019: Len, 1]      5 0.74 0.06  0.62 0.70 0.74 0.78  0.86     5064
-#> marg[Jackson2019: Thal, 1]     5 0.16 0.13 -0.10 0.08 0.16 0.25  0.40     5546
+#> marg[Jackson2019: Len, 1]      5 0.74 0.06  0.62 0.70 0.74 0.78  0.86     5556
+#> marg[Jackson2019: Thal, 1]     5 0.16 0.12 -0.08 0.08 0.16 0.25  0.40     4940
 #>                            Tail_ESS Rhat
-#> marg[Jackson2019: Len, 1]      3001    1
-#> marg[Jackson2019: Thal, 1]     3003    1
+#> marg[Jackson2019: Len, 1]      2933    1
+#> marg[Jackson2019: Thal, 1]     3297    1
 #> 
 #> ----------------------------------------------------------- Study: McCarthy2012 ---- 
 #> 
 #>                             .time mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[McCarthy2012: Len, 1]      5 0.64 0.05  0.54 0.60 0.64 0.68  0.74     5082
-#> marg[McCarthy2012: Thal, 1]     5 0.14 0.11 -0.09 0.07 0.14 0.22  0.36     5547
+#> marg[McCarthy2012: Len, 1]      5 0.64 0.06  0.53 0.60 0.64 0.67  0.75     5403
+#> marg[McCarthy2012: Thal, 1]     5 0.14 0.11 -0.07 0.07 0.14 0.22  0.35     4915
 #>                             Tail_ESS Rhat
-#> marg[McCarthy2012: Len, 1]      3112    1
-#> marg[McCarthy2012: Thal, 1]     2963    1
+#> marg[McCarthy2012: Len, 1]      2961    1
+#> marg[McCarthy2012: Thal, 1]     3291    1
 #> 
 #> ------------------------------------------------------------- Study: Morgan2012 ---- 
 #> 
 #>                           .time mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[Morgan2012: Len, 1]      5 0.76 0.06  0.65 0.72 0.76 0.80  0.87     5295
-#> marg[Morgan2012: Thal, 1]     5 0.17 0.13 -0.10 0.08 0.17 0.26  0.43     5529
+#> marg[Morgan2012: Len, 1]      5 0.76 0.06  0.64 0.72 0.76 0.80  0.88     5441
+#> marg[Morgan2012: Thal, 1]     5 0.17 0.13 -0.08 0.08 0.17 0.25  0.42     4868
 #>                           Tail_ESS Rhat
-#> marg[Morgan2012: Len, 1]      3109    1
-#> marg[Morgan2012: Thal, 1]     2934    1
+#> marg[Morgan2012: Len, 1]      2936    1
+#> marg[Morgan2012: Thal, 1]     3297    1
 #> 
 #> ------------------------------------------------------------ Study: Palumbo2014 ---- 
 #> 
 #>                            .time mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS
-#> marg[Palumbo2014: Len, 1]      5 0.75 0.06  0.63 0.71 0.75 0.80  0.87     4987
-#> marg[Palumbo2014: Thal, 1]     5 0.16 0.13 -0.10 0.08 0.16 0.25  0.41     5546
+#> marg[Palumbo2014: Len, 1]      5 0.75 0.06  0.63 0.71 0.75 0.79  0.88     5524
+#> marg[Palumbo2014: Thal, 1]     5 0.16 0.12 -0.08 0.08 0.16 0.25  0.41     4860
 #>                            Tail_ESS Rhat
-#> marg[Palumbo2014: Len, 1]      2992    1
-#> marg[Palumbo2014: Thal, 1]     3003    1
+#> marg[Palumbo2014: Len, 1]      2815    1
+#> marg[Palumbo2014: Thal, 1]     3269    1
 #> 
 
 # Marginal median survival time ratios
@@ -892,8 +892,8 @@ marginal_effects(ndmm_fit, type = "median", mtype = "ratio")
 #> -------------------------------------------------------------- Study: Attal2012 ---- 
 #> 
 #>                       mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> marg[Attal2012: Len]  1.52 0.06 1.40 1.47 1.51 1.56  1.64     4978     2964
-#> marg[Attal2012: Thal] 1.09 0.08 0.95 1.04 1.09 1.14  1.24     5579     2933
+#> marg[Attal2012: Len]  1.51 0.06 1.40 1.47 1.51 1.55  1.63     5326     3083
+#> marg[Attal2012: Thal] 1.09 0.07 0.96 1.04 1.09 1.14  1.24     4940     3283
 #>                       Rhat
 #> marg[Attal2012: Len]     1
 #> marg[Attal2012: Thal]    1
@@ -901,8 +901,8 @@ marginal_effects(ndmm_fit, type = "median", mtype = "ratio")
 #> ------------------------------------------------------------ Study: Jackson2019 ---- 
 #> 
 #>                         mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> marg[Jackson2019: Len]  1.78 0.08 1.62 1.72 1.78 1.84  1.95     4978     2747
-#> marg[Jackson2019: Thal] 1.13 0.11 0.93 1.06 1.13 1.20  1.35     5563     2980
+#> marg[Jackson2019: Len]  1.78 0.09 1.62 1.72 1.78 1.83  1.96     5306     3060
+#> marg[Jackson2019: Thal] 1.13 0.10 0.94 1.06 1.13 1.20  1.35     4918     3269
 #>                         Rhat
 #> marg[Jackson2019: Len]     1
 #> marg[Jackson2019: Thal]    1
@@ -910,8 +910,8 @@ marginal_effects(ndmm_fit, type = "median", mtype = "ratio")
 #> ----------------------------------------------------------- Study: McCarthy2012 ---- 
 #> 
 #>                          mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> marg[McCarthy2012: Len]  1.52 0.06 1.41 1.48 1.52 1.56  1.65     5272     3135
-#> marg[McCarthy2012: Thal] 1.09 0.08 0.95 1.04 1.09 1.15  1.25     5506     3033
+#> marg[McCarthy2012: Len]  1.52 0.06 1.40 1.48 1.51 1.56  1.65     5011     2740
+#> marg[McCarthy2012: Thal] 1.09 0.07 0.96 1.04 1.09 1.14  1.25     4692     3252
 #>                          Rhat
 #> marg[McCarthy2012: Len]     1
 #> marg[McCarthy2012: Thal]    1
@@ -919,8 +919,8 @@ marginal_effects(ndmm_fit, type = "median", mtype = "ratio")
 #> ------------------------------------------------------------- Study: Morgan2012 ---- 
 #> 
 #>                        mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> marg[Morgan2012: Len]  1.85 0.10 1.66 1.78 1.84 1.91  2.06     5265     3269
-#> marg[Morgan2012: Thal] 1.14 0.12 0.93 1.06 1.14 1.22  1.38     5494     3058
+#> marg[Morgan2012: Len]  1.84 0.10 1.65 1.77 1.84 1.91  2.06     5872     2969
+#> marg[Morgan2012: Thal] 1.14 0.11 0.94 1.06 1.13 1.21  1.37     4806     3137
 #>                        Rhat
 #> marg[Morgan2012: Len]     1
 #> marg[Morgan2012: Thal]    1
@@ -928,8 +928,8 @@ marginal_effects(ndmm_fit, type = "median", mtype = "ratio")
 #> ------------------------------------------------------------ Study: Palumbo2014 ---- 
 #> 
 #>                         mean  sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> marg[Palumbo2014: Len]  1.71 0.1 1.53 1.64 1.70 1.77  1.91     4530     3032
-#> marg[Palumbo2014: Thal] 1.12 0.1 0.94 1.05 1.12 1.19  1.33     5476     2971
+#> marg[Palumbo2014: Len]  1.70 0.1 1.53 1.64 1.70 1.76  1.92     4943     3232
+#> marg[Palumbo2014: Thal] 1.12 0.1 0.95 1.05 1.11 1.18  1.32     4960     3073
 #>                         Rhat
 #> marg[Palumbo2014: Len]     1
 #> marg[Palumbo2014: Thal]    1

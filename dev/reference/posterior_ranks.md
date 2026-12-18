@@ -121,10 +121,10 @@ if (!exists("smk_fit_RE")) example("example_smk_re", run.donttest = TRUE)
 smk_rank_RE <- posterior_ranks(smk_fit_RE, lower_better = FALSE)
 smk_rank_RE
 #>                              mean   sd 2.5% 25% 50% 75% 97.5% Bulk_ESS Tail_ESS
-#> rank[No intervention]        3.90 0.30    3   4   4   4     4     2403       NA
-#> rank[Group counselling]      1.36 0.62    1   1   1   2     3     2952     2701
-#> rank[Individual counselling] 1.94 0.63    1   2   2   2     3     2479     2941
-#> rank[Self-help]              2.80 0.68    1   3   3   3     4     2549       NA
+#> rank[No intervention]        3.89 0.32    3   4   4   4     4     2734       NA
+#> rank[Group counselling]      1.37 0.62    1   1   1   2     3     3124     3208
+#> rank[Individual counselling] 1.91 0.63    1   2   2   2     3     3146       NA
+#> rank[Self-help]              2.83 0.67    1   3   3   3     4     3086       NA
 #>                              Rhat
 #> rank[No intervention]           1
 #> rank[Group counselling]         1
@@ -137,10 +137,10 @@ plot(smk_rank_RE)
 smk_rankprob_RE <- posterior_rank_probs(smk_fit_RE, lower_better = FALSE)
 smk_rankprob_RE
 #>                           p_rank[1] p_rank[2] p_rank[3] p_rank[4]
-#> d[No intervention]             0.00      0.00      0.09      0.91
-#> d[Group counselling]           0.72      0.21      0.07      0.00
-#> d[Individual counselling]      0.23      0.60      0.17      0.00
-#> d[Self-help]                   0.06      0.18      0.67      0.09
+#> d[No intervention]             0.00      0.00      0.10       0.9
+#> d[Group counselling]           0.70      0.24      0.06       0.0
+#> d[Individual counselling]      0.25      0.60      0.15       0.0
+#> d[Self-help]                   0.05      0.16      0.68       0.1
 plot(smk_rankprob_RE)
 
 
@@ -149,10 +149,10 @@ smk_cumrankprob_RE <- posterior_rank_probs(smk_fit_RE, lower_better = FALSE,
                                            cumulative = TRUE)
 smk_cumrankprob_RE
 #>                           p_rank[1] p_rank[2] p_rank[3] p_rank[4]
-#> d[No intervention]             0.00      0.00      0.09         1
-#> d[Group counselling]           0.72      0.93      1.00         1
-#> d[Individual counselling]      0.23      0.83      1.00         1
-#> d[Self-help]                   0.06      0.24      0.91         1
+#> d[No intervention]             0.00      0.00       0.1         1
+#> d[Group counselling]           0.70      0.94       1.0         1
+#> d[Individual counselling]      0.25      0.85       1.0         1
+#> d[Self-help]                   0.05      0.22       0.9         1
 plot(smk_cumrankprob_RE)
 
 
@@ -185,9 +185,9 @@ pso_rank
 #> rank[FIXTURE: PBO]     1.00 0.00    1   1   1   1     1       NA       NA   NA
 #> rank[FIXTURE: ETN]     2.00 0.00    2   2   2   2     2       NA       NA   NA
 #> rank[FIXTURE: IXE_Q2W] 6.00 0.00    6   6   6   6     6       NA       NA   NA
-#> rank[FIXTURE: IXE_Q4W] 4.78 0.42    4   5   5   5     5     4016       NA    1
-#> rank[FIXTURE: SEC_150] 3.00 0.04    3   3   3   3     3     4025     4025    1
-#> rank[FIXTURE: SEC_300] 4.22 0.42    4   4   4   4     5     3960       NA    1
+#> rank[FIXTURE: IXE_Q4W] 4.78 0.41    4   5   5   5     5     4354       NA    1
+#> rank[FIXTURE: SEC_150] 3.00 0.04    3   3   3   3     3     3042     3042    1
+#> rank[FIXTURE: SEC_300] 4.22 0.42    4   4   4   4     5     4173       NA    1
 #> 
 #> -------------------------------------------------------------- Study: UNCOVER-1 ---- 
 #> 
@@ -199,9 +199,9 @@ pso_rank
 #> rank[UNCOVER-1: PBO]     1.00 0.00    1   1   1   1     1       NA       NA
 #> rank[UNCOVER-1: ETN]     2.00 0.00    2   2   2   2     2       NA       NA
 #> rank[UNCOVER-1: IXE_Q2W] 6.00 0.00    6   6   6   6     6       NA       NA
-#> rank[UNCOVER-1: IXE_Q4W] 4.78 0.42    4   5   5   5     5     4016       NA
-#> rank[UNCOVER-1: SEC_150] 3.00 0.04    3   3   3   3     3     4025     4025
-#> rank[UNCOVER-1: SEC_300] 4.22 0.42    4   4   4   4     5     3960       NA
+#> rank[UNCOVER-1: IXE_Q4W] 4.78 0.41    4   5   5   5     5     4354       NA
+#> rank[UNCOVER-1: SEC_150] 3.00 0.04    3   3   3   3     3     3042     3042
+#> rank[UNCOVER-1: SEC_300] 4.22 0.42    4   4   4   4     5     4173       NA
 #>                          Rhat
 #> rank[UNCOVER-1: PBO]       NA
 #> rank[UNCOVER-1: ETN]       NA
@@ -220,9 +220,9 @@ pso_rank
 #> rank[UNCOVER-2: PBO]     1.00 0.00    1   1   1   1     1       NA       NA
 #> rank[UNCOVER-2: ETN]     2.00 0.00    2   2   2   2     2       NA       NA
 #> rank[UNCOVER-2: IXE_Q2W] 6.00 0.00    6   6   6   6     6       NA       NA
-#> rank[UNCOVER-2: IXE_Q4W] 4.78 0.42    4   5   5   5     5     4016       NA
-#> rank[UNCOVER-2: SEC_150] 3.00 0.04    3   3   3   3     3     4025     4025
-#> rank[UNCOVER-2: SEC_300] 4.22 0.42    4   4   4   4     5     3960       NA
+#> rank[UNCOVER-2: IXE_Q4W] 4.78 0.41    4   5   5   5     5     4354       NA
+#> rank[UNCOVER-2: SEC_150] 3.00 0.04    3   3   3   3     3     3042     3042
+#> rank[UNCOVER-2: SEC_300] 4.22 0.42    4   4   4   4     5     4173       NA
 #>                          Rhat
 #> rank[UNCOVER-2: PBO]       NA
 #> rank[UNCOVER-2: ETN]       NA
@@ -241,9 +241,9 @@ pso_rank
 #> rank[UNCOVER-3: PBO]     1.00 0.00    1   1   1   1     1       NA       NA
 #> rank[UNCOVER-3: ETN]     2.00 0.00    2   2   2   2     2       NA       NA
 #> rank[UNCOVER-3: IXE_Q2W] 6.00 0.00    6   6   6   6     6       NA       NA
-#> rank[UNCOVER-3: IXE_Q4W] 4.78 0.42    4   5   5   5     5     4016       NA
-#> rank[UNCOVER-3: SEC_150] 3.00 0.04    3   3   3   3     3     4025     4025
-#> rank[UNCOVER-3: SEC_300] 4.22 0.42    4   4   4   4     5     3960       NA
+#> rank[UNCOVER-3: IXE_Q4W] 4.78 0.41    4   5   5   5     5     4354       NA
+#> rank[UNCOVER-3: SEC_150] 3.00 0.04    3   3   3   3     3     3042     3042
+#> rank[UNCOVER-3: SEC_300] 4.22 0.42    4   4   4   4     5     4173       NA
 #>                          Rhat
 #> rank[UNCOVER-3: PBO]       NA
 #> rank[UNCOVER-3: ETN]       NA
@@ -442,9 +442,9 @@ posterior_ranks(pso_fit, newdata = new_agd_means)
 #> rank[New 1: PBO]     1.00 0.00    1   1   1   1     1       NA       NA   NA
 #> rank[New 1: ETN]     2.00 0.00    2   2   2   2     2       NA       NA   NA
 #> rank[New 1: IXE_Q2W] 6.00 0.00    6   6   6   6     6       NA       NA   NA
-#> rank[New 1: IXE_Q4W] 4.78 0.42    4   5   5   5     5     4016       NA    1
-#> rank[New 1: SEC_150] 3.00 0.04    3   3   3   3     3     4025     4025    1
-#> rank[New 1: SEC_300] 4.22 0.42    4   4   4   4     5     3960       NA    1
+#> rank[New 1: IXE_Q4W] 4.78 0.41    4   5   5   5     5     4354       NA    1
+#> rank[New 1: SEC_150] 3.00 0.04    3   3   3   3     3     3042     3042    1
+#> rank[New 1: SEC_300] 4.22 0.42    4   4   4   4     5     4173       NA    1
 #> 
 
 # Rank probabilities

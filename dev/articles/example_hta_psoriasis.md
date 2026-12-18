@@ -186,17 +186,17 @@ pso_fit_FE
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                         mean se_mean   sd     2.5%      25%      50%      75%    97.5% n_eff
-#> d[Ciclosporin]          1.91    0.01 0.34     1.29     1.68     1.90     2.12     2.61  1405
-#> d[Efalizumab]           1.19    0.00 0.06     1.08     1.15     1.19     1.23     1.30  2107
-#> d[Etanercept 25 mg]     1.51    0.00 0.09     1.33     1.45     1.51     1.57     1.70  2057
-#> d[Etanercept 50 mg]     1.92    0.00 0.10     1.73     1.85     1.92     1.99     2.11  2151
-#> d[Fumaderm]             1.48    0.01 0.50     0.61     1.15     1.44     1.77     2.57  2301
-#> d[Infliximab]           2.34    0.00 0.27     1.81     2.15     2.33     2.52     2.89  3136
-#> d[Methotrexate]         1.60    0.01 0.44     0.75     1.30     1.60     1.89     2.48  1774
-#> lp__                -3405.19    0.09 3.57 -3413.07 -3407.30 -3404.90 -3402.60 -3399.27  1659
+#> d[Ciclosporin]          1.92    0.01 0.34     1.31     1.68     1.90     2.13     2.62  1414
+#> d[Efalizumab]           1.19    0.00 0.06     1.08     1.15     1.19     1.23     1.30  2191
+#> d[Etanercept 25 mg]     1.51    0.00 0.10     1.32     1.45     1.51     1.58     1.70  2186
+#> d[Etanercept 50 mg]     1.92    0.00 0.10     1.73     1.86     1.92     1.99     2.12  2188
+#> d[Fumaderm]             1.50    0.01 0.50     0.63     1.15     1.47     1.81     2.58  2502
+#> d[Infliximab]           2.34    0.01 0.27     1.81     2.15     2.34     2.52     2.91  2413
+#> d[Methotrexate]         1.62    0.01 0.43     0.79     1.32     1.61     1.90     2.48  1686
+#> lp__                -3405.07    0.09 3.49 -3412.83 -3407.23 -3404.77 -3402.57 -3399.20  1604
 #> cc[PASI50]              0.00     NaN 0.00     0.00     0.00     0.00     0.00     0.00   NaN
-#> cc[PASI75]              0.76    0.00 0.03     0.70     0.73     0.76     0.78     0.82  4579
-#> cc[PASI90]              1.56    0.00 0.05     1.46     1.53     1.56     1.60     1.67  6069
+#> cc[PASI75]              0.76    0.00 0.03     0.70     0.74     0.76     0.78     0.82  5256
+#> cc[PASI90]              1.56    0.00 0.05     1.47     1.53     1.56     1.60     1.67  6281
 #>                     Rhat
 #> d[Ciclosporin]         1
 #> d[Efalizumab]          1
@@ -210,7 +210,7 @@ pso_fit_FE
 #> cc[PASI75]             1
 #> cc[PASI90]             1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:11:05 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:03:12 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -315,33 +315,33 @@ pso_fit_RE
 #> post-warmup draws per chain=2500, total post-warmup draws=10000.
 #> 
 #>                         mean se_mean   sd     2.5%      25%      50%      75%    97.5% n_eff
-#> d[Ciclosporin]          2.02    0.01 0.42     1.30     1.74     1.99     2.27     2.94  3484
-#> d[Efalizumab]           1.19    0.00 0.17     0.83     1.11     1.19     1.27     1.55  4675
-#> d[Etanercept 25 mg]     1.53    0.00 0.23     1.05     1.40     1.52     1.64     2.00  5123
-#> d[Etanercept 50 mg]     1.93    0.00 0.26     1.39     1.80     1.93     2.06     2.49  5846
-#> d[Fumaderm]             1.49    0.01 0.61     0.36     1.08     1.46     1.86     2.79  9951
-#> d[Infliximab]           2.31    0.00 0.37     1.57     2.09     2.31     2.55     3.03  9521
-#> d[Methotrexate]         1.72    0.01 0.62     0.60     1.31     1.69     2.09     3.04  4370
-#> lp__                -3411.04    0.20 6.83 -3424.70 -3415.69 -3410.89 -3406.25 -3398.32  1192
-#> tau                     0.30    0.01 0.22     0.02     0.14     0.26     0.41     0.83  1035
+#> d[Ciclosporin]          2.03    0.01 0.44     1.29     1.74     1.99     2.29     3.01  3252
+#> d[Efalizumab]           1.19    0.00 0.18     0.81     1.10     1.19     1.27     1.58  4687
+#> d[Etanercept 25 mg]     1.52    0.00 0.25     1.01     1.39     1.52     1.64     2.05  4587
+#> d[Etanercept 50 mg]     1.92    0.00 0.29     1.27     1.79     1.92     2.06     2.49  4435
+#> d[Fumaderm]             1.49    0.01 0.62     0.35     1.09     1.46     1.86     2.82  7678
+#> d[Infliximab]           2.32    0.00 0.38     1.57     2.08     2.31     2.55     3.08  7224
+#> d[Methotrexate]         1.73    0.01 0.65     0.59     1.32     1.69     2.10     3.14  4149
+#> lp__                -3410.61    0.21 6.81 -3424.68 -3415.07 -3410.43 -3405.84 -3398.02  1003
+#> tau                     0.31    0.01 0.23     0.02     0.15     0.27     0.43     0.86   769
 #> cc[PASI50]              0.00     NaN 0.00     0.00     0.00     0.00     0.00     0.00   NaN
-#> cc[PASI75]              0.76    0.00 0.03     0.70     0.74     0.76     0.78     0.82 17835
-#> cc[PASI90]              1.56    0.00 0.05     1.46     1.53     1.56     1.60     1.66 19523
+#> cc[PASI75]              0.76    0.00 0.03     0.70     0.74     0.76     0.78     0.82 15982
+#> cc[PASI90]              1.56    0.00 0.05     1.46     1.53     1.56     1.60     1.67 18440
 #>                     Rhat
-#> d[Ciclosporin]      1.00
-#> d[Efalizumab]       1.00
-#> d[Etanercept 25 mg] 1.00
-#> d[Etanercept 50 mg] 1.00
-#> d[Fumaderm]         1.00
-#> d[Infliximab]       1.00
-#> d[Methotrexate]     1.00
-#> lp__                1.00
-#> tau                 1.01
+#> d[Ciclosporin]         1
+#> d[Efalizumab]          1
+#> d[Etanercept 25 mg]    1
+#> d[Etanercept 50 mg]    1
+#> d[Fumaderm]            1
+#> d[Infliximab]          1
+#> d[Methotrexate]        1
+#> lp__                   1
+#> tau                    1
 #> cc[PASI50]           NaN
-#> cc[PASI75]          1.00
-#> cc[PASI90]          1.00
+#> cc[PASI75]             1
+#> cc[PASI90]             1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:11:41 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:03:46 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -377,17 +377,17 @@ function:
 ``` r
 
 (dic_FE <- dic(pso_fit_FE))
-#> Residual deviance: 75 (on 58 data points)
-#>                pD: 25.5
-#>               DIC: 100.5
+#> Residual deviance: 74.8 (on 58 data points)
+#>                pD: 25.3
+#>               DIC: 100
 ```
 
 ``` r
 
 (dic_RE <- dic(pso_fit_RE))
-#> Residual deviance: 63.5 (on 58 data points)
-#>                pD: 33.6
-#>               DIC: 97.1
+#> Residual deviance: 62.9 (on 58 data points)
+#>                pD: 33.5
+#>               DIC: 96.4
 ```
 
 The random effects model has a lower DIC and the residual deviance is
@@ -441,29 +441,29 @@ pred_FE <- predict(pso_fit_FE,
 pred_FE
 #>                                mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Supportive care, PASI50]  0.14 0.02 0.10 0.12 0.14 0.15  0.18     3631     3432    1
-#> pred[Supportive care, PASI75]  0.03 0.01 0.02 0.03 0.03 0.04  0.05     3688     3211    1
-#> pred[Supportive care, PASI90]  0.00 0.00 0.00 0.00 0.00 0.00  0.01     4044     3606    1
-#> pred[Ciclosporin, PASI50]      0.78 0.10 0.57 0.71 0.79 0.85  0.94     1483     1988    1
-#> pred[Ciclosporin, PASI75]      0.52 0.13 0.28 0.42 0.52 0.61  0.79     1467     1985    1
-#> pred[Ciclosporin, PASI90]      0.24 0.11 0.08 0.16 0.22 0.30  0.49     1489     1934    1
-#> pred[Efalizumab, PASI50]       0.54 0.04 0.45 0.51 0.54 0.57  0.62     2730     3197    1
-#> pred[Efalizumab, PASI75]       0.26 0.04 0.19 0.23 0.25 0.28  0.33     2756     2972    1
-#> pred[Efalizumab, PASI90]       0.07 0.02 0.05 0.06 0.07 0.08  0.11     2972     3204    1
-#> pred[Etanercept 25 mg, PASI50] 0.66 0.05 0.56 0.63 0.66 0.69  0.75     2592     3386    1
-#> pred[Etanercept 25 mg, PASI75] 0.37 0.05 0.28 0.33 0.37 0.40  0.47     2538     3391    1
-#> pred[Etanercept 25 mg, PASI90] 0.13 0.03 0.08 0.11 0.13 0.14  0.19     2745     3261    1
-#> pred[Etanercept 50 mg, PASI50] 0.79 0.04 0.71 0.77 0.79 0.82  0.86     2501     3265    1
-#> pred[Etanercept 50 mg, PASI75] 0.53 0.05 0.42 0.49 0.53 0.56  0.63     2495     3331    1
-#> pred[Etanercept 50 mg, PASI90] 0.23 0.04 0.16 0.20 0.23 0.26  0.32     2635     2721    1
-#> pred[Fumaderm, PASI50]         0.63 0.16 0.31 0.52 0.64 0.75  0.93     2618     1900    1
-#> pred[Fumaderm, PASI75]         0.37 0.17 0.10 0.24 0.34 0.47  0.76     2607     1880    1
-#> pred[Fumaderm, PASI90]         0.15 0.12 0.02 0.06 0.11 0.19  0.47     2629     1964    1
-#> pred[Infliximab, PASI50]       0.88 0.06 0.76 0.85 0.89 0.92  0.96     3304     2894    1
-#> pred[Infliximab, PASI75]       0.68 0.10 0.47 0.61 0.68 0.75  0.86     3264     2935    1
-#> pred[Infliximab, PASI90]       0.38 0.11 0.19 0.30 0.37 0.45  0.60     3310     2866    1
-#> pred[Methotrexate, PASI50]     0.68 0.15 0.36 0.58 0.69 0.79  0.92     1799     2543    1
-#> pred[Methotrexate, PASI75]     0.41 0.16 0.13 0.29 0.40 0.52  0.75     1785     2490    1
-#> pred[Methotrexate, PASI90]     0.17 0.11 0.03 0.09 0.15 0.22  0.44     1805     2546    1
+#> pred[Supportive care, PASI75]  0.03 0.01 0.02 0.03 0.03 0.04  0.05     3754     3946    1
+#> pred[Supportive care, PASI90]  0.00 0.00 0.00 0.00 0.00 0.00  0.01     4107     3758    1
+#> pred[Ciclosporin, PASI50]      0.78 0.10 0.57 0.72 0.79 0.85  0.94     1464     1918    1
+#> pred[Ciclosporin, PASI75]      0.52 0.13 0.28 0.43 0.52 0.61  0.79     1482     1901    1
+#> pred[Ciclosporin, PASI90]      0.24 0.11 0.08 0.16 0.22 0.30  0.51     1481     1995    1
+#> pred[Efalizumab, PASI50]       0.54 0.04 0.45 0.51 0.54 0.57  0.62     3000     3602    1
+#> pred[Efalizumab, PASI75]       0.25 0.04 0.19 0.23 0.25 0.28  0.33     3082     3812    1
+#> pred[Efalizumab, PASI90]       0.07 0.02 0.04 0.06 0.07 0.08  0.11     3260     3615    1
+#> pred[Etanercept 25 mg, PASI50] 0.66 0.05 0.56 0.63 0.66 0.69  0.75     2521     3128    1
+#> pred[Etanercept 25 mg, PASI75] 0.37 0.05 0.27 0.33 0.37 0.40  0.47     2605     3238    1
+#> pred[Etanercept 25 mg, PASI90] 0.13 0.03 0.08 0.11 0.13 0.15  0.19     2868     3219    1
+#> pred[Etanercept 50 mg, PASI50] 0.79 0.04 0.71 0.77 0.80 0.82  0.86     2609     3161    1
+#> pred[Etanercept 50 mg, PASI75] 0.53 0.05 0.42 0.49 0.53 0.56  0.63     2661     3174    1
+#> pred[Etanercept 50 mg, PASI90] 0.23 0.04 0.16 0.20 0.23 0.26  0.32     2850     3569    1
+#> pred[Fumaderm, PASI50]         0.64 0.17 0.31 0.52 0.65 0.77  0.93     2769     1938    1
+#> pred[Fumaderm, PASI75]         0.37 0.18 0.10 0.24 0.35 0.49  0.78     2758     1939    1
+#> pred[Fumaderm, PASI90]         0.15 0.12 0.02 0.06 0.12 0.20  0.48     2770     1963    1
+#> pred[Infliximab, PASI50]       0.88 0.05 0.75 0.85 0.89 0.92  0.97     2548     2566    1
+#> pred[Infliximab, PASI75]       0.68 0.10 0.47 0.61 0.68 0.75  0.86     2517     2406    1
+#> pred[Infliximab, PASI90]       0.38 0.11 0.19 0.30 0.37 0.45  0.61     2526     2759    1
+#> pred[Methotrexate, PASI50]     0.68 0.14 0.38 0.59 0.70 0.79  0.92     1704     1849    1
+#> pred[Methotrexate, PASI75]     0.41 0.16 0.14 0.29 0.40 0.52  0.74     1712     1835    1
+#> pred[Methotrexate, PASI90]     0.17 0.11 0.03 0.09 0.15 0.23  0.44     1711     2042    1
 plot(pred_FE)
 ```
 
@@ -477,29 +477,29 @@ pred_RE <- predict(pso_fit_RE,
 pred_RE
 #>                                mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Supportive care, PASI50]  0.14 0.02 0.10 0.12 0.14 0.15  0.18     9886     9993    1
-#> pred[Supportive care, PASI75]  0.03 0.01 0.02 0.03 0.03 0.04  0.05    10559     9900    1
-#> pred[Supportive care, PASI90]  0.00 0.00 0.00 0.00 0.00 0.00  0.01    11777    10040    1
-#> pred[Ciclosporin, PASI50]      0.80 0.10 0.57 0.74 0.81 0.88  0.97     4391     3392    1
-#> pred[Ciclosporin, PASI75]      0.56 0.15 0.28 0.45 0.55 0.66  0.86     4417     3510    1
-#> pred[Ciclosporin, PASI90]      0.28 0.14 0.08 0.18 0.25 0.35  0.62     4429     3433    1
-#> pred[Efalizumab, PASI50]       0.54 0.07 0.38 0.49 0.54 0.58  0.69     6440     4666    1
-#> pred[Efalizumab, PASI75]       0.26 0.06 0.15 0.22 0.25 0.29  0.40     6525     4958    1
-#> pred[Efalizumab, PASI90]       0.07 0.03 0.03 0.06 0.07 0.09  0.14     6684     4971    1
-#> pred[Etanercept 25 mg, PASI50] 0.66 0.09 0.47 0.61 0.66 0.71  0.82     5947     4520    1
-#> pred[Etanercept 25 mg, PASI75] 0.38 0.09 0.20 0.32 0.37 0.42  0.57     5977     4545    1
-#> pred[Etanercept 25 mg, PASI90] 0.14 0.06 0.05 0.10 0.13 0.16  0.27     6124     4767    1
-#> pred[Etanercept 50 mg, PASI50] 0.79 0.08 0.60 0.75 0.80 0.84  0.92     6449     4931    1
-#> pred[Etanercept 50 mg, PASI75] 0.53 0.10 0.31 0.47 0.53 0.59  0.75     6446     4956    1
-#> pred[Etanercept 50 mg, PASI90] 0.24 0.08 0.09 0.19 0.23 0.28  0.44     6582     4777    1
-#> pred[Fumaderm, PASI50]         0.63 0.19 0.23 0.49 0.64 0.78  0.96    10362     6100    1
-#> pred[Fumaderm, PASI75]         0.37 0.20 0.07 0.22 0.35 0.51  0.83    10368     6091    1
-#> pred[Fumaderm, PASI90]         0.16 0.14 0.01 0.06 0.11 0.21  0.56    10398     6232    1
-#> pred[Infliximab, PASI50]       0.87 0.08 0.67 0.84 0.89 0.93  0.98    10065     5312    1
-#> pred[Infliximab, PASI75]       0.67 0.13 0.38 0.59 0.68 0.76  0.89    10103     6441    1
-#> pred[Infliximab, PASI90]       0.37 0.13 0.13 0.28 0.36 0.46  0.66    10161     5813    1
-#> pred[Methotrexate, PASI50]     0.70 0.18 0.30 0.58 0.72 0.84  0.97     5184     3428    1
-#> pred[Methotrexate, PASI75]     0.45 0.21 0.10 0.29 0.44 0.60  0.88     5184     3631    1
-#> pred[Methotrexate, PASI90]     0.21 0.16 0.02 0.09 0.17 0.29  0.65     5207     3596    1
+#> pred[Supportive care, PASI75]  0.03 0.01 0.02 0.03 0.03 0.04  0.05    10312    10070    1
+#> pred[Supportive care, PASI90]  0.00 0.00 0.00 0.00 0.00 0.00  0.01    11202     9968    1
+#> pred[Ciclosporin, PASI50]      0.80 0.11 0.57 0.74 0.82 0.88  0.97     3742     3654    1
+#> pred[Ciclosporin, PASI75]      0.56 0.16 0.28 0.45 0.56 0.67  0.88     3746     3713    1
+#> pred[Ciclosporin, PASI90]      0.28 0.14 0.08 0.18 0.25 0.36  0.64     3744     3633    1
+#> pred[Efalizumab, PASI50]       0.54 0.08 0.37 0.49 0.54 0.58  0.70     5427     3611    1
+#> pred[Efalizumab, PASI75]       0.26 0.07 0.14 0.22 0.25 0.29  0.41     5452     3916    1
+#> pred[Efalizumab, PASI90]       0.07 0.03 0.03 0.06 0.07 0.09  0.15     5580     3722    1
+#> pred[Etanercept 25 mg, PASI50] 0.66 0.09 0.45 0.61 0.66 0.71  0.83     5510     3146    1
+#> pred[Etanercept 25 mg, PASI75] 0.37 0.10 0.19 0.32 0.37 0.42  0.59     5543     3294    1
+#> pred[Etanercept 25 mg, PASI90] 0.13 0.06 0.05 0.10 0.13 0.16  0.28     5528     3251    1
+#> pred[Etanercept 50 mg, PASI50] 0.78 0.09 0.56 0.75 0.80 0.84  0.92     5415     2899    1
+#> pred[Etanercept 50 mg, PASI75] 0.52 0.11 0.27 0.47 0.53 0.59  0.74     5432     2905    1
+#> pred[Etanercept 50 mg, PASI90] 0.24 0.09 0.08 0.19 0.23 0.28  0.44     5444     3018    1
+#> pred[Fumaderm, PASI50]         0.63 0.20 0.22 0.49 0.64 0.78  0.96     8035     5777    1
+#> pred[Fumaderm, PASI75]         0.38 0.20 0.06 0.22 0.34 0.51  0.83     8014     5694    1
+#> pred[Fumaderm, PASI90]         0.16 0.15 0.01 0.06 0.11 0.21  0.56     8013     5665    1
+#> pred[Infliximab, PASI50]       0.87 0.08 0.67 0.84 0.89 0.93  0.98     7723     6237    1
+#> pred[Infliximab, PASI75]       0.67 0.13 0.38 0.59 0.68 0.76  0.89     7677     6268    1
+#> pred[Infliximab, PASI90]       0.37 0.14 0.13 0.28 0.36 0.46  0.67     7756     6388    1
+#> pred[Methotrexate, PASI50]     0.70 0.18 0.30 0.59 0.72 0.84  0.98     4692     3536    1
+#> pred[Methotrexate, PASI75]     0.45 0.21 0.10 0.30 0.43 0.60  0.90     4681     3465    1
+#> pred[Methotrexate, PASI90]     0.21 0.17 0.02 0.09 0.17 0.29  0.68     4675     3433    1
 plot(pred_RE)
 ```
 
@@ -524,29 +524,29 @@ pred_FE_beta <- predict(pso_fit_FE,
 pred_FE_beta
 #>                                mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Supportive care, PASI50]  0.14 0.02 0.10 0.12 0.14 0.15  0.17     3940     4002    1
-#> pred[Supportive care, PASI75]  0.03 0.01 0.02 0.03 0.03 0.04  0.05     4189     4042    1
-#> pred[Supportive care, PASI90]  0.00 0.00 0.00 0.00 0.00 0.00  0.01     4568     3972    1
-#> pred[Ciclosporin, PASI50]      0.78 0.10 0.57 0.72 0.79 0.85  0.94     1496     1976    1
-#> pred[Ciclosporin, PASI75]      0.52 0.13 0.28 0.43 0.52 0.61  0.78     1484     2034    1
-#> pred[Ciclosporin, PASI90]      0.24 0.11 0.08 0.16 0.22 0.30  0.49     1511     2132    1
-#> pred[Efalizumab, PASI50]       0.54 0.04 0.46 0.51 0.54 0.56  0.61     3264     3426    1
-#> pred[Efalizumab, PASI75]       0.25 0.03 0.19 0.23 0.25 0.28  0.32     3267     3476    1
-#> pred[Efalizumab, PASI90]       0.07 0.01 0.05 0.06 0.07 0.08  0.10     3589     3860    1
-#> pred[Etanercept 25 mg, PASI50] 0.66 0.05 0.57 0.63 0.66 0.69  0.74     2509     3108    1
-#> pred[Etanercept 25 mg, PASI75] 0.37 0.05 0.28 0.33 0.37 0.40  0.46     2512     3244    1
-#> pred[Etanercept 25 mg, PASI90] 0.13 0.03 0.08 0.11 0.13 0.14  0.18     2738     3334    1
-#> pred[Etanercept 50 mg, PASI50] 0.79 0.04 0.71 0.77 0.79 0.82  0.86     2579     3226    1
-#> pred[Etanercept 50 mg, PASI75] 0.53 0.05 0.42 0.49 0.53 0.56  0.62     2543     3170    1
-#> pred[Etanercept 50 mg, PASI90] 0.23 0.04 0.16 0.20 0.23 0.26  0.31     2791     3365    1
-#> pred[Fumaderm, PASI50]         0.63 0.16 0.31 0.52 0.63 0.75  0.93     2728     1950    1
-#> pred[Fumaderm, PASI75]         0.37 0.17 0.11 0.24 0.34 0.47  0.77     2721     2012    1
-#> pred[Fumaderm, PASI90]         0.15 0.12 0.02 0.06 0.11 0.19  0.47     2745     1927    1
-#> pred[Infliximab, PASI50]       0.88 0.05 0.76 0.85 0.89 0.92  0.96     3250     2747    1
-#> pred[Infliximab, PASI75]       0.68 0.10 0.48 0.61 0.69 0.75  0.85     3211     2707    1
-#> pred[Infliximab, PASI90]       0.38 0.11 0.19 0.30 0.37 0.45  0.60     3242     2686    1
-#> pred[Methotrexate, PASI50]     0.68 0.15 0.36 0.58 0.69 0.79  0.92     1871     2330    1
-#> pred[Methotrexate, PASI75]     0.41 0.16 0.13 0.29 0.40 0.52  0.74     1856     2321    1
-#> pred[Methotrexate, PASI90]     0.17 0.11 0.03 0.09 0.15 0.22  0.43     1877     2473    1
+#> pred[Supportive care, PASI75]  0.03 0.01 0.02 0.03 0.03 0.04  0.05     4062     3914    1
+#> pred[Supportive care, PASI90]  0.00 0.00 0.00 0.00 0.00 0.00  0.01     4432     3983    1
+#> pred[Ciclosporin, PASI50]      0.78 0.10 0.57 0.72 0.79 0.85  0.94     1496     1958    1
+#> pred[Ciclosporin, PASI75]      0.52 0.13 0.28 0.43 0.52 0.61  0.78     1514     1948    1
+#> pred[Ciclosporin, PASI90]      0.24 0.11 0.08 0.16 0.22 0.30  0.49     1518     1817    1
+#> pred[Efalizumab, PASI50]       0.54 0.04 0.46 0.51 0.54 0.56  0.61     3319     3729    1
+#> pred[Efalizumab, PASI75]       0.25 0.03 0.19 0.23 0.25 0.27  0.32     3412     3642    1
+#> pred[Efalizumab, PASI90]       0.07 0.01 0.05 0.06 0.07 0.08  0.10     3616     3270    1
+#> pred[Etanercept 25 mg, PASI50] 0.66 0.05 0.57 0.63 0.66 0.69  0.75     2863     3276    1
+#> pred[Etanercept 25 mg, PASI75] 0.37 0.05 0.28 0.34 0.37 0.40  0.46     2877     3497    1
+#> pred[Etanercept 25 mg, PASI90] 0.13 0.03 0.08 0.11 0.13 0.14  0.19     3041     3247    1
+#> pred[Etanercept 50 mg, PASI50] 0.79 0.04 0.72 0.77 0.79 0.82  0.86     2838     3194    1
+#> pred[Etanercept 50 mg, PASI75] 0.53 0.05 0.43 0.49 0.53 0.56  0.63     2876     3065    1
+#> pred[Etanercept 50 mg, PASI90] 0.23 0.04 0.16 0.20 0.23 0.26  0.31     3021     3584    1
+#> pred[Fumaderm, PASI50]         0.64 0.17 0.30 0.52 0.64 0.77  0.93     2770     2004    1
+#> pred[Fumaderm, PASI75]         0.37 0.18 0.10 0.24 0.35 0.49  0.77     2763     1984    1
+#> pred[Fumaderm, PASI90]         0.15 0.12 0.02 0.06 0.12 0.20  0.47     2784     2106    1
+#> pred[Infliximab, PASI50]       0.88 0.05 0.76 0.85 0.89 0.92  0.97     2545     2374    1
+#> pred[Infliximab, PASI75]       0.68 0.10 0.48 0.62 0.69 0.75  0.86     2517     2256    1
+#> pred[Infliximab, PASI90]       0.38 0.11 0.19 0.30 0.37 0.45  0.61     2519     2398    1
+#> pred[Methotrexate, PASI50]     0.68 0.14 0.37 0.59 0.70 0.79  0.92     1743     2138    1
+#> pred[Methotrexate, PASI75]     0.41 0.16 0.14 0.29 0.40 0.52  0.74     1752     2142    1
+#> pred[Methotrexate, PASI90]     0.17 0.11 0.03 0.09 0.15 0.23  0.44     1752     2091    1
 plot(pred_FE_beta)
 ```
 
@@ -561,29 +561,29 @@ pred_RE_beta <- predict(pso_fit_RE,
 pred_RE_beta
 #>                                mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Supportive care, PASI50]  0.14 0.02 0.11 0.13 0.14 0.15  0.17     9843     9606    1
-#> pred[Supportive care, PASI75]  0.03 0.01 0.02 0.03 0.03 0.04  0.05    10516     9831    1
-#> pred[Supportive care, PASI90]  0.00 0.00 0.00 0.00 0.00 0.00  0.01    11942     9369    1
-#> pred[Ciclosporin, PASI50]      0.80 0.10 0.57 0.74 0.81 0.88  0.97     4422     3457    1
-#> pred[Ciclosporin, PASI75]      0.56 0.15 0.28 0.45 0.55 0.66  0.86     4425     3523    1
-#> pred[Ciclosporin, PASI90]      0.28 0.14 0.08 0.18 0.25 0.35  0.61     4449     3524    1
-#> pred[Efalizumab, PASI50]       0.54 0.07 0.38 0.50 0.54 0.58  0.68     6317     4575    1
-#> pred[Efalizumab, PASI75]       0.26 0.06 0.15 0.22 0.25 0.29  0.39     6358     4566    1
-#> pred[Efalizumab, PASI90]       0.07 0.03 0.03 0.06 0.07 0.09  0.14     6498     4213    1
-#> pred[Etanercept 25 mg, PASI50] 0.66 0.09 0.47 0.61 0.66 0.71  0.82     6009     4418    1
-#> pred[Etanercept 25 mg, PASI75] 0.37 0.09 0.21 0.32 0.37 0.42  0.57     6031     4514    1
-#> pred[Etanercept 25 mg, PASI90] 0.14 0.05 0.05 0.10 0.13 0.16  0.27     6162     4587    1
-#> pred[Etanercept 50 mg, PASI50] 0.79 0.08 0.61 0.75 0.80 0.84  0.92     6441     4659    1
-#> pred[Etanercept 50 mg, PASI75] 0.53 0.10 0.31 0.47 0.53 0.59  0.74     6443     4530    1
-#> pred[Etanercept 50 mg, PASI90] 0.24 0.08 0.10 0.19 0.23 0.28  0.43     6560     4552    1
-#> pred[Fumaderm, PASI50]         0.63 0.19 0.23 0.49 0.64 0.78  0.96    10437     6327    1
-#> pred[Fumaderm, PASI75]         0.37 0.20 0.07 0.22 0.35 0.50  0.83    10441     6349    1
-#> pred[Fumaderm, PASI90]         0.16 0.14 0.01 0.06 0.12 0.21  0.55    10473     6111    1
-#> pred[Infliximab, PASI50]       0.87 0.08 0.67 0.84 0.89 0.93  0.98    10086     5319    1
-#> pred[Infliximab, PASI75]       0.67 0.13 0.38 0.59 0.68 0.76  0.89    10119     5256    1
-#> pred[Infliximab, PASI90]       0.37 0.13 0.13 0.28 0.36 0.46  0.66    10178     5318    1
-#> pred[Methotrexate, PASI50]     0.70 0.18 0.30 0.58 0.72 0.84  0.97     5227     3478    1
-#> pred[Methotrexate, PASI75]     0.45 0.21 0.10 0.29 0.44 0.59  0.88     5227     3625    1
-#> pred[Methotrexate, PASI90]     0.21 0.16 0.02 0.09 0.17 0.28  0.65     5259     3584    1
+#> pred[Supportive care, PASI75]  0.03 0.01 0.02 0.03 0.03 0.04  0.05    10205     9686    1
+#> pred[Supportive care, PASI90]  0.00 0.00 0.00 0.00 0.00 0.00  0.01    11569    10188    1
+#> pred[Ciclosporin, PASI50]      0.80 0.11 0.57 0.74 0.82 0.88  0.97     3650     3631    1
+#> pred[Ciclosporin, PASI75]      0.56 0.15 0.28 0.45 0.56 0.67  0.88     3654     3691    1
+#> pred[Ciclosporin, PASI90]      0.28 0.14 0.08 0.18 0.25 0.36  0.64     3653     3679    1
+#> pred[Efalizumab, PASI50]       0.54 0.08 0.37 0.49 0.54 0.58  0.69     5489     4252    1
+#> pred[Efalizumab, PASI75]       0.26 0.06 0.14 0.22 0.25 0.29  0.40     5544     4092    1
+#> pred[Efalizumab, PASI90]       0.07 0.03 0.03 0.06 0.07 0.09  0.15     5724     3905    1
+#> pred[Etanercept 25 mg, PASI50] 0.66 0.09 0.46 0.61 0.66 0.71  0.83     5257     3208    1
+#> pred[Etanercept 25 mg, PASI75] 0.37 0.09 0.20 0.32 0.37 0.42  0.58     5297     3242    1
+#> pred[Etanercept 25 mg, PASI90] 0.13 0.06 0.05 0.10 0.13 0.16  0.27     5273     3271    1
+#> pred[Etanercept 50 mg, PASI50] 0.78 0.09 0.57 0.75 0.80 0.84  0.92     5338     2715    1
+#> pred[Etanercept 50 mg, PASI75] 0.52 0.11 0.28 0.47 0.53 0.59  0.74     5360     2752    1
+#> pred[Etanercept 50 mg, PASI90] 0.24 0.09 0.08 0.19 0.23 0.28  0.44     5420     2894    1
+#> pred[Fumaderm, PASI50]         0.63 0.19 0.22 0.49 0.64 0.78  0.96     7985     5332    1
+#> pred[Fumaderm, PASI75]         0.37 0.20 0.07 0.22 0.35 0.51  0.84     7967     5494    1
+#> pred[Fumaderm, PASI90]         0.16 0.15 0.01 0.06 0.11 0.21  0.57     7970     5506    1
+#> pred[Infliximab, PASI50]       0.87 0.08 0.68 0.84 0.89 0.93  0.98     7726     6039    1
+#> pred[Infliximab, PASI75]       0.67 0.13 0.38 0.59 0.68 0.76  0.89     7674     5889    1
+#> pred[Infliximab, PASI90]       0.37 0.14 0.14 0.28 0.36 0.46  0.67     7750     6272    1
+#> pred[Methotrexate, PASI50]     0.70 0.18 0.30 0.59 0.72 0.84  0.98     4597     3404    1
+#> pred[Methotrexate, PASI75]     0.45 0.21 0.10 0.30 0.43 0.60  0.90     4590     3408    1
+#> pred[Methotrexate, PASI90]     0.21 0.17 0.02 0.09 0.17 0.29  0.68     4586     3440    1
 plot(pred_RE_beta)
 ```
 
@@ -621,14 +621,14 @@ higher outcome categories are better (the outcomes are positive).
 
 (pso_ranks <- posterior_ranks(pso_fit_RE, lower_better = FALSE))
 #>                        mean   sd 2.5% 25% 50% 75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> rank[Supportive care]  7.99 0.09    8   8   8   8     8     5796       NA    1
-#> rank[Ciclosporin]      2.76 1.25    1   2   3   4     5     8398     8105    1
-#> rank[Efalizumab]       6.36 0.78    4   6   7   7     7     6560     2003    1
-#> rank[Etanercept 25 mg] 4.94 1.05    3   4   5   6     7     7332     5277    1
-#> rank[Etanercept 50 mg] 3.02 1.18    1   2   3   4     5     5478     5687    1
-#> rank[Fumaderm]         4.92 1.94    1   3   5   7     7     9610     6676    1
-#> rank[Infliximab]       1.79 1.18    1   1   1   2     5     4524     5504    1
-#> rank[Methotrexate]     4.21 1.87    1   3   4   6     7     6401     5882    1
+#> rank[Supportive care]  7.99 0.12    8   8   8   8     8     4436       NA    1
+#> rank[Ciclosporin]      2.75 1.27    1   2   3   4     5     6351     6608    1
+#> rank[Efalizumab]       6.33 0.82    4   6   7   7     7     5318     4952    1
+#> rank[Etanercept 25 mg] 4.95 1.08    3   4   5   6     7     6026     6543    1
+#> rank[Etanercept 50 mg] 3.06 1.22    1   2   3   4     6     4323     4203    1
+#> rank[Fumaderm]         4.91 1.94    1   3   5   7     7     8046     5325    1
+#> rank[Infliximab]       1.81 1.18    1   1   1   2     5     3662     4261    1
+#> rank[Methotrexate]     4.20 1.88    1   3   4   6     7     5455     5819    1
 plot(pso_ranks)
 ```
 
@@ -639,13 +639,13 @@ plot(pso_ranks)
 (pso_rankprobs <- posterior_rank_probs(pso_fit_RE, lower_better = FALSE))
 #>                     p_rank[1] p_rank[2] p_rank[3] p_rank[4] p_rank[5] p_rank[6] p_rank[7]
 #> d[Supportive care]       0.00      0.00      0.00      0.00      0.00      0.00      0.01
-#> d[Ciclosporin]           0.17      0.29      0.28      0.17      0.07      0.02      0.00
-#> d[Efalizumab]            0.00      0.00      0.00      0.02      0.09      0.37      0.51
-#> d[Etanercept 25 mg]      0.00      0.01      0.08      0.21      0.39      0.26      0.04
-#> d[Etanercept 50 mg]      0.08      0.30      0.27      0.25      0.09      0.02      0.00
-#> d[Fumaderm]              0.07      0.09      0.09      0.11      0.16      0.19      0.28
-#> d[Infliximab]            0.59      0.18      0.13      0.06      0.03      0.01      0.00
-#> d[Methotrexate]          0.09      0.13      0.15      0.18      0.17      0.14      0.15
+#> d[Ciclosporin]           0.17      0.29      0.27      0.17      0.07      0.02      0.00
+#> d[Efalizumab]            0.00      0.00      0.01      0.03      0.10      0.35      0.51
+#> d[Etanercept 25 mg]      0.00      0.01      0.09      0.20      0.38      0.27      0.05
+#> d[Etanercept 50 mg]      0.07      0.30      0.26      0.24      0.09      0.02      0.01
+#> d[Fumaderm]              0.07      0.08      0.10      0.12      0.16      0.19      0.27
+#> d[Infliximab]            0.58      0.19      0.13      0.07      0.03      0.01      0.00
+#> d[Methotrexate]          0.10      0.13      0.15      0.18      0.17      0.14      0.14
 #>                     p_rank[8]
 #> d[Supportive care]       0.99
 #> d[Ciclosporin]           0.00
@@ -665,13 +665,13 @@ plot(pso_rankprobs)
 (pso_cumrankprobs <- posterior_rank_probs(pso_fit_RE, lower_better = FALSE, cumulative = TRUE))
 #>                     p_rank[1] p_rank[2] p_rank[3] p_rank[4] p_rank[5] p_rank[6] p_rank[7]
 #> d[Supportive care]       0.00      0.00      0.00      0.00      0.00      0.00      0.01
-#> d[Ciclosporin]           0.17      0.46      0.73      0.91      0.98      1.00      1.00
-#> d[Efalizumab]            0.00      0.00      0.00      0.03      0.12      0.49      1.00
-#> d[Etanercept 25 mg]      0.00      0.01      0.09      0.30      0.69      0.96      1.00
-#> d[Etanercept 50 mg]      0.08      0.38      0.65      0.89      0.98      1.00      1.00
-#> d[Fumaderm]              0.07      0.16      0.25      0.36      0.53      0.72      0.99
-#> d[Infliximab]            0.59      0.77      0.90      0.96      0.99      1.00      1.00
-#> d[Methotrexate]          0.09      0.22      0.37      0.55      0.71      0.85      1.00
+#> d[Ciclosporin]           0.17      0.46      0.74      0.90      0.98      1.00      1.00
+#> d[Efalizumab]            0.00      0.00      0.01      0.03      0.14      0.49      1.00
+#> d[Etanercept 25 mg]      0.00      0.01      0.10      0.30      0.68      0.95      1.00
+#> d[Etanercept 50 mg]      0.07      0.38      0.64      0.88      0.97      0.99      1.00
+#> d[Fumaderm]              0.07      0.15      0.25      0.37      0.53      0.72      0.99
+#> d[Infliximab]            0.58      0.77      0.90      0.96      0.99      1.00      1.00
+#> d[Methotrexate]          0.10      0.22      0.37      0.55      0.71      0.86      1.00
 #>                     p_rank[8]
 #> d[Supportive care]          1
 #> d[Ciclosporin]              1

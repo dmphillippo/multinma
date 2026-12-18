@@ -142,6 +142,9 @@ features.
 - Fix: The `[dpq]gamma()` functions when providing `shape` and `scale`
   dropped the `scale` argument and incorrectly used `rate = 1` (PR
   [\#73](https://github.com/dmphillippo/multinma/issues/73)).
+- Fix: `relative_effects(all_contrasts = TRUE)` no longer errors for
+  networks with only two treatments (PR
+  [\#75](https://github.com/dmphillippo/multinma/issues/75)).
 
 ## multinma 0.9.1
 

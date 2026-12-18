@@ -120,10 +120,10 @@ blocker_fit_FE
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                     mean se_mean   sd     2.5%      25%      50%      75%    97.5% n_eff Rhat
-#> d[Beta Blocker]    -0.26    0.00 0.05    -0.36    -0.30    -0.26    -0.23    -0.16  3179    1
-#> lp__            -5960.55    0.08 3.43 -5968.00 -5962.68 -5960.25 -5958.07 -5954.72  1847    1
+#> d[Beta Blocker]    -0.26    0.00 0.05    -0.36    -0.29    -0.26    -0.23    -0.16  3288    1
+#> lp__            -5960.50    0.09 3.43 -5968.08 -5962.61 -5960.20 -5958.03 -5954.81  1619    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:09:16 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:00:43 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -196,11 +196,11 @@ blocker_fit_RE
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                     mean se_mean   sd     2.5%      25%      50%      75%    97.5% n_eff Rhat
-#> d[Beta Blocker]    -0.25    0.00 0.06    -0.37    -0.29    -0.25    -0.21    -0.12  2556 1.00
-#> lp__            -5970.97    0.17 5.46 -5982.40 -5974.53 -5970.77 -5967.16 -5961.09   987 1.01
-#> tau                 0.13    0.00 0.08     0.01     0.07     0.12     0.18     0.31   775 1.01
+#> d[Beta Blocker]    -0.25    0.00 0.06    -0.38    -0.29    -0.25    -0.21    -0.12  3696    1
+#> lp__            -5970.72    0.18 5.69 -5982.64 -5974.45 -5970.42 -5966.85 -5960.14   970    1
+#> tau                 0.14    0.00 0.08     0.01     0.07     0.13     0.19     0.31   949    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:09:20 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:00:54 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -236,17 +236,17 @@ function:
 ``` r
 
 (dic_FE <- dic(blocker_fit_FE))
-#> Residual deviance: 47.1 (on 44 data points)
-#>                pD: 23.5
-#>               DIC: 70.6
+#> Residual deviance: 47 (on 44 data points)
+#>                pD: 23.4
+#>               DIC: 70.4
 ```
 
 ``` r
 
 (dic_RE <- dic(blocker_fit_RE))
-#> Residual deviance: 42.2 (on 44 data points)
-#>                pD: 28.4
-#>               DIC: 70.6
+#> Residual deviance: 41.9 (on 44 data points)
+#>                pD: 28.3
+#>               DIC: 70.2
 ```
 
 The residual deviance is lower under the RE model, which is to be
@@ -338,7 +338,7 @@ pred_FE <- predict(blocker_fit_FE,
 pred_FE
 #>                    mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Control]      0.11 0.05 0.04 0.07 0.10 0.14  0.24     4073     3875    1
-#> pred[Beta Blocker] 0.09 0.04 0.03 0.06 0.08 0.11  0.20     4112     3917    1
+#> pred[Beta Blocker] 0.09 0.04 0.03 0.06 0.08 0.11  0.20     4105     4039    1
 plot(pred_FE)
 ```
 
@@ -352,7 +352,7 @@ pred_RE <- predict(blocker_fit_RE,
 pred_RE
 #>                    mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Control]      0.11 0.05 0.04 0.07 0.10 0.14  0.25     4384     3718    1
-#> pred[Beta Blocker] 0.09 0.05 0.03 0.06 0.08 0.11  0.21     4366     3547    1
+#> pred[Beta Blocker] 0.09 0.05 0.03 0.06 0.08 0.11  0.21     4412     3618    1
 plot(pred_RE)
 ```
 
@@ -376,7 +376,7 @@ pred_FE_beta <- predict(blocker_fit_FE,
 pred_FE_beta
 #>                    mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Control]      0.11 0.05 0.03 0.07 0.10 0.14  0.23     3493     3846    1
-#> pred[Beta Blocker] 0.09 0.04 0.02 0.06 0.08 0.11  0.19     3456     3814    1
+#> pred[Beta Blocker] 0.09 0.04 0.02 0.06 0.08 0.11  0.19     3522     3672    1
 plot(pred_FE_beta)
 ```
 
@@ -391,7 +391,7 @@ pred_RE_beta <- predict(blocker_fit_RE,
 pred_RE_beta
 #>                    mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
 #> pred[Control]      0.11 0.05 0.03 0.07 0.10 0.14  0.23     3990     3890    1
-#> pred[Beta Blocker] 0.09 0.04 0.03 0.06 0.08 0.11  0.19     3977     3932    1
+#> pred[Beta Blocker] 0.09 0.04 0.02 0.06 0.08 0.11  0.19     3972     3813    1
 plot(pred_RE_beta)
 ```
 

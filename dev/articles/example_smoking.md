@@ -135,19 +135,19 @@ smkfit
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                               mean se_mean   sd     2.5%      25%      50%      75%    97.5%
-#> d[Group counselling]          1.09    0.01 0.43     0.30     0.80     1.09     1.37     1.98
-#> d[Individual counselling]     0.84    0.01 0.23     0.38     0.69     0.83     0.99     1.32
-#> d[Self-help]                  0.48    0.01 0.40    -0.27     0.22     0.48     0.74     1.29
-#> lp__                      -5768.06    0.20 6.50 -5781.60 -5772.25 -5767.72 -5763.51 -5756.35
-#> tau                           0.84    0.00 0.18     0.54     0.71     0.81     0.94     1.26
+#> d[Group counselling]          1.09    0.01 0.44     0.27     0.80     1.08     1.37     2.01
+#> d[Individual counselling]     0.84    0.01 0.24     0.41     0.68     0.83     0.98     1.33
+#> d[Self-help]                  0.48    0.01 0.40    -0.29     0.21     0.47     0.73     1.27
+#> lp__                      -5767.78    0.22 6.73 -5782.03 -5771.96 -5767.20 -5763.18 -5755.52
+#> tau                           0.84    0.01 0.19     0.55     0.71     0.82     0.95     1.28
 #>                           n_eff Rhat
-#> d[Group counselling]       2144 1.00
-#> d[Individual counselling]  1438 1.00
-#> d[Self-help]               1761 1.00
-#> lp__                       1047 1.01
-#> tau                        1412 1.00
+#> d[Group counselling]       1895 1.00
+#> d[Individual counselling]  1333 1.00
+#> d[Self-help]               1485 1.00
+#> lp__                        937 1.00
+#> tau                         966 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:20:24 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:15:11 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -192,9 +192,9 @@ function
 ``` r
 
 (dic_consistency <- dic(smkfit))
-#> Residual deviance: 54.2 (on 50 data points)
-#>                pD: 43.9
-#>               DIC: 98.1
+#> Residual deviance: 53.9 (on 50 data points)
+#>                pD: 43.6
+#>               DIC: 97.5
 ```
 
 and the residual deviance contributions examined with the corresponding
@@ -255,25 +255,25 @@ smkfit_ume
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                                                     mean se_mean   sd     2.5%      25%
-#> d[Group counselling vs. No intervention]            1.10    0.01 0.78    -0.39     0.59
-#> d[Individual counselling vs. No intervention]       0.91    0.01 0.28     0.37     0.73
-#> d[Self-help vs. No intervention]                    0.33    0.01 0.58    -0.81    -0.04
-#> d[Individual counselling vs. Group counselling]    -0.30    0.01 0.62    -1.52    -0.69
-#> d[Self-help vs. Group counselling]                 -0.61    0.01 0.71    -1.99    -1.07
-#> d[Self-help vs. Individual counselling]             0.17    0.02 1.08    -1.92    -0.55
-#> lp__                                            -5765.05    0.21 6.40 -5778.69 -5769.13
-#> tau                                                 0.94    0.01 0.23     0.60     0.78
+#> d[Group counselling vs. No intervention]            1.11    0.02 0.80    -0.38     0.58
+#> d[Individual counselling vs. No intervention]       0.90    0.01 0.27     0.37     0.72
+#> d[Self-help vs. No intervention]                    0.34    0.01 0.59    -0.81    -0.04
+#> d[Individual counselling vs. Group counselling]    -0.31    0.01 0.61    -1.47    -0.70
+#> d[Self-help vs. Group counselling]                 -0.63    0.01 0.71    -2.05    -1.10
+#> d[Self-help vs. Individual counselling]             0.16    0.02 1.04    -1.94    -0.50
+#> lp__                                            -5765.29    0.20 6.35 -5777.85 -5769.38
+#> tau                                                 0.94    0.01 0.23     0.59     0.77
 #>                                                      50%      75%    97.5% n_eff Rhat
-#> d[Group counselling vs. No intervention]            1.08     1.57     2.70  2884    1
-#> d[Individual counselling vs. No intervention]       0.90     1.08     1.49  1096    1
-#> d[Self-help vs. No intervention]                    0.33     0.71     1.47  2314    1
-#> d[Individual counselling vs. Group counselling]    -0.31     0.09     0.93  2011    1
-#> d[Self-help vs. Group counselling]                 -0.61    -0.15     0.80  2533    1
-#> d[Self-help vs. Individual counselling]             0.17     0.86     2.36  3355    1
-#> lp__                                            -5764.73 -5760.52 -5753.53   894    1
-#> tau                                                 0.91     1.07     1.49  1107    1
+#> d[Group counselling vs. No intervention]            1.07     1.60     2.82  2294    1
+#> d[Individual counselling vs. No intervention]       0.89     1.07     1.44  1181    1
+#> d[Self-help vs. No intervention]                    0.34     0.72     1.49  2188    1
+#> d[Individual counselling vs. Group counselling]    -0.32     0.09     0.93  2655    1
+#> d[Self-help vs. Group counselling]                 -0.62    -0.19     0.80  2831    1
+#> d[Self-help vs. Individual counselling]             0.17     0.85     2.23  3437    1
+#> lp__                                            -5765.00 -5760.96 -5753.31  1032    1
+#> tau                                                 0.90     1.07     1.46  1056    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:20:32 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:15:21 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -284,13 +284,13 @@ Comparing the model fit statistics
 ``` r
 
 dic_consistency
-#> Residual deviance: 54.2 (on 50 data points)
-#>                pD: 43.9
-#>               DIC: 98.1
+#> Residual deviance: 53.9 (on 50 data points)
+#>                pD: 43.6
+#>               DIC: 97.5
 (dic_ume <- dic(smkfit_ume))
-#> Residual deviance: 53.6 (on 50 data points)
-#>                pD: 45
-#>               DIC: 98.6
+#> Residual deviance: 53.9 (on 50 data points)
+#>                pD: 45.1
+#>               DIC: 98.9
 ```
 
 We see that there is little to choose between the two models. However,
@@ -363,98 +363,98 @@ summary(smk_nodesplit)
 #> ------------------------------ Node-split Group counselling vs. No intervention ---- 
 #> 
 #>                  mean   sd  2.5%   25%   50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_net            1.10 0.44  0.26  0.82  1.09 1.38  2.02     1899     2026    1
-#> d_dir            1.06 0.73 -0.37  0.56  1.03 1.52  2.59     3440     2956    1
-#> d_ind            1.16 0.54  0.08  0.80  1.16 1.51  2.25     2156     2492    1
-#> omega           -0.10 0.89 -1.79 -0.69 -0.12 0.49  1.64     2651     2747    1
-#> tau              0.86 0.19  0.55  0.72  0.84 0.97  1.31     1369     2332    1
-#> tau_consistency  0.83 0.19  0.54  0.70  0.81 0.94  1.26     1187     1886    1
+#> d_net            1.12 0.46  0.27  0.83  1.11 1.40  2.11     1570     1674    1
+#> d_dir            1.05 0.76 -0.30  0.53  1.01 1.52  2.63     3707     2372    1
+#> d_ind            1.14 0.57  0.03  0.78  1.13 1.49  2.34     1977     2047    1
+#> omega           -0.09 0.93 -1.82 -0.72 -0.10 0.50  1.81     2472     2328    1
+#> tau              0.87 0.20  0.57  0.73  0.84 0.98  1.32     1158     2197    1
+#> tau_consistency  0.84 0.19  0.54  0.71  0.82 0.96  1.27     1258     1962    1
 #> 
-#> Residual deviance: 54.2 (on 50 data points)
-#>                pD: 44.1
-#>               DIC: 98.4
+#> Residual deviance: 53.7 (on 50 data points)
+#>                pD: 43.9
+#>               DIC: 97.7
 #> 
-#> Bayesian p-value: 0.89
+#> Bayesian p-value: 0.9
 #> 
 #> ------------------------- Node-split Individual counselling vs. No intervention ---- 
 #> 
 #>                 mean   sd  2.5%   25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_net           0.84 0.24  0.39  0.68 0.83 0.99  1.33     1259     2053    1
-#> d_dir           0.89 0.26  0.40  0.72 0.88 1.05  1.42     1581     1975    1
-#> d_ind           0.59 0.68 -0.76  0.15 0.58 1.00  1.99     1213     1680    1
-#> omega           0.30 0.71 -1.09 -0.15 0.29 0.74  1.74     1328     1738    1
-#> tau             0.87 0.21  0.55  0.73 0.85 0.99  1.39     1066     1482    1
-#> tau_consistency 0.83 0.19  0.54  0.70 0.81 0.94  1.26     1187     1886    1
+#> d_net           0.85 0.25  0.38  0.68 0.85 1.01  1.35      887     1492    1
+#> d_dir           0.88 0.26  0.38  0.71 0.87 1.04  1.42     2124     2203    1
+#> d_ind           0.59 0.68 -0.73  0.14 0.60 1.02  1.98     1554     1598    1
+#> omega           0.28 0.70 -1.13 -0.17 0.29 0.72  1.65     1555     1559    1
+#> tau             0.86 0.19  0.56  0.73 0.84 0.97  1.30     1179     1833    1
+#> tau_consistency 0.84 0.19  0.54  0.71 0.82 0.96  1.27     1258     1962    1
 #> 
-#> Residual deviance: 53.8 (on 50 data points)
-#>                pD: 44.1
-#>               DIC: 97.9
+#> Residual deviance: 54.1 (on 50 data points)
+#>                pD: 44.2
+#>               DIC: 98.3
 #> 
-#> Bayesian p-value: 0.66
+#> Bayesian p-value: 0.65
 #> 
 #> -------------------------------------- Node-split Self-help vs. No intervention ---- 
 #> 
 #>                  mean   sd  2.5%   25%   50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_net            0.49 0.41 -0.29  0.22  0.48 0.74  1.31     1910     1995 1.00
-#> d_dir            0.33 0.55 -0.75 -0.03  0.33 0.69  1.39     3064     2431 1.00
-#> d_ind            0.73 0.63 -0.49  0.31  0.72 1.15  1.98     1900     2306 1.00
-#> omega           -0.40 0.84 -2.06 -0.96 -0.38 0.16  1.20     2037     1938 1.00
-#> tau              0.88 0.20  0.56  0.74  0.84 0.98  1.35     1080     1920 1.01
-#> tau_consistency  0.83 0.19  0.54  0.70  0.81 0.94  1.26     1187     1886 1.00
+#> d_net            0.51 0.40 -0.29  0.24  0.51 0.77  1.32     1268     1690 1.00
+#> d_dir            0.34 0.56 -0.77 -0.02  0.34 0.70  1.46     2593     2416 1.00
+#> d_ind            0.69 0.62 -0.53  0.28  0.68 1.09  2.00     1986     2374 1.00
+#> omega           -0.35 0.84 -2.03 -0.88 -0.36 0.18  1.32     1871     2279 1.00
+#> tau              0.87 0.20  0.56  0.73  0.85 0.99  1.35     1142     1904 1.01
+#> tau_consistency  0.84 0.19  0.54  0.71  0.82 0.96  1.27     1258     1962 1.00
 #> 
-#> Residual deviance: 53.8 (on 50 data points)
-#>                pD: 44.2
-#>               DIC: 98
+#> Residual deviance: 53.9 (on 50 data points)
+#>                pD: 44.3
+#>               DIC: 98.2
 #> 
-#> Bayesian p-value: 0.63
+#> Bayesian p-value: 0.65
 #> 
 #> ----------------------- Node-split Individual counselling vs. Group counselling ---- 
 #> 
 #>                  mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_net           -0.26 0.42 -1.12 -0.53 -0.25  0.01  0.53     2594     2326    1
-#> d_dir           -0.11 0.49 -1.10 -0.42 -0.11  0.20  0.86     3250     3017    1
-#> d_ind           -0.53 0.60 -1.73 -0.91 -0.52 -0.14  0.65     1576     1972    1
-#> omega            0.42 0.67 -0.91  0.00  0.40  0.82  1.79     1680     2089    1
-#> tau              0.86 0.20  0.55  0.72  0.84  0.97  1.31     1116     2011    1
-#> tau_consistency  0.83 0.19  0.54  0.70  0.81  0.94  1.26     1187     1886    1
+#> d_net           -0.27 0.42 -1.17 -0.53 -0.26  0.00  0.55     2295     2328 1.00
+#> d_dir           -0.12 0.49 -1.06 -0.44 -0.11  0.20  0.85     4199     3199 1.00
+#> d_ind           -0.56 0.62 -1.80 -0.97 -0.56 -0.15  0.63     1651     1908 1.00
+#> omega            0.45 0.69 -0.91  0.00  0.44  0.91  1.77     1609     2160 1.00
+#> tau              0.87 0.20  0.56  0.73  0.84  0.98  1.31     1203     2070 1.01
+#> tau_consistency  0.84 0.19  0.54  0.71  0.82  0.96  1.27     1258     1962 1.00
 #> 
-#> Residual deviance: 54.1 (on 50 data points)
-#>                pD: 44.5
-#>               DIC: 98.6
+#> Residual deviance: 53.6 (on 50 data points)
+#>                pD: 44
+#>               DIC: 97.6
 #> 
 #> Bayesian p-value: 0.5
 #> 
 #> ------------------------------------ Node-split Self-help vs. Group counselling ---- 
 #> 
 #>                  mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_net           -0.61 0.48 -1.63 -0.91 -0.61 -0.32  0.35     2721     2643    1
-#> d_dir           -0.61 0.66 -1.91 -1.05 -0.62 -0.17  0.66     3295     3012    1
-#> d_ind           -0.63 0.67 -2.00 -1.05 -0.62 -0.21  0.65     1589     2195    1
-#> omega            0.02 0.88 -1.67 -0.56  0.00  0.58  1.81     1657     2050    1
-#> tau              0.87 0.20  0.56  0.73  0.84  0.98  1.34     1055     1878    1
-#> tau_consistency  0.83 0.19  0.54  0.70  0.81  0.94  1.26     1187     1886    1
+#> d_net           -0.62 0.48 -1.58 -0.93 -0.61 -0.30  0.29     3029     2818    1
+#> d_dir           -0.62 0.67 -1.92 -1.05 -0.61 -0.18  0.67     4001     3250    1
+#> d_ind           -0.59 0.67 -1.94 -1.02 -0.60 -0.15  0.74     2146     2462    1
+#> omega           -0.03 0.88 -1.77 -0.61 -0.02  0.54  1.68     2433     2447    1
+#> tau              0.87 0.20  0.56  0.73  0.84  0.98  1.33     1018     1891    1
+#> tau_consistency  0.84 0.19  0.54  0.71  0.82  0.96  1.27     1258     1962    1
 #> 
-#> Residual deviance: 53.9 (on 50 data points)
-#>                pD: 44.2
-#>               DIC: 98.1
+#> Residual deviance: 53.8 (on 50 data points)
+#>                pD: 44
+#>               DIC: 97.7
 #> 
-#> Bayesian p-value: 1
+#> Bayesian p-value: 0.98
 #> 
 #> ------------------------------- Node-split Self-help vs. Individual counselling ---- 
 #> 
 #>                  mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_net           -0.35 0.42 -1.19 -0.62 -0.35 -0.08  0.47     2098     2133    1
-#> d_dir            0.08 0.63 -1.16 -0.33  0.06  0.49  1.35     3461     3032    1
-#> d_ind           -0.60 0.51 -1.61 -0.93 -0.60 -0.28  0.40     1882     2526    1
-#> omega            0.68 0.79 -0.84  0.15  0.67  1.18  2.24     2418     2300    1
-#> tau              0.84 0.19  0.54  0.71  0.82  0.95  1.27     1214     2020    1
-#> tau_consistency  0.83 0.19  0.54  0.70  0.81  0.94  1.26     1187     1886    1
+#> d_net           -0.34 0.41 -1.16 -0.61 -0.34 -0.08  0.43     1760     2059    1
+#> d_dir            0.07 0.65 -1.22 -0.35  0.08  0.49  1.35     3458     2262    1
+#> d_ind           -0.60 0.53 -1.68 -0.93 -0.58 -0.25  0.43     1940     2216    1
+#> omega            0.66 0.82 -0.90  0.13  0.64  1.17  2.35     2348     2550    1
+#> tau              0.85 0.19  0.55  0.71  0.83  0.96  1.26     1266     1926    1
+#> tau_consistency  0.84 0.19  0.54  0.71  0.82  0.96  1.27     1258     1962    1
 #> 
-#> Residual deviance: 54.1 (on 50 data points)
-#>                pD: 44.2
-#>               DIC: 98.3
+#> Residual deviance: 54.2 (on 50 data points)
+#>                pD: 44.4
+#>               DIC: 98.6
 #> 
-#> Bayesian p-value: 0.39
+#> Bayesian p-value: 0.4
 ```
 
 The DIC of each inconsistency model is unchanged from the consistency
@@ -488,19 +488,19 @@ Pairwise relative effects, for all pairwise contrasts with
 
 (smk_releff <- relative_effects(smkfit, all_contrasts = TRUE))
 #>                                                  mean   sd  2.5%   25%   50%   75% 97.5%
-#> d[Group counselling vs. No intervention]         1.09 0.43  0.30  0.80  1.09  1.37  1.98
-#> d[Individual counselling vs. No intervention]    0.84 0.23  0.38  0.69  0.83  0.99  1.32
-#> d[Self-help vs. No intervention]                 0.48 0.40 -0.27  0.22  0.48  0.74  1.29
-#> d[Individual counselling vs. Group counselling] -0.26 0.41 -1.07 -0.52 -0.25  0.02  0.54
-#> d[Self-help vs. Group counselling]              -0.61 0.48 -1.59 -0.92 -0.60 -0.30  0.32
-#> d[Self-help vs. Individual counselling]         -0.35 0.41 -1.16 -0.63 -0.34 -0.09  0.47
+#> d[Group counselling vs. No intervention]         1.09 0.44  0.27  0.80  1.08  1.37  2.01
+#> d[Individual counselling vs. No intervention]    0.84 0.24  0.41  0.68  0.83  0.98  1.33
+#> d[Self-help vs. No intervention]                 0.48 0.40 -0.29  0.21  0.47  0.73  1.27
+#> d[Individual counselling vs. Group counselling] -0.25 0.41 -1.10 -0.52 -0.25  0.02  0.53
+#> d[Self-help vs. Group counselling]              -0.62 0.49 -1.61 -0.92 -0.62 -0.29  0.33
+#> d[Self-help vs. Individual counselling]         -0.36 0.41 -1.17 -0.64 -0.36 -0.09  0.44
 #>                                                 Bulk_ESS Tail_ESS Rhat
-#> d[Group counselling vs. No intervention]            2177     2460    1
-#> d[Individual counselling vs. No intervention]       1443     1859    1
-#> d[Self-help vs. No intervention]                    1779     2406    1
-#> d[Individual counselling vs. Group counselling]     2546     2692    1
-#> d[Self-help vs. Group counselling]                  2773     2956    1
-#> d[Self-help vs. Individual counselling]             1988     2592    1
+#> d[Group counselling vs. No intervention]            1924     2362    1
+#> d[Individual counselling vs. No intervention]       1344     1598    1
+#> d[Self-help vs. No intervention]                    1504     2136    1
+#> d[Individual counselling vs. Group counselling]     2600     2814    1
+#> d[Self-help vs. Group counselling]                  2520     2635    1
+#> d[Self-help vs. Individual counselling]             1732     2438    1
 plot(smk_releff, ref_line = 0)
 ```
 
@@ -514,10 +514,10 @@ cessation is better (the outcome is positive).
 
 (smk_ranks <- posterior_ranks(smkfit, lower_better = FALSE))
 #>                              mean   sd 2.5% 25% 50% 75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> rank[No intervention]        3.89 0.31    3   4   4   4     4     2654       NA    1
-#> rank[Group counselling]      1.37 0.61    1   1   1   2     3     3052     3063    1
-#> rank[Individual counselling] 1.92 0.63    1   2   2   2     3     2327     2879    1
-#> rank[Self-help]              2.82 0.68    1   3   3   3     4     2351       NA    1
+#> rank[No intervention]        3.89 0.32    3   4   4   4     4     2154       NA    1
+#> rank[Group counselling]      1.36 0.62    1   1   1   2     3     2788     2880    1
+#> rank[Individual counselling] 1.93 0.63    1   2   2   2     3     2257       NA    1
+#> rank[Self-help]              2.82 0.68    1   3   3   3     4     2094       NA    1
 plot(smk_ranks)
 ```
 
@@ -527,10 +527,10 @@ plot(smk_ranks)
 
 (smk_rankprobs <- posterior_rank_probs(smkfit, lower_better = FALSE))
 #>                           p_rank[1] p_rank[2] p_rank[3] p_rank[4]
-#> d[No intervention]             0.00      0.00      0.10       0.9
-#> d[Group counselling]           0.70      0.23      0.06       0.0
-#> d[Individual counselling]      0.24      0.60      0.16       0.0
-#> d[Self-help]                   0.06      0.17      0.67       0.1
+#> d[No intervention]             0.00      0.00      0.11      0.89
+#> d[Group counselling]           0.71      0.23      0.06      0.00
+#> d[Individual counselling]      0.24      0.59      0.17      0.00
+#> d[Self-help]                   0.05      0.18      0.66      0.11
 plot(smk_rankprobs)
 ```
 
@@ -540,10 +540,10 @@ plot(smk_rankprobs)
 
 (smk_cumrankprobs <- posterior_rank_probs(smkfit, lower_better = FALSE, cumulative = TRUE))
 #>                           p_rank[1] p_rank[2] p_rank[3] p_rank[4]
-#> d[No intervention]             0.00      0.00       0.1         1
-#> d[Group counselling]           0.70      0.94       1.0         1
-#> d[Individual counselling]      0.24      0.84       1.0         1
-#> d[Self-help]                   0.06      0.23       0.9         1
+#> d[No intervention]             0.00      0.00      0.11         1
+#> d[Group counselling]           0.71      0.93      1.00         1
+#> d[Individual counselling]      0.24      0.83      1.00         1
+#> d[Self-help]                   0.05      0.23      0.89         1
 plot(smk_cumrankprobs)
 ```
 
@@ -602,36 +602,36 @@ blfit_sim
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                   mean se_mean   sd     2.5%      25%      50%      75%    97.5% n_eff Rhat
-#> baseline_new     -2.51    0.01 0.50    -3.52    -2.82    -2.51    -2.19    -1.55  3445    1
-#> baseline_mean    -2.49    0.00 0.12    -2.73    -2.57    -2.49    -2.41    -2.25  1954    1
-#> baseline_sd       0.46    0.00 0.11     0.28     0.39     0.45     0.53     0.70  1793    1
-#> mu[1]            -2.68    0.00 0.26    -3.20    -2.85    -2.67    -2.50    -2.19  5609    1
-#> mu[2]            -2.52    0.01 0.39    -3.29    -2.77    -2.52    -2.27    -1.76  4639    1
-#> mu[3]            -2.16    0.00 0.12    -2.39    -2.23    -2.15    -2.08    -1.93  5493    1
-#> mu[4]            -3.20    0.01 0.35    -3.97    -3.42    -3.18    -2.96    -2.55  4515    1
-#> mu[5]            -2.19    0.00 0.13    -2.44    -2.27    -2.19    -2.10    -1.94  7427    1
-#> mu[6]            -2.75    0.01 0.37    -3.52    -2.98    -2.74    -2.50    -2.07  4948    1
-#> mu[7]            -2.72    0.00 0.30    -3.33    -2.92    -2.70    -2.51    -2.16  5632    1
-#> mu[8]            -2.51    0.01 0.35    -3.23    -2.73    -2.51    -2.27    -1.85  4717    1
-#> mu[9]            -2.12    0.00 0.32    -2.73    -2.33    -2.12    -1.92    -1.47  5475    1
-#> mu[10]           -2.11    0.00 0.12    -2.35    -2.19    -2.11    -2.03    -1.89  5704    1
-#> mu[11]           -3.40    0.00 0.21    -3.82    -3.53    -3.39    -3.26    -3.02  5145    1
-#> mu[12]           -2.24    0.00 0.13    -2.50    -2.33    -2.24    -2.16    -2.01  6696    1
-#> mu[13]           -2.58    0.00 0.31    -3.22    -2.79    -2.58    -2.37    -2.00  5931    1
-#> mu[14]           -2.42    0.00 0.20    -2.84    -2.55    -2.42    -2.29    -2.03  6474    1
-#> mu[15]           -2.48    0.01 0.39    -3.26    -2.73    -2.47    -2.21    -1.73  5610    1
-#> mu[16]           -2.56    0.00 0.27    -3.11    -2.74    -2.56    -2.38    -2.04  6357    1
-#> mu[17]           -2.38    0.00 0.11    -2.60    -2.45    -2.38    -2.31    -2.19  6383    1
-#> mu[18]           -2.56    0.00 0.23    -3.02    -2.71    -2.55    -2.40    -2.12  6752    1
-#> mu[19]           -1.95    0.00 0.12    -2.20    -2.03    -1.95    -1.87    -1.71  6693    1
-#> mu[20]           -2.78    0.00 0.12    -3.02    -2.86    -2.78    -2.70    -2.56  5883    1
-#> mu[21]           -2.03    0.01 0.44    -2.83    -2.33    -2.05    -1.75    -1.12  3447    1
-#> mu[22]           -2.45    0.01 0.41    -3.27    -2.72    -2.44    -2.17    -1.67  5286    1
-#> mu[23]           -2.40    0.01 0.40    -3.17    -2.66    -2.40    -2.14    -1.65  4342    1
-#> mu[24]           -2.56    0.01 0.41    -3.36    -2.84    -2.55    -2.29    -1.78  4861    1
-#> lp__          -5794.54    0.25 8.23 -5811.39 -5799.74 -5794.17 -5788.84 -5779.34  1043    1
+#> baseline_new     -2.50    0.01 0.49    -3.51    -2.82    -2.50    -2.18    -1.54  3975 1.00
+#> baseline_mean    -2.49    0.00 0.13    -2.76    -2.58    -2.49    -2.40    -2.25  1730 1.00
+#> baseline_sd       0.46    0.00 0.11     0.29     0.39     0.45     0.52     0.71  2096 1.00
+#> mu[1]            -2.68    0.00 0.25    -3.20    -2.85    -2.67    -2.51    -2.20  5990 1.00
+#> mu[2]            -2.51    0.01 0.39    -3.28    -2.76    -2.51    -2.24    -1.75  5272 1.00
+#> mu[3]            -2.16    0.00 0.11    -2.38    -2.23    -2.16    -2.08    -1.94  6229 1.00
+#> mu[4]            -3.20    0.01 0.35    -3.95    -3.42    -3.17    -2.96    -2.58  4404 1.00
+#> mu[5]            -2.19    0.00 0.13    -2.46    -2.28    -2.19    -2.09    -1.93  6849 1.00
+#> mu[6]            -2.77    0.00 0.37    -3.54    -3.00    -2.75    -2.52    -2.08  5634 1.00
+#> mu[7]            -2.73    0.00 0.30    -3.35    -2.93    -2.72    -2.52    -2.18  5945 1.00
+#> mu[8]            -2.51    0.00 0.36    -3.27    -2.74    -2.50    -2.27    -1.83  5833 1.00
+#> mu[9]            -2.13    0.00 0.32    -2.76    -2.34    -2.13    -1.92    -1.49  4850 1.00
+#> mu[10]           -2.12    0.00 0.12    -2.34    -2.19    -2.11    -2.04    -1.90  4572 1.00
+#> mu[11]           -3.40    0.00 0.21    -3.82    -3.53    -3.39    -3.26    -3.02  5349 1.00
+#> mu[12]           -2.24    0.00 0.12    -2.50    -2.33    -2.24    -2.16    -2.01  6203 1.00
+#> mu[13]           -2.58    0.00 0.31    -3.21    -2.78    -2.57    -2.37    -2.00  5815 1.00
+#> mu[14]           -2.43    0.00 0.21    -2.85    -2.56    -2.42    -2.29    -2.03  7873 1.00
+#> mu[15]           -2.48    0.01 0.38    -3.25    -2.72    -2.48    -2.22    -1.73  5607 1.00
+#> mu[16]           -2.56    0.00 0.27    -3.12    -2.74    -2.55    -2.37    -2.05  6983 1.00
+#> mu[17]           -2.38    0.00 0.10    -2.58    -2.45    -2.38    -2.31    -2.18  6339 1.00
+#> mu[18]           -2.55    0.00 0.23    -3.00    -2.70    -2.54    -2.39    -2.11  7428 1.00
+#> mu[19]           -1.95    0.00 0.12    -2.19    -2.03    -1.95    -1.86    -1.71  5682 1.00
+#> mu[20]           -2.78    0.00 0.12    -3.02    -2.86    -2.78    -2.70    -2.56  6099 1.00
+#> mu[21]           -2.03    0.01 0.43    -2.82    -2.31    -2.04    -1.75    -1.16  3902 1.00
+#> mu[22]           -2.44    0.01 0.40    -3.24    -2.71    -2.45    -2.18    -1.65  5114 1.00
+#> mu[23]           -2.41    0.01 0.40    -3.20    -2.67    -2.41    -2.15    -1.63  4612 1.00
+#> mu[24]           -2.56    0.01 0.42    -3.40    -2.84    -2.56    -2.29    -1.76  4734 1.00
+#> lp__          -5793.75    0.27 8.12 -5810.46 -5799.00 -5793.40 -5788.05 -5778.79   916 1.01
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:21:18 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:16:04 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -679,31 +679,31 @@ blfit_sep
 #> post-warmup draws per chain=1000, total post-warmup draws=4000.
 #> 
 #>                   mean se_mean   sd     2.5%      25%      50%      75%    97.5% n_eff Rhat
-#> baseline_new     -2.59    0.01 0.59    -3.77    -2.95    -2.59    -2.22    -1.41  3482    1
-#> baseline_mean    -2.59    0.00 0.16    -2.92    -2.69    -2.58    -2.48    -2.30  1204    1
-#> baseline_sd       0.55    0.00 0.16     0.32     0.44     0.52     0.64     0.92  1066    1
-#> mu[1]            -2.67    0.00 0.29    -3.27    -2.86    -2.66    -2.47    -2.14  7734    1
-#> mu[3]            -2.20    0.00 0.12    -2.44    -2.27    -2.19    -2.11    -1.97  6091    1
-#> mu[4]            -3.23    0.01 0.41    -4.14    -3.48    -3.20    -2.94    -2.52  3996    1
-#> mu[5]            -2.17    0.00 0.13    -2.44    -2.26    -2.17    -2.08    -1.92  5425    1
-#> mu[6]            -3.07    0.01 0.54    -4.30    -3.38    -3.01    -2.71    -2.17  3183    1
-#> mu[7]            -3.07    0.01 0.39    -3.92    -3.30    -3.04    -2.80    -2.36  4750    1
-#> mu[8]            -2.83    0.01 0.46    -3.84    -3.11    -2.79    -2.50    -2.00  5580    1
-#> mu[9]            -2.13    0.01 0.39    -2.89    -2.40    -2.12    -1.86    -1.35  5698    1
-#> mu[10]           -2.10    0.00 0.12    -2.33    -2.18    -2.10    -2.01    -1.87  6123    1
-#> mu[11]           -3.43    0.00 0.22    -3.89    -3.58    -3.42    -3.28    -3.04  4830    1
-#> mu[12]           -2.23    0.00 0.13    -2.49    -2.32    -2.23    -2.14    -1.98  6219    1
-#> mu[13]           -2.52    0.00 0.36    -3.28    -2.75    -2.51    -2.28    -1.86  6631    1
-#> mu[14]           -2.42    0.00 0.21    -2.85    -2.56    -2.41    -2.27    -2.02  6858    1
-#> mu[15]           -2.92    0.01 0.53    -4.08    -3.24    -2.88    -2.56    -2.00  4119    1
-#> mu[16]           -2.62    0.00 0.31    -3.25    -2.82    -2.61    -2.41    -2.04  6782    1
-#> mu[17]           -2.38    0.00 0.10    -2.59    -2.45    -2.38    -2.31    -2.17  5949    1
-#> mu[18]           -2.49    0.00 0.25    -3.03    -2.65    -2.48    -2.32    -2.01  8581    1
-#> mu[19]           -1.91    0.00 0.12    -2.16    -2.00    -1.91    -1.83    -1.68  4161    1
-#> mu[20]           -2.77    0.00 0.12    -3.02    -2.85    -2.77    -2.69    -2.55  5077    1
-#> lp__          -2057.06    0.19 5.41 -2068.26 -2060.69 -2056.67 -2053.22 -2047.57   811    1
+#> baseline_new     -2.59    0.01 0.59    -3.75    -2.96    -2.59    -2.22    -1.40  3697    1
+#> baseline_mean    -2.59    0.00 0.16    -2.92    -2.69    -2.58    -2.49    -2.30  1423    1
+#> baseline_sd       0.55    0.00 0.15     0.32     0.44     0.53     0.63     0.90  1285    1
+#> mu[1]            -2.67    0.00 0.29    -3.26    -2.87    -2.66    -2.48    -2.12  7051    1
+#> mu[3]            -2.20    0.00 0.12    -2.44    -2.28    -2.20    -2.12    -1.96  5325    1
+#> mu[4]            -3.23    0.01 0.42    -4.13    -3.49    -3.19    -2.93    -2.49  3441    1
+#> mu[5]            -2.17    0.00 0.14    -2.45    -2.26    -2.17    -2.08    -1.91  6232    1
+#> mu[6]            -3.07    0.01 0.52    -4.23    -3.38    -3.02    -2.72    -2.18  3634    1
+#> mu[7]            -3.07    0.01 0.39    -3.96    -3.30    -3.04    -2.80    -2.37  5368    1
+#> mu[8]            -2.84    0.01 0.47    -3.84    -3.14    -2.81    -2.52    -1.99  5792    1
+#> mu[9]            -2.13    0.00 0.38    -2.89    -2.38    -2.12    -1.87    -1.39  5984    1
+#> mu[10]           -2.10    0.00 0.12    -2.34    -2.18    -2.10    -2.02    -1.87  5181    1
+#> mu[11]           -3.44    0.00 0.22    -3.87    -3.58    -3.43    -3.28    -3.02  3893    1
+#> mu[12]           -2.23    0.00 0.13    -2.49    -2.32    -2.23    -2.14    -1.99  6011    1
+#> mu[13]           -2.53    0.00 0.36    -3.26    -2.77    -2.52    -2.28    -1.87  7224    1
+#> mu[14]           -2.42    0.00 0.22    -2.86    -2.57    -2.42    -2.27    -2.02  7392    1
+#> mu[15]           -2.93    0.01 0.52    -4.08    -3.24    -2.88    -2.59    -2.04  4766    1
+#> mu[16]           -2.62    0.00 0.30    -3.27    -2.82    -2.61    -2.41    -2.07  6679    1
+#> mu[17]           -2.38    0.00 0.11    -2.59    -2.45    -2.37    -2.30    -2.19  4944    1
+#> mu[18]           -2.49    0.00 0.24    -2.97    -2.65    -2.48    -2.32    -2.03  7527    1
+#> mu[19]           -1.92    0.00 0.12    -2.16    -2.00    -1.91    -1.84    -1.69  4773    1
+#> mu[20]           -2.77    0.00 0.12    -3.01    -2.84    -2.76    -2.68    -2.54  4598    1
+#> lp__          -2057.21    0.18 5.66 -2069.26 -2060.86 -2056.82 -2053.20 -2047.45   963    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:21:20 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:16:07 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).

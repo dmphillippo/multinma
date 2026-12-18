@@ -133,15 +133,15 @@ bcg_fit_unadj
 #> post-warmup draws per chain=5000, total post-warmup draws=20000.
 #> 
 #>                    mean se_mean   sd      2.5%       25%       50%       75%     97.5% n_eff
-#> d[Vaccinated]     -0.76    0.00 0.22     -1.20     -0.89     -0.75     -0.62     -0.33  6524
-#> lp__          -13453.96    0.06 4.50 -13463.68 -13456.77 -13453.67 -13450.82 -13446.04  5462
-#> tau                0.68    0.00 0.20      0.39      0.54      0.65      0.78      1.16  7013
+#> d[Vaccinated]     -0.77    0.00 0.22     -1.21     -0.90     -0.76     -0.63     -0.34  6060
+#> lp__          -13453.93    0.06 4.43 -13463.37 -13456.75 -13453.61 -13450.83 -13446.08  5584
+#> tau                0.68    0.00 0.20      0.39      0.54      0.65      0.78      1.16  6729
 #>               Rhat
 #> d[Vaccinated]    1
 #> lp__             1
 #> tau              1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:08:54 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:00:20 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -231,15 +231,15 @@ bcg_fit_lat
 #>                                    mean se_mean   sd      2.5%       25%       50%       75%
 #> beta[.trtVaccinated:latitude]     -0.03    0.00 0.01     -0.05     -0.04     -0.03     -0.03
 #> d[Vaccinated]                     -0.76    0.00 0.12     -1.04     -0.83     -0.76     -0.69
-#> lp__                          -13457.24    0.12 5.14 -13468.04 -13460.57 -13456.99 -13453.59
-#> tau                                0.29    0.00 0.18      0.03      0.16      0.27      0.39
+#> lp__                          -13457.21    0.11 5.03 -13467.91 -13460.41 -13456.88 -13453.70
+#> tau                                0.30    0.00 0.19      0.03      0.17      0.27      0.40
 #>                                   97.5% n_eff Rhat
-#> beta[.trtVaccinated:latitude]     -0.01  3380    1
-#> d[Vaccinated]                     -0.53  4229    1
-#> lp__                          -13448.08  1859    1
-#> tau                                0.73  1793    1
+#> beta[.trtVaccinated:latitude]     -0.01  3894    1
+#> d[Vaccinated]                     -0.53  4434    1
+#> lp__                          -13448.18  1963    1
+#> tau                                0.73  2047    1
 #> 
-#> Samples were drawn using NUTS(diag_e) at Fri Dec 11 11:09:02 2026.
+#> Samples were drawn using NUTS(diag_e) at Fri Dec 18 16:00:28 2026.
 #> For each parameter, n_eff is a crude measure of effective sample size,
 #> and Rhat is the potential scale reduction factor on split chains (at 
 #> convergence, Rhat=1).
@@ -278,17 +278,17 @@ function:
 ``` r
 
 (bcg_dic_unadj <- dic(bcg_fit_unadj))
-#> Residual deviance: 26.2 (on 26 data points)
-#>                pD: 23.6
-#>               DIC: 49.7
+#> Residual deviance: 26 (on 26 data points)
+#>                pD: 23.5
+#>               DIC: 49.5
 ```
 
 ``` r
 
 (bcg_dic_lat <- dic(bcg_fit_lat))
-#> Residual deviance: 30.6 (on 26 data points)
-#>                pD: 21.4
-#>               DIC: 52
+#> Residual deviance: 30.7 (on 26 data points)
+#>                pD: 21.6
+#>               DIC: 52.3
 ```
 
 The DIC is very similar between the two models, so we might at first
@@ -302,10 +302,10 @@ a much lower estimated heterogeneity standard deviation:
 
 summary(bcg_fit_unadj, pars = "tau")
 #>     mean  sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tau 0.68 0.2 0.39 0.54 0.65 0.78  1.16     6987    10642    1
+#> tau 0.68 0.2 0.39 0.54 0.65 0.78  1.16     6706    11118    1
 summary(bcg_fit_lat, pars = "tau")
-#>     mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tau 0.29 0.18 0.03 0.16 0.27 0.39  0.73     1627     2505    1
+#>     mean   sd 2.5%  25%  50% 75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> tau  0.3 0.19 0.03 0.17 0.27 0.4  0.73     1774     2355    1
 ```
 
 Adjusting for latitude is explaining a substantial amount of
@@ -316,7 +316,7 @@ coefficient also excludes zero:
 
 summary(bcg_fit_lat, pars = "beta")
 #>                                mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> beta[.trtVaccinated:latitude] -0.03 0.01 -0.05 -0.04 -0.03 -0.03 -0.01     3937     4067    1
+#> beta[.trtVaccinated:latitude] -0.03 0.01 -0.05 -0.04 -0.03 -0.03 -0.01     4146     4060    1
 
 plot(bcg_fit_lat, 
      pars = "beta", 
@@ -358,8 +358,8 @@ bcg_releff_lat
 #>  latitude
 #>        10
 #> 
-#>                              mean   sd  2.5%   25% 50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[10° latitude: Vaccinated] -0.02 0.22 -0.51 -0.13   0 0.11  0.39     3632     4054    1
+#>                              mean   sd  2.5%   25%   50% 75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> d[10° latitude: Vaccinated] -0.03 0.23 -0.54 -0.14 -0.01 0.1  0.39     3841     3975    1
 #> 
 #> ----------------------------------------------------------- Study: 20° latitude ---- 
 #> 
@@ -368,7 +368,7 @@ bcg_releff_lat
 #>        20
 #> 
 #>                              mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[20° latitude: Vaccinated] -0.33 0.16 -0.69 -0.42 -0.32 -0.24 -0.04     3756     4393    1
+#> d[20° latitude: Vaccinated] -0.34 0.16 -0.71 -0.42 -0.33 -0.25 -0.04     3913     4198    1
 #> 
 #> ----------------------------------------------------------- Study: 30° latitude ---- 
 #> 
@@ -377,7 +377,7 @@ bcg_releff_lat
 #>        30
 #> 
 #>                              mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[30° latitude: Vaccinated] -0.65 0.13 -0.93 -0.72 -0.65 -0.58 -0.43     4240     4281    1
+#> d[30° latitude: Vaccinated] -0.65 0.13 -0.93 -0.72 -0.65 -0.58 -0.42     4518     4703    1
 #> 
 #> ----------------------------------------------------------- Study: 40° latitude ---- 
 #> 
@@ -386,7 +386,7 @@ bcg_releff_lat
 #>        40
 #> 
 #>                              mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[40° latitude: Vaccinated] -0.97 0.14 -1.27 -1.05 -0.97 -0.89 -0.71     4914     4615    1
+#> d[40° latitude: Vaccinated] -0.97 0.14 -1.27 -1.05 -0.96 -0.89  -0.7     4855     5062    1
 #> 
 #> ----------------------------------------------------------- Study: 50° latitude ---- 
 #> 
@@ -394,8 +394,8 @@ bcg_releff_lat
 #>  latitude
 #>        50
 #> 
-#>                              mean   sd 2.5%  25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d[50° latitude: Vaccinated] -1.29 0.19 -1.7 -1.4 -1.29 -1.18 -0.91     5034     4787    1
+#>                              mean  sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> d[50° latitude: Vaccinated] -1.28 0.2 -1.68 -1.39 -1.28 -1.17 -0.89     4660     4791    1
 ```
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method may
@@ -479,9 +479,9 @@ effects:
 
 (bcg_predeff_unadj <- relative_effects(bcg_fit_unadj, predictive_distribution = TRUE))
 #> 
-#>  Elapsed Time: 0.02 seconds (Generated Quantities)
-#>                        mean   sd  2.5%   25%   50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> delta_new[Vaccinated] -0.76 0.74 -2.25 -1.22 -0.76 -0.3  0.73    16811    17353    1
+#>  Elapsed Time: 0.017 seconds (Generated Quantities)
+#>                        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> delta_new[Vaccinated] -0.77 0.74 -2.28 -1.22 -0.77 -0.33  0.69    18076    17273    1
 ```
 
 The predictive probability of a new trial showing a harmful effect is:
@@ -489,7 +489,7 @@ The predictive probability of a new trial showing a harmful effect is:
 ``` r
 
 mean(as.matrix(bcg_predeff_unadj) > 0)
-#> [1] 0.13565
+#> [1] 0.1293
 ```
 
 For the analysis adjusting for latitude, the predictive distribution of
@@ -504,7 +504,7 @@ bcg_predeff_lat <- relative_effects(bcg_fit_lat,
                                    study = label,
                                    predictive_distribution = TRUE)
 #> 
-#>  Elapsed Time: 0.008 seconds (Generated Quantities)
+#>  Elapsed Time: 0.004 seconds (Generated Quantities)
 
 bcg_predeff_lat
 #> ------------------------------------------------------------ Study: 0° latitude ---- 
@@ -514,7 +514,7 @@ bcg_predeff_lat
 #>         0
 #> 
 #>                                    mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> delta_new[0° latitude: Vaccinated]  0.3 0.46 -0.69 0.08 0.32 0.52  1.22     6450     6194    1
+#> delta_new[0° latitude: Vaccinated] 0.29 0.46 -0.76 0.08 0.32 0.52  1.19     6116     5644    1
 #> 
 #> ----------------------------------------------------------- Study: 10° latitude ---- 
 #> 
@@ -522,8 +522,8 @@ bcg_predeff_lat
 #>  latitude
 #>        10
 #> 
-#>                                      mean   sd  2.5%   25%  50%  75% 97.5% Bulk_ESS Tail_ESS
-#> delta_new[10° latitude: Vaccinated] -0.02 0.42 -0.91 -0.21 0.01 0.18  0.83     7372     6941
+#>                                      mean   sd  2.5%   25% 50%  75% 97.5% Bulk_ESS Tail_ESS
+#> delta_new[10° latitude: Vaccinated] -0.03 0.42 -0.94 -0.21   0 0.17  0.79     6917     6083
 #>                                     Rhat
 #> delta_new[10° latitude: Vaccinated]    1
 #> 
@@ -534,7 +534,7 @@ bcg_predeff_lat
 #>        20
 #> 
 #>                                      mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS
-#> delta_new[20° latitude: Vaccinated] -0.34 0.39 -1.16 -0.51 -0.32 -0.16  0.46     8188     7246
+#> delta_new[20° latitude: Vaccinated] -0.34 0.39 -1.19 -0.51 -0.32 -0.16  0.42     7943     6971
 #>                                     Rhat
 #> delta_new[20° latitude: Vaccinated]    1
 #> 
@@ -545,7 +545,7 @@ bcg_predeff_lat
 #>        30
 #> 
 #>                                      mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS
-#> delta_new[30° latitude: Vaccinated] -0.65 0.38 -1.47 -0.82 -0.64 -0.48  0.13     8737     7487
+#> delta_new[30° latitude: Vaccinated] -0.66 0.37 -1.47 -0.83 -0.64 -0.48  0.09     8724     7169
 #>                                     Rhat
 #> delta_new[30° latitude: Vaccinated]    1
 #> 
@@ -555,8 +555,8 @@ bcg_predeff_lat
 #>  latitude
 #>        40
 #> 
-#>                                      mean   sd  2.5%   25%   50%  75% 97.5% Bulk_ESS Tail_ESS
-#> delta_new[40° latitude: Vaccinated] -0.97 0.38 -1.79 -1.14 -0.96 -0.8 -0.19     8720     7541
+#>                                      mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS
+#> delta_new[40° latitude: Vaccinated] -0.97 0.38 -1.77 -1.14 -0.96 -0.79 -0.21     8579     6802
 #>                                     Rhat
 #> delta_new[40° latitude: Vaccinated]    1
 #> 
@@ -566,8 +566,8 @@ bcg_predeff_lat
 #>  latitude
 #>        50
 #> 
-#>                                      mean   sd  2.5%   25%   50%  75% 97.5% Bulk_ESS Tail_ESS
-#> delta_new[50° latitude: Vaccinated] -1.29 0.41 -2.14 -1.48 -1.29 -1.1 -0.46     8122     7200
+#>                                      mean  sd  2.5%   25%   50%  75% 97.5% Bulk_ESS Tail_ESS
+#> delta_new[50° latitude: Vaccinated] -1.28 0.4 -2.14 -1.47 -1.29 -1.1 -0.45     7746     6870
 #>                                     Rhat
 #> delta_new[50° latitude: Vaccinated]    1
 ```
@@ -579,11 +579,11 @@ latitude showing a harmful effect can be calculated as:
 
 colMeans(as.matrix(bcg_predeff_lat) > 0)
 #>  delta_new[0° latitude: Vaccinated] delta_new[10° latitude: Vaccinated] 
-#>                              0.8057                              0.5106 
+#>                              0.8028                              0.5004 
 #> delta_new[20° latitude: Vaccinated] delta_new[30° latitude: Vaccinated] 
-#>                              0.1316                              0.0381 
+#>                              0.1265                              0.0342 
 #> delta_new[40° latitude: Vaccinated] delta_new[50° latitude: Vaccinated] 
-#>                              0.0140                              0.0059
+#>                              0.0129                              0.0064
 ```
 
 So the predictive probability that a new trial carried out at the

@@ -127,12 +127,12 @@ function.
 #>                pD: 40
 #>               DIC: 328.2
 (sa_dic_RE <- dic(sa_fit_RE))
-#> Residual deviance: 162.9 (on 147 data points)
-#>                pD: 94.8
-#>               DIC: 257.7
+#> Residual deviance: 163 (on 147 data points)
+#>                pD: 94.9
+#>               DIC: 257.9
 ```
 
-The DIC for the random effects model (257.7) is much lower than that of
+The DIC for the random effects model (257.9) is much lower than that of
 the fixed effects model (328.2) due to the large decrease in residual
 deviance showing a much better fit to the data. Therefore, our preferred
 model is the RE model, which we use in subsequent steps.
@@ -161,25 +161,25 @@ function and \tau.
 ``` r
 
 (sa_dic_RE <- dic(sa_fit_RE))
-#> Residual deviance: 162.9 (on 147 data points)
-#>                pD: 94.8
-#>               DIC: 257.7
+#> Residual deviance: 163 (on 147 data points)
+#>                pD: 94.9
+#>               DIC: 257.9
 (sa_dic_ume_RE <- dic(sa_UME_RE))
-#> Residual deviance: 160.4 (on 147 data points)
-#>                pD: 108.7
-#>               DIC: 269
+#> Residual deviance: 162.3 (on 147 data points)
+#>                pD: 109.4
+#>               DIC: 271.8
 
 summary(sa_UME_RE, pars = "tau")
 #>     mean   sd 2.5% 25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tau 0.22 0.03 0.16 0.2 0.22 0.24  0.29     1154     2383    1
+#> tau 0.22 0.03 0.16 0.2 0.22 0.24  0.29     1118     2075 1.01
 summary(sa_fit_RE, pars = "tau")
-#>     mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tau 0.21 0.03 0.15 0.19 0.21 0.23  0.27     1150     2235    1
+#>     mean   sd 2.5%  25% 50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> tau 0.21 0.03 0.15 0.19 0.2 0.23  0.27     1172     2252    1
 ```
 
 The residual deviance is not meaningfully different between the two
-models, however, the DIC is lower in the NMA model (257.7) compared to
-the UME model (269.0). There is no evidence of inconsistency at the
+models, however, the DIC is lower in the NMA model (257.9) compared to
+the UME model (271.8). There is no evidence of inconsistency at the
 global level.
 
 To asses local inconsistency, we use the
@@ -206,11 +206,11 @@ as.data.frame(sa_dic_RE) %>%
   arrange(desc(resdev)) %>%
   head(5)
 #>          .study n_contrast   resdev  leverage      dic df
-#> 1 EMMELKAMP2006          2 6.807742 0.9557666 7.763508  2
-#> 2     ALDEN2011          1 6.718534 0.4663211 7.184856  1
-#> 3  STANGIER2003          2 5.354624 1.0297181 6.384342  2
-#> 4  VERSIANI1992          2 4.564440 1.1131093 5.677550  2
-#> 5  HEIMBERG1998          3 4.306825 1.9715082 6.278333  3
+#> 1 EMMELKAMP2006          2 6.807651 0.9651134 7.772764  2
+#> 2     ALDEN2011          1 6.635742 0.4883544 7.124097  1
+#> 3  STANGIER2003          2 5.507549 1.0866592 6.594208  2
+#> 4  VERSIANI1992          2 4.638492 1.1404307 5.778923  2
+#> 5  HEIMBERG1998          3 4.329956 1.9469910 6.276947  3
 ```
 
 We can see from investigating the pointwise contributions to the
@@ -268,60 +268,60 @@ summary(sa_fit_RE_nodesplit_ALDEN)
 #> Node-splitting model fitted for 1 comparison: CBT group vs. Waitlist.
 #> 
 #>        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_dir -0.90 0.14 -1.16 -0.99 -0.89 -0.81 -0.63     3061     3359    1
-#> d_ind -0.73 0.14 -1.00 -0.83 -0.73 -0.64 -0.46     1010     1642    1
-#> omega -0.16 0.18 -0.52 -0.29 -0.16 -0.04  0.20     1690     2283    1
-#> tau    0.21 0.03  0.15  0.19  0.21  0.23  0.27     1164     2143    1
+#> d_dir -0.89 0.13 -1.16 -0.99 -0.90 -0.80 -0.63     5180     2919    1
+#> d_ind -0.74 0.14 -1.00 -0.83 -0.74 -0.64 -0.47     1626     2585    1
+#> omega -0.16 0.18 -0.51 -0.28 -0.16 -0.04  0.20     2395     2806    1
+#> tau    0.21 0.03  0.15  0.19  0.21  0.23  0.27     1256     2413    1
 #> 
-#> Residual deviance: 161.3 (on 147 data points)
-#>                pD: 95.3
-#>               DIC: 256.6
+#> Residual deviance: 162.6 (on 147 data points)
+#>                pD: 95.5
+#>               DIC: 258.2
 #> 
-#> Bayesian p-value: 0.35
+#> Bayesian p-value: 0.38
 summary(sa_fit_RE_nodesplit_EMMELKAMP)
 #> Node-splitting models fitted for 3 comparisons.
 #> 
 #> --------------------- Node-split Psychodynamic psychotherapy vs. CBT individual ---- 
 #> 
 #>       mean   sd  2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_dir 0.71 0.34  0.07 0.49 0.71 0.94  1.39     5066     3228    1
-#> d_ind 0.44 0.26 -0.07 0.27 0.45 0.62  0.93     2137     2219    1
-#> omega 0.28 0.39 -0.48 0.02 0.28 0.54  1.05     3197     2756    1
-#> tau   0.21 0.03  0.15 0.19 0.21 0.23  0.27      895     2251    1
+#> d_dir 0.72 0.33  0.07 0.50 0.72 0.94  1.36     5265     3659    1
+#> d_ind 0.45 0.25 -0.03 0.29 0.46 0.62  0.94     3307     2782    1
+#> omega 0.26 0.38 -0.48 0.01 0.26 0.51  0.99     4132     3410    1
+#> tau   0.21 0.03  0.15 0.19 0.21 0.23  0.27     1390     2117    1
 #> 
-#> Residual deviance: 162.7 (on 147 data points)
-#>                pD: 95.6
-#>               DIC: 258.3
+#> Residual deviance: 162.3 (on 147 data points)
+#>                pD: 95.3
+#>               DIC: 257.6
 #> 
-#> Bayesian p-value: 0.47
+#> Bayesian p-value: 0.48
 #> 
 #> --------------------------- Node-split Psychodynamic psychotherapy vs. Waitlist ---- 
 #> 
 #>        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_dir -0.60 0.18 -0.95 -0.71 -0.60 -0.48 -0.24     4740     3065    1
-#> d_ind -0.68 0.42 -1.50 -0.97 -0.68 -0.40  0.13     3588     3099    1
-#> omega  0.09 0.45 -0.81 -0.22  0.09  0.38  0.97     3938     3422    1
-#> tau    0.21 0.03  0.15  0.19  0.21  0.23  0.27     1545     2519    1
+#> d_dir -0.60 0.19 -0.97 -0.73 -0.60 -0.48 -0.21     4629     3137    1
+#> d_ind -0.69 0.42 -1.52 -0.97 -0.68 -0.41  0.13     3124     3049    1
+#> omega  0.09 0.46 -0.80 -0.23  0.09  0.41  0.98     3250     3177    1
+#> tau    0.21 0.03  0.15  0.18  0.21  0.23  0.27     1019     2082    1
 #> 
-#> Residual deviance: 161.9 (on 147 data points)
-#>                pD: 95.3
-#>               DIC: 257.2
+#> Residual deviance: 163.4 (on 147 data points)
+#>                pD: 95.6
+#>               DIC: 259.1
 #> 
 #> Bayesian p-value: 0.84
 #> 
 #> ---------------------------------------- Node-split CBT individual vs. Waitlist ---- 
 #> 
 #>        mean   sd  2.5%   25%   50%   75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> d_dir -0.84 0.24 -1.31 -1.00 -0.84 -0.67 -0.36     4449     3476    1
-#> d_ind -1.45 0.25 -1.95 -1.61 -1.45 -1.28 -0.95     1142     1725    1
-#> omega  0.61 0.35 -0.09  0.38  0.61  0.84  1.28     1829     2421    1
-#> tau    0.20 0.03  0.14  0.18  0.20  0.22  0.27      988     1572    1
+#> d_dir -0.84 0.24 -1.31 -1.00 -0.84 -0.68 -0.37     4506     3438    1
+#> d_ind -1.47 0.25 -1.95 -1.63 -1.47 -1.30 -0.98     1738     2004    1
+#> omega  0.63 0.34 -0.03  0.39  0.63  0.86  1.27     2324     2808    1
+#> tau    0.20 0.03  0.15  0.18  0.20  0.22  0.27     1180     2040    1
 #> 
-#> Residual deviance: 162 (on 147 data points)
-#>                pD: 94.7
-#>               DIC: 256.8
+#> Residual deviance: 161.5 (on 147 data points)
+#>                pD: 94.2
+#>               DIC: 255.7
 #> 
-#> Bayesian p-value: 0.072
+#> Bayesian p-value: 0.065
 ```
 
 Our node‐splitting analysis shows that the CBT individual and Waitlist
@@ -377,20 +377,20 @@ function and \tau.
 ``` r
 
 (sa_dic_EXclass_RE <- dic(sa_fit_EXclass_RE))
-#> Residual deviance: 163.5 (on 147 data points)
-#>                pD: 87.6
-#>               DIC: 251.1
+#> Residual deviance: 162.2 (on 147 data points)
+#>                pD: 87.5
+#>               DIC: 249.8
 (sa_dic_RE <- dic(sa_fit_RE))
-#> Residual deviance: 162.9 (on 147 data points)
-#>                pD: 94.8
-#>               DIC: 257.7
+#> Residual deviance: 163 (on 147 data points)
+#>                pD: 94.9
+#>               DIC: 257.9
 
 summary(sa_fit_RE, pars = "tau")
-#>     mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tau 0.21 0.03 0.15 0.19 0.21 0.23  0.27     1150     2235    1
+#>     mean   sd 2.5%  25% 50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> tau 0.21 0.03 0.15 0.19 0.2 0.23  0.27     1172     2252    1
 summary(sa_fit_EXclass_RE, pars = "tau")
-#>     mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tau  0.2 0.03 0.14 0.18 0.19 0.21  0.26     1659     2534    1
+#>     mean   sd 2.5%  25% 50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> tau  0.2 0.03 0.14 0.18 0.2 0.22  0.26     1482     2333    1
 ```
 
 We use the [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
@@ -407,10 +407,10 @@ plot(sa_dic_EXclass_RE, sa_dic_RE, show_uncertainty = FALSE) +
 
 ![](example_social_anxiety_files/figure-html/unnamed-chunk-17-1.png)
 
-Although both models yield similar residual deviance (163.5 vs. 162.9)
+Although both models yield similar residual deviance (162.2 vs. 163.0)
 and between‐study heterogeneity, the exchangeable class model reduces
 model complexity—reflected by a lower effective number of parameters (
-vs. 94.8) and a lower DIC (251.1 vs. 257.7). A deviance–deviance plot
+vs. 94.9) and a lower DIC (249.8 vs. 257.9). A deviance–deviance plot
 confirms that all data points fit equally well. Overall, these findings
 support using the class model for the social anxiety data.
 
@@ -457,29 +457,29 @@ exchangeable class RE model.
 ``` r
 
 (sa_dic_COclass_RE <- dic(sa_fit_COclass_RE))
-#> Residual deviance: 158.6 (on 147 data points)
+#> Residual deviance: 157.6 (on 147 data points)
 #>                pD: 93.2
-#>               DIC: 251.8
+#>               DIC: 250.8
 (sa_dic_EXclass_FE <- dic(sa_fit_EXclass_FE))
 #> Residual deviance: 284.5 (on 147 data points)
-#>                pD: 34
-#>               DIC: 318.5
+#>                pD: 34.1
+#>               DIC: 318.6
 (sa_dic_EXclass_RE <- dic(sa_fit_EXclass_RE))
-#> Residual deviance: 163.5 (on 147 data points)
-#>                pD: 87.6
-#>               DIC: 251.1
+#> Residual deviance: 162.2 (on 147 data points)
+#>                pD: 87.5
+#>               DIC: 249.8
 
 summary(sa_fit_COclass_RE, pars = "tau")
 #>     mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tau 0.25 0.03  0.2 0.23 0.25 0.27  0.31     1358     2433    1
+#> tau 0.25 0.03  0.2 0.23 0.25 0.27  0.31     1444     2148    1
 summary(sa_fit_EXclass_RE, pars = "tau")
-#>     mean   sd 2.5%  25%  50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
-#> tau  0.2 0.03 0.14 0.18 0.19 0.21  0.26     1659     2534    1
+#>     mean   sd 2.5%  25% 50%  75% 97.5% Bulk_ESS Tail_ESS Rhat
+#> tau  0.2 0.03 0.14 0.18 0.2 0.22  0.26     1482     2333    1
 ```
 
 Both random‐effects models showed substantially better fit than the
-fixed‐effect model (posterior mean residual deviance of 158.6 and 163.5
-versus 284.5, and DIC values of 251.8 and 251.1 versus 318.5). Although
+fixed‐effect model (posterior mean residual deviance of 157.6 and 162.2
+versus 284.5, and DIC values of 250.8 and 249.8 versus 318.6). Although
 the common class model achieved a slightly better absolute fit, it had
 higher between‐study heterogeneity (0.25 vs. 0.20) than the exchangeable
 class model. We use the
